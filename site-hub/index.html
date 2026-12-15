@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まちジオポータル</title>
+<meta name="description" content="自治体のオープンデータカタログのGeoJSONをリアルタイム参照して地図で見て、その場でダウンロードできる公開型GISの入口サイト。個人運営・非公式。">
+<link rel="stylesheet" href="style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EGFEFVFK9Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EGFEFVFK9Y');
+</script>
+</head>
+<body>
+<header>
+  <h1>まちジオポータル</h1>
+  <p class="unofficial">個人が運営する非公式サイトです。各自治体とは関係ありません。</p>
+</header>
+
+<main>
+  <section class="about">
+    <h2>このサイトについて</h2>
+    <p>自治体のオープンデータカタログと地図を一体化した「公開型GIS＋カタログ一体型」のマップ集です。各マップはカタログのGeoJSONをリアルタイムに参照するので、常に最新のデータが見られます。地図で見て気になったデータは、その場でGeoJSONとしてダウンロードできます。データは複製・保存していません。</p>
+    <p>下のカードから各自治体のマップへどうぞ。</p>
+  </section>
+
+  <section>
+    <h2>マップ一覧</h2>
+    <div id="cards" class="cards"></div>
+    <noscript><p>一覧の表示にはJavaScriptが必要です。</p></noscript>
+  </section>
+</main>
+
+<footer>
+  <p>個人運営・非公式。各自治体とは関係ありません。データのライセンスは各マップの「詳細」ボタンからカタログで確認してください。</p>
+  <p>連絡先：<a href="mailto:chaton.rw@gmail.com">chaton.rw@gmail.com</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
