@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- 相生市オープンデータマップ  Copyright (C) 2026 chaton.rw
+     SPDX-License-Identifier: GPL-3.0-or-later  (see LICENSE) -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>相生市オープンデータマップ</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<link rel="stylesheet" href="style.css">
+<!-- Google tag (gtag.js): 相生版のGA4プロパティを作成したら、測定ID入りのタグをここに設置する（現在は未設置） -->
+</head>
+<body>
+<header>
+  <div class="header-main">
+    <h1>相生市オープンデータマップ</h1>
+    <button id="aboutBtn" type="button">このサイトについて</button>
+  </div>
+  <p class="unofficial">このサイトは個人が作成・運営する非公式サイトです。相生市および関係機関の公式サイトではありません。</p>
+</header>
+
+<div id="layout">
+  <aside id="panel">
+    <div id="sheetHead">
+      <button id="sheetHandle" type="button" aria-label="パネルをしまう" aria-expanded="true"><span class="sheet-bar" aria-hidden="true"></span></button>
+      <div class="tabs" role="tablist" aria-label="パネル切り替え">
+        <button id="tabBtnDatasets" type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tabDatasets">データセット</button>
+        <button id="tabBtnLayers" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tabLayers">レイヤ<span id="layerBadge" class="tab-badge" hidden></span></button>
+      </div>
+    </div>
+    <section id="tabDatasets" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnDatasets">
+      <input id="searchBox" type="search" placeholder="キーワードで探す（例：避難、AED、文化財）" aria-label="データセット検索">
+      <div id="datasetList" class="dataset-list">
+        <p class="loading-note">データセット一覧を読み込み中…</p>
+      </div>
+    </section>
+    <section id="tabLayers" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnLayers" hidden>
+      <div id="layerList"><p class="empty-note">表示中のレイヤーはありません。「データセット」タブで「表示」ボタンを押してレイヤに追加してください。</p></div>
+    </section>
+  </aside>
+  <main id="mapWrap">
+    <div id="map"></div>
+    <div id="chipBar" hidden></div>
+    <div id="loadStatus" hidden></div>
+  </main>
+</div>
+
+<footer>
+  <span>出典：相生市オープンデータ（<a href="https://city.himeji.gkan.jp/gkan/" target="_blank" rel="noopener">姫路市・播磨圏域連携中枢都市圏オープンデータカタログサイト</a>／G空間情報センター）</span>
+  <span class="foot-sep">｜</span>
+  <span>運営：個人（非公式）</span>
+  <span class="foot-sep">｜</span>
+  <span>連絡先：<a href="mailto:chaton.rw@gmail.com">chaton.rw@gmail.com</a></span>
+</footer>
+
+<div id="aboutModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">このサイトについて</h2>
+    <div class="modal-body">
+      <p class="about-lead">地図でデータを眺めて、<br class="sp-br">気になったらそのままダウンロード。</p>
+      <p>相生市が公開しているオープンデータを、地図の上で気軽に見られるようにしたサイトです。「どこに何があるか」を地図で確かめながら、使いたいデータはその場で手に入れられます。データはカタログサイトとG空間情報センターから直接読み込んでいるので、いつでも公開中の内容をご覧いただけます。</p>
+
+      <h3>使い方</h3>
+      <ol class="about-steps">
+        <li>
+          <span class="step-num" aria-hidden="true">1</span>
+          <div><strong>データを探す</strong>
+          <p>「データセット」タブに、地図に表示できるデータが並んでいます。上の検索欄にキーワード（例：避難、AED、文化財）を入れると絞り込めます。</p></div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">2</span>
+          <div><strong>地図に表示する</strong>
+          <p>データ名の左の <span class="ui-chip">表示</span> を押すと、地図に表示されます。もう一度押すと消えます。いくつでも重ねて表示できます。地形図・道路台帳図などの地図データはファイルごとに表示でき、地図を拡大する（ズーム13以上）と、表示範囲の分だけを読み込んで描きます。</p></div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">3</span>
+          <div><strong>見やすく調整する</strong>
+          <p>「レイヤ」タブでは、表示中のデータごとに次のことができます。</p>
+          <ul class="about-mini">
+            <li>目のマーク：表示／非表示の切り替え</li>
+            <li>区分の項目：押すとその区分だけに絞り込み</li>
+            <li>透過度：つまみで透け具合を調整</li>
+            <li><span class="ui-chip">削除</span>：レイヤから外す</li>
+          </ul></div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">4</span>
+          <div><strong>くわしく見る・入手する</strong>
+          <p><span class="ui-chip">詳細</span> でカタログサイトのデータページが開きます。<span class="ui-chip">ダウンロード</span> で表示中のデータをその場で保存できます。地図データ（地形図など）は、表示範囲の分だけを保存します。表示していないときは、先に「表示」してから押してください。元データ全体がほしいときは、<span class="ui-chip">詳細</span> からカタログサイトで入手できます。</p></div>
+        </li>
+      </ol>
+      <p class="about-tip"><strong>ヒント：</strong>地図上の点や区域を押すと、その場所の情報が表示されます。</p>
+
+      <h3>データと出典</h3>
+      <ul>
+        <li>データは<a href="https://city.himeji.gkan.jp/gkan/" target="_blank" rel="noopener">姫路市・播磨圏域連携中枢都市圏オープンデータカタログサイト</a>で公開されている相生市のデータセットです。データファイルはG空間情報センター（geospatial.jp）から、ページを開くたびに直接読み込んで表示しています。このサイト側ではデータを複製・保存していません。</li>
+        <li>データのライセンスは公共データ利用規約（PDL1.0）です。利用条件のくわしい内容は、各データの <span class="ui-chip">詳細</span> からカタログサイトでご確認ください。</li>
+        <li>地図の色分けや分類は、このサイトでの表示上の工夫であり、データそのものを変更したものではありません。</li>
+        <li>背景地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（国土地理院）、<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>（© OpenStreetMap contributors © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>）</li>
+        <li>使用ライブラリ：<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>（BSD 2-Clause）、<a href="https://github.com/Leaflet/Leaflet.markercluster" target="_blank" rel="noopener">Leaflet.markercluster</a>（MIT License）、<a href="https://github.com/flatgeobuf/flatgeobuf" target="_blank" rel="noopener">FlatGeobuf</a></li>
+      </ul>
+
+      <h3>このサイトのライセンス</h3>
+      <p>このサイトのプログラム（HTML・CSS・JavaScript）は、<a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU General Public License v3.0</a>（GPL-3.0-or-later）のもとで公開しています。表示しているデータや背景地図は対象外で、それぞれの提供元の利用条件に従います。</p>
+
+      <h3>ご注意</h3>
+      <ul>
+        <li>このサイトは個人が作成・運営する非公式サイトで、相生市とは関係がありません。</li>
+        <li>データの正確性・最新性は保証できません。大切な用途では、カタログサイトの元データもあわせてご確認ください。</li>
+        <li>アクセス解析やCookieは使用していません。現在地の位置情報はお使いのブラウザの中だけで使われ、送信・保存されることはありません。</li>
+      </ul>
+
+      <h3>連絡先</h3>
+      <p>ご意見・ご感想など、お気軽にどうぞ。</p>
+      <p>メール：<a href="mailto:chaton.rw@gmail.com">chaton.rw@gmail.com</a></p>
+    </div>
+    <button id="aboutClose" type="button">閉じる</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="https://unpkg.com/flatgeobuf@3.37.1/dist/flatgeobuf-geojson.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
