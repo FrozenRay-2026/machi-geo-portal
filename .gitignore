@@ -1,0 +1,6 @@
+# 生成物（build.pyで再生成できるもの）
+site-*/
+*.zip
+__pycache__/
+work-*/
+from-drive/
