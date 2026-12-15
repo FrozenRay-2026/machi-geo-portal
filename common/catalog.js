@@ -1,0 +1,731 @@
+'use strict';
+/* オープンデータマップ 共通カタログページ Copyright (C) 2026 chaton.rw
+SPDX-License-Identifier: GPL-3.0-or-later (see LICENSE) */
+/* その自治体の全データセットをカタログAPI（CKAN系 package_search）から
+リアルタイム取得して階層表示する。データセットを押すとリソース
+（CSV・PDF等）がファイル単位で開き、各ファイルは公開先URLへ直接リンクする。
+データは複製・保存しない。CORSが開いていないカタログでは
+同一オリジンの中継（_worker.js の /proxy/api/）経由で参照する。
+絞り込み条件は SITE_CONFIG.catalogAllFq（組織のみ。形式では絞らない）。
+
+階層ルール（詳細は カタログ階層ルール.md）:
+- 階層は意味のある段だけ：分野（統一11分類）→ シリーズ → データセット
+  → リソース（最小単位＝同じデータの別形式ファイルの集まり）。子数の上限は設けず、意味のない分割・併合・
+  範囲分割はしない
+- 件数対策は検索・並び替え・形式フィルタ・30件ずつの遅延表示。
+  検索・フィルタ中は階層を横断してフラット表示する
+- シリーズは年度・地区・年代等の系列に加え、GTFS等の規格・共通接尾辞、
+  統計年鑑等の刊行物（章・版をまとめる。表記ゆれ・誤記も吸収）、
+  世論調査・基礎調査等の調査刊行物（テーマ別・回別をまとめる）を束ねる。
+  刊行物の分野は内容で決める（交通統計年鑑は交通、自治体統計年鑑は人口・統計）。
+  シリーズが作れない自治体は無理に束ねない
+- 束ね漏れは正規化で吸収する（自治体名の有無、接尾辞「一覧」、
+  「確定値／確報値」等の表記違い）。誤束ねを避けるため正規化は
+  判定キーにだけ適用し、表示名は元の表記を保つ
+- CKANのグループ（人が付けた分類）は誤りがあるため鵜呑みにせず、
+  タイトル・タグ・説明の内容から分野を判定する（CKANグループは参考票）。
+  「施設」「届出」等の汎用語は弱く数え、内容語を優先する */
+
+const SITE = window.SITE_CONFIG || {};
+const API_BASE = SITE.apiBase;
+const API_PAGE_SIZE = SITE.apiPageSize || 100;
+const CATALOG_DATASET_URL = SITE.catalogDatasetUrl;
+const PAGE_RENDER = 30; // フラット表示で1回に描画する件数
+const HIER = SITE.catalogHierarchy || {};
+
+const listEl = document.getElementById('catalogList');
+const countEl = document.getElementById('catalogCount');
+const searchEl = document.getElementById('catalogSearch');
+const formatEl = document.getElementById('catalogFormat');
+const sortEl = document.getElementById('catalogSort');
+const viewEl = document.getElementById('catalogView');
+const moreBtn = document.getElementById('catalogMore');
+
+let allDatasets = [];
+let filtered = [];
+let shown = 0;
+
+const esc = (s) => String(s == null? '': s).replace(/[&<>"']/g, (c) => ({
+'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+const fmtSize = (n) => {
+if (!n) return '';
+if (n >= 1024 * 1024) return (n / 1048576).toFixed(1) + ' MB';
+return Math.max(1, Math.round(n / 1024)) + ' KB';
+};
+const fmtDate = (s) => {
+if (!s) return '';
+const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);
+return m? `${m[1]}-${m[2]}-${m[3]}`: '';
+};
+const formatOf = (r) => String(r.format || '').trim().toUpperCase().replace(/^\./, '') || 'その他';
+/* 公開先URLは http/https のみリンクする（javascript: 等を弾く） */
+const safeUrl = (u) => {
+try {
+const url = new URL(u);
+return (url.protocol === 'https:' || url.protocol === 'http:')? url.toString(): '';
+} catch (e) {
+return '';
+}
+};
+
+/* ================= 分野（最大グループ・共通ルール） ================= */
+
+/* 統一分野（表示順） */
+const FIELD_ORDER = ['防災・安全', '健康・福祉', '子育て・教育', '交通', '観光・文化',
+'自然・環境', 'まちづくり・土地', '産業・経済', '人口・統計', '施設・行政', 'その他'];
+/* CKAN group名 → 統一分野。参考票としてだけ使う（内容判定が主） */
+const GROUP_ALIAS = {
+'司法・安全・環境': '防災・安全', '防災': '防災・安全',
+'社会保障・衛生': '健康・福祉', '健康・福祉': '健康・福祉', '高齢者・福祉': '健康・福祉',
+'健康・医療': '健康・福祉',
+'教育・文化・スポーツ・生活': '子育て・教育', '子育て': '子育て・教育',
+'子供・若者・教育': '子育て・教育',
+'運輸・観光': '交通', '交通': '交通',
+'観光': '観光・文化', '文化・芸術': '観光・文化', 'スポーツ': '観光・文化',
+'国土・気象': '自然・環境', 'エネルギー・水': '自然・環境', '環境・自然': '自然・環境',
+'住宅・土地・建設': 'まちづくり・土地', 'インフラ・まちづくり': 'まちづくり・土地',
+'くらし・住まい': 'まちづくり・土地', '地域コミュニティ': 'まちづくり・土地',
+'農林水産業': '産業・経済', '鉱工業': '産業・経済', '商業・サービス業': '産業・経済',
+'企業・家計・経済': '産業・経済', '労働・賃金': '産業・経済', '産業・仕事': '産業・経済',
+'人口・世帯': '人口・統計',
+'行財政': '施設・行政', 'くらしの情報': '施設・行政', '情報通信・科学技術': '施設・行政',
+'デジタル・最新技術': '施設・行政',
+'教育・子育て': '子育て・教育', '保健・医療・福祉': '健康・福祉', '保健衛生': '健康・福祉',
+'文化・スポーツ・公園': '観光・文化', '観光・産業': '観光・文化',
+'防災施設': '防災・安全', '防災・安心・安全': '防災・安全',
+'都市計画・交通': 'まちづくり・土地', '統計関連情報': '人口・統計',
+'くらし': '施設・行政', '行政機関': '施設・行政', 'ライフイベント': '施設・行政',
+'届出・手続': '施設・行政',
+'その他': 'その他',
+};
+/* 分野判定キーワード（タイトル・タグ・説明の内容から判定する） */
+const FIELD_KEYWORDS = {
+'防災・安全': ['防災', '避難', '災害', '消防', '救急', '火災', '警察', '犯罪', '交通事故', '交通安全', '取締', 'ハザード', '洪水', '浸水', '土砂', '地震', '津波', '防犯', '熱中症', '土のう', '水利', '断層', '液状化', '氾濫', '河岸侵食', 'AED', 'クーリングシェルター', '安全安心', '安心安全', '防災行政無線'],
+'健康・福祉': ['介護', '医療', '健康', '福祉', '障害', '障がい', '高齢', '保険', '年金', '病院', '診療', '薬局', '衛生', '検診', '健診', '予防接種', '生活保護', '母子', '献血', '食品', '施術', '歯科', '理容', '美容', 'クリーニング', '旅館', '公衆浴場', '助産', '柔道整復', 'あはき', '保健', '老人', '包括支援', 'グループホーム', '斎場', '墓地', '火葬', '被保険者', '要介護', '興行'],
+'子育て・教育': ['子育て', '保育', '児童', '学校', '教育', '学力', '幼稚園', '生徒', '学生', '学卒', '青少年', '子ども', '子供', '赤ちゃん', '給食', '大学', '高等学校', '中学校', '小学校', '生涯学習', '放課後', '病児', '通学', '校区', '学習', '社会教育'],
+'交通': ['交通', 'バス', '給油', '鉄道', '駅', '道路', '駐車', '駐輪', 'GTFS', '自動車', '輸送', '港湾', '船舶', '入港', '航路', '自転車', 'レンタサイクル', 'パークアンドライド', '通行量', '路線', '交差点', '運転'],
+'観光・文化': ['観光', '文化財', '文化', 'スポーツ', '公園', 'イベント', '写真', '図書館', '美術', '歴史', '祭', 'ホール', 'グラウンド', 'テニス', '体育館', '野球', '陸上', 'プール', '道の駅', '民俗', 'ランドマーク', '名所', '温泉', '芸術', '史跡', '伝統', '神社', '仏閣', '出土', '石橋', '古文書'],
+'自然・環境': ['環境', '自然', '気象', '大気', '水質', 'ごみ', '資源回収', 'リサイクル', '廃棄物', 'フロン', '河川', '森林', '温暖化', 'エネルギー', '公害', '騒音', '家電', '分別', '収集', '鳥獣', '野生', '海岸', '植物', '動物', '特殊地形'],
+'まちづくり・土地': ['都市計画', '土地', '地価', '住宅', '空家', '空き家', '建築', '建設', '宅地', '盛土', '区画', '住居', '住所', '町丁目', '区域', '境界', 'PLATEAU', '下水道', '水道', 'インフラ', '橋梁', 'ため池', 'まちづくり', '景観', '地籍', '登記', '都市'],
+'産業・経済': ['産業', '経済', '商業', '小売', '店舗', '工業', '農業', '漁業', '林業', '事業所', '企業', '労働', '賃金', '雇用', '物価', '金融', '商店', '石材', '貨物', 'センサス', '鉱工業', '市場', '食肉', '購買', 'レシート', '勤労', '就業', '求人', '畜産', '水産', '農地', '耕作', '観光統計', '木材', '建設業', '業者', '入札'],
+'人口・統計': ['人口', '世帯', '統計', '推計', '指標', '年鑑', '国勢', '出生', '死亡', '転入', '転出', '年齢別', '住民基本台帳', '調査'],
+'施設・行政': ['施設', '行政', '選挙', '議会', '予算', '決算', '財政', '会計', '税', '職員', '組織', '公共', '投票', 'ポスター', '無線', 'LAN', 'Wi-Fi', 'WiFi', 'トイレ', '集会所', '市役所', '支所', '出張所', 'オープンデータ', '協議会', '市民活動', '男女共同参画', 'コミュニティ', '交流', 'センター', '会館', '申告', '手続', '届出', '証明', 'アクセス状況', '世論調査', '総合計画', '便利帳', '持続的発展'],
+};
+/* 汎用語は弱く、分野を強く示す語は強く数える */
+const WEAK_KW = new Set(['統計', '施設', '行政', 'センター', '会館', '交流', '協議会', '無線', '調査', '都市', '産業', '文化', '公共', '届出', '手続', '情報', '事業', '関連', '状況', '結果', '一覧']);
+const STRONG_KW = new Set(['AED', '防災行政無線', '公園', '観光施設', '介護保険', '国民健康保険', '学校基本調査', '人口', '避難', '防災', '保育', '介護', '観光', '選挙', '投票', '交通事故', '世論調査', '衛生', '理容', '美容', 'クリーニング', '廃棄物', '食品']);
+/* 自治体個別のキーワード追加（site.json） */
+for (const [f, kws] of Object.entries(HIER.fieldKeywords || {})) {
+if (FIELD_KEYWORDS[f]) FIELD_KEYWORDS[f].push(...kws);
+}
+const groupAlias = Object.assign({}, GROUP_ALIAS, HIER.groupAlias || {});
+const overrides = new Map((HIER.overrides || []).map((o) => [o.match, o]));
+const overrideOf = (ds) => overrides.get(ds.name) || overrides.get(ds.title) || null;
+
+/* 分野スコア: タイトル×3、タグ×2、説明×1。CKANグループは参考票+2のみ */
+function fieldScores(ds) {
+const scores = {};
+const title = ds.title || '';
+const tags = (ds.tags || []).map((t) => t.name).join(' ');
+const notes = (ds.notes || '').slice(0, 2000);
+for (const f of FIELD_ORDER.slice(0, -1)) {
+let s = 0;
+for (const kw of FIELD_KEYWORDS[f]) {
+const w = STRONG_KW.has(kw)? 2: WEAK_KW.has(kw)? 0.25: 1;
+if (title.includes(kw)) s += 3 * w;
+else if (tags.includes(kw)) s += 2 * w;
+else if (notes.includes(kw)) s += 1 * w;
+}
+scores[f] = s;
+}
+for (const g of ds.groups || []) {
+const f = groupAlias[g.title || g.display_name || g.name];
+if (f && f!== 'その他') scores[f] = (scores[f] || 0) + 2;
+}
+return scores;
+}
+function fieldOf(ds) {
+const o = overrideOf(ds);
+if (o && o.field) return o.field;
+const sc = fieldScores(ds);
+let best = 'その他'; let bv = 0;
+for (const f of FIELD_ORDER.slice(0, -1)) if (sc[f] > bv) { bv = sc[f]; best = f;}
+return best; // 根拠が弱くても最も近い分野へ。無信号のときだけ「その他」
+}
+/* シリーズ単位の分野（メンバー全員のスコア合計で決め、割れないようにする） */
+function seriesField(members) {
+const tot = {};
+for (const ds of members) {
+const o = overrideOf(ds);
+if (o && o.field) return o.field;
+const sc = fieldScores(ds);
+for (const f in sc) tot[f] = (tot[f] || 0) + sc[f];
+}
+let best = 'その他'; let bv = 0;
+for (const f of FIELD_ORDER.slice(0, -1)) if ((tot[f] || 0) > bv) { bv = tot[f]; best = f;}
+return best;
+}
+
+
+/* ================= シリーズ ================= */
+
+/* シリーズ判定用のタイトル正規化。時間・地区・年代表現等を取り除く */
+function normalizeTitle(title, forDisplay) {
+let s = String(title || '');
+s = s.replace(/[０-９Ａ-Ｚａ-ｚ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+s = s.replace(/[\s　]+/g, forDisplay? ' ': '');
+s = s.replace(/^\d{1,3}[_＿・.、\-]/, '');
+s = s.replace(/[（(][^（）()]*[都道府県市区町村][）)]$/, '');
+const era = '(?:令和|平成|昭和|大正|明治)(?:元|\\d{1,2})年(?:度|版)?';
+s = s.replace(new RegExp(era + '(?:[・~〜～\\-]?' + era + ')?', 'g'), '');
+s = s.replace(/[RHS]\d{1,2}(?:年度|年)?/g, '');
+s = s.replace(/\d{4}(?:年度|年版|年)?/g, '');
+s = s.replace(/[~〜～]\d{0,4}/g, '');
+s = s.replace(/\d{1,2}月\d{1,2}日/g, '');
+s = s.replace(/\d{1,2}月(?:分|版)/g, '');
+s = s.replace(/第\d+四半期/g, '');
+s = s.replace(/第\d+回/g, '');
+s = s.replace(/(上半期|下半期)/g, '');
+s = s.replace(/執行の/g, '');
+s = s.replace(/\d{1,3}歳(?:以上|以下|未満)?/g, '');
+s = s.replace(/\d{1,2}代/g, '');
+s = s.replace(/[（(][^（）()]*地区[）)]/g, '');
+s = s.replace(/[（(](?:データ)?[）)]/g, '');
+s = s.replace(/[（(]\d+[）)]$/, '');
+s = s.replace(/その\d+$/, '');
+if (!forDisplay) {
+s = s.replace(/[・、,，]/g, '');
+s = s.replace(/及び/g, 'および');
+/* 束ね漏れの吸収（判定キーのみ）：
+   自治体名の有無（「大分県新規学卒者実態調査」と「新規学卒者実態調査」）、
+   接尾辞「一覧」の有無（「介護保険指定事業所一覧」と「介護保険指定事業所」）、
+   「確定値／確報値」等の表記違い */
+s = s.replace(/^[\[［【][^\]］】]*[\]］】]/, '');
+if (SITE.orgName && s.startsWith(SITE.orgName)) s = s.slice(SITE.orgName.length);
+s = s.replace(/[（(](?:確定値|確報値|速報値|暫定値)[）)]/g, '');
+s = s.replace(/(?:確定値|確報値|速報値|暫定値)$/, '');
+s = s.replace(/(?:一覧表|一覧|リスト)(?=[（(]|$)/g, '');
+}
+s = s.replace(/^[\s・\-ー]+|[\s・\-ー]+$/g, '');
+return s;
+}
+
+const STOP_TOKENS = new Set(['一覧', '情報', 'データ', '施設', '調査', '統計', '状況', '結果', '事業', '関連', '一覧表', '件数', '年度', '現在', '市内', '県内', '町内', '区内', '全国', '日本', '市立', '県立', '町立', '公立', '私立', 'その他', 'について', 'における', 'に関する', '及び', 'および', 'データセット', 'オープンデータ']);
+
+/* 刊行物シリーズ：統計年鑑等の章・版をまとめる。
+   表記ゆれ（「大分県統計　付表」）や誤記（「統計建艦」）も吸収する。
+   戻り値は刊行物名（例「大分県統計年鑑」）。該当しなければ null */
+function publicationOf(title) {
+  let s = String(title || '');
+  s = s.replace(/[０-９Ａ-Ｚａ-ｚ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+  s = s.replace(/^[\[［【][^\]］】]*[\]］】]\s*/, '');
+  const era = '(?:令和|平成|昭和|大正|明治)(?:元|\\d{1,2})年(?:度|版)?';
+  s = s.replace(new RegExp('^' + era + '(?:[・~〜～\-]' + era + ')?'), '');
+  s = s.replace(/^\d{4}(?:年度|年版|年)?/, '');
+  const m = s.match(/^(.{0,16}?統計(?:年[鑑艦]|建艦|書)?)(?:[\s　]+(?:\d|付表)|$)/);
+  if (!m) return null;
+  let name = m[1].replace(/[\s　]+/g, '');
+  if (/統計$/.test(name)) name += '年鑑'; // 「大分県統計　付表」→「大分県統計年鑑」
+  name = name.replace(/統計建艦$/, '統計年鑑');
+  return name.length >= 4 ? name : null;
+}
+
+/* 刊行物の分野は内容で決める。刊行物名に分野を示す語があればその分野
+   （交通統計年鑑→交通）、なければ人口・統計（自治体の統計年鑑）。
+   「統計」等の汎用語は分野の根拠にしない */
+function publicationField(name) {
+  let best = '人口・統計'; let bv = 0;
+  for (const f of FIELD_ORDER.slice(0, -1)) {
+    let s = 0;
+    for (const kw of FIELD_KEYWORDS[f]) {
+      if (WEAK_KW.has(kw)) continue;
+      if (name.includes(kw)) s += STRONG_KW.has(kw) ? 2 : 1;
+    }
+    if (s > bv) { bv = s; best = f; }
+  }
+  return best;
+}
+
+/* 調査刊行物シリーズ：世論調査・基礎調査は刊行物的に束ねる。
+   テーマ別・回別・集計表別に割れていても調査名でまとめる
+   （例「第34回港区民世論調査クロス集計表・災害対策について」→「港区民世論調査」） */
+function surveyOf(title) {
+  let s = String(title || '');
+  s = s.replace(/[０-９Ａ-Ｚａ-ｚ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+  s = s.replace(/^[\[［【][^\]］】]*[\]］】]\s*/, '');
+  s = s.replace(/^第\d+回\s*/, '');
+  const era = '(?:令和|平成|昭和|大正|明治)(?:元|\\d{1,2})年(?:度|版)?';
+  s = s.replace(new RegExp('^' + era + '(?:[・~〜～\\-]' + era + ')?'), '');
+  s = s.replace(/^\d{4}(?:年度|年版|年)?/, '');
+  const m = s.match(/^(.{2,24}?(?:世論調査|基礎調査))/);
+  return m ? m[1].replace(/[\s　]+/g, '') : null;
+}
+
+/* 規格・共通接尾辞シリーズ：GTFS等の規格名で終わるものを束ねる */
+const STANDARD_SUFFIXES = [
+  { re: /GTFS(?:-JP)?(?:データ)?\s*$/i, name: 'GTFSデータ' },
+];
+function standardOf(title) {
+  const s = String(title || '');
+  for (const st of STANDARD_SUFFIXES) if (st.re.test(s)) return st.name;
+  return null;
+}
+
+/* ノード = シリーズ束 or 単独データセット */
+const nodeTitle = (node) => node.series || node.datasets[0].title || '';
+
+/* 全データセットから階層（分野 → シリーズ → データセット）を組み立てる。
+   子数の上限は設けない。意味のある束ねだけを行う */
+function buildHierarchy(datasets) {
+  const usable = datasets.filter((ds) => {
+    const o = overrideOf(ds);
+    return !(o && o.exclude);
+  });
+  const nodes = [];
+  const inSeries = new Set();
+  const addSeries = (name, members, field) => {
+    members.forEach((d) => inSeries.add(d));
+    nodes.push({ series: name, datasets: members, field: field || seriesField(members) });
+  };
+  const groupBy = (keyFn) => {
+    const map = new Map();
+    for (const ds of usable) {
+      if (inSeries.has(ds)) continue;
+      const o = overrideOf(ds);
+      if (o && 'series' in o) continue;
+      const key = keyFn(ds);
+      if (!key) continue;
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(ds);
+    }
+    return map;
+  };
+  // 1) 刊行物（統計年鑑等）：章の内容で分野に散らさず、刊行物として束ねる。
+  //    分野は刊行物名の内容で決める（交通統計年鑑は交通）
+  for (const [name, members] of groupBy((ds) => publicationOf(ds.title))) {
+    if (members.length >= 2) addSeries(name, members, publicationField(name));
+  }
+  // 1.5) 調査刊行物（世論調査・基礎調査）：テーマ別・回別を調査名で束ねる
+  for (const [name, members] of groupBy((ds) => surveyOf(ds.title))) {
+    if (members.length >= 2) addSeries(name, members);
+  }
+  // 2) 規格・共通接尾辞（GTFS等）
+  for (const [name, members] of groupBy((ds) => standardOf(ds.title))) {
+    if (members.length >= 2) addSeries(name, members);
+  }
+  // 3) 正規化名が一致する系列（時間・地区・年代違い）
+  const byKey = new Map();
+  for (const ds of usable) {
+    if (inSeries.has(ds)) continue;
+    const o = overrideOf(ds);
+    let key = null;
+    if (o && 'series' in o) key = o.series;
+    else {
+      const k = normalizeTitle(ds.title);
+      key = k.length >= 3 ? k : null;
+    }
+    if (key) {
+      if (!byKey.has(key)) byKey.set(key, []);
+      byKey.get(key).push(ds);
+    }
+  }
+  for (const [key, members] of byKey) {
+    if (members.length < 2) continue;
+    const sorted = [...members].sort((a, b) =>
+      String(b.metadata_modified || '').localeCompare(String(a.metadata_modified || '')));
+    const o = overrideOf(sorted[0]);
+    addSeries((o && o.series) || normalizeTitle(sorted[0].title, true) || key, members);
+  }
+  // 4) 接頭辞が共通する系列（「○○・△△」「○○（△△）」の○○、3件以上）
+  const byPrefix = new Map();
+  for (const ds of usable) {
+    if (inSeries.has(ds)) continue;
+    const o = overrideOf(ds);
+    if (o && 'series' in o) continue;
+    let t = String(ds.title || '').replace(/^[\[［]*[\]］】]\s*/, '');
+    t = t.replace(/^(?:令和|平成|昭和|大正|明治)(?:元|\d{1,2})年(?:度|版)?[・\s]*/, '');
+    const m = t.match(/^(.{4,}?)[・：:／（(]/);
+    if (!m) continue;
+    const prefix = m[1].trim();
+    if (prefix.length < 4 || STOP_TOKENS.has(prefix)) continue;
+    if (/^(?:令和|平成|昭和|大正|明治|\d)/.test(prefix)) continue;
+    /* 判定キーは正規化する（自治体名の有無、接尾辞「一覧」の有無で
+       割れないように。例「介護保険指定事業所一覧（…）」と
+       「介護保険指定事業所（…）」は同じシリーズ） */
+    let key = prefix.replace(/[\s　]+/g, '');
+    if (SITE.orgName && key.startsWith(SITE.orgName)) key = key.slice(SITE.orgName.length);
+    key = key.replace(/(?:一覧表|一覧|リスト)$/, '');
+    if (key.length < 3 || STOP_TOKENS.has(key)) continue;
+    if (!byPrefix.has(key)) byPrefix.set(key, { members: [], prefixes: new Map() });
+    const entry = byPrefix.get(key);
+    entry.members.push(ds);
+    entry.prefixes.set(prefix, (entry.prefixes.get(prefix) || 0) + 1);
+  }
+  for (const [key, entry] of byPrefix) {
+    const { members, prefixes } = entry;
+    if (members.length < 3 || members.some((d) => inSeries.has(d))) continue;
+    /* 表示名は元の表記を保つ（最も多い接頭辞から接尾辞「一覧」だけ落とす。
+       自治体名は落とさない。「港区の環境に関する…」が「の環境…」にならないように） */
+    const display = [...prefixes.entries()].sort((a, b) => b[1] - a[1])[0][0]
+      .replace(/(?:一覧表|一覧|リスト)$/, '');
+    addSeries(display.length >= 3 ? display : key, members);
+  }
+  // 5) 単独データセット
+  for (const ds of usable) {
+    if (!inSeries.has(ds)) nodes.push({ series: null, datasets: [ds], field: fieldOf(ds) });
+  }
+  // 分野（最大グループ）は件数によらず常に出す
+  const fields = FIELD_ORDER
+    .map((f) => ({ field: f, nodes: nodes.filter((n) => n.field === f) }))
+    .filter((x) => x.nodes.length)
+    .map((x) => ({
+      field: x.field,
+      count: x.nodes.reduce((n, node) => n + node.datasets.length, 0),
+      items: x.nodes.length,
+      nodes: sortNodes(x.nodes),
+    }));
+  const seriesCount = nodes.filter((n) => n.series).length;
+  const itemCount = nodes.length;
+  return { fields, total: usable.length, seriesCount, itemCount };
+}
+
+/* ノードの並び順（並び替え指定に従う） */
+function sortNodes(nodes) {
+  const arr = [...nodes];
+  const latest = (node) => node.datasets.reduce(
+    (m, ds) => Math.max(m, Date.parse(ds.metadata_modified || '') || 0), 0);
+  if (sortEl && sortEl.value === 'title') {
+    arr.sort((a, b) => nodeTitle(a).localeCompare(nodeTitle(b), 'ja'));
+  } else if (sortEl && sortEl.value === 'resources') {
+    const rc = (node) => node.datasets.reduce((n, ds) => n + (ds.resources || []).length, 0);
+    arr.sort((a, b) => rc(b) - rc(a));
+  } else {
+    arr.sort((a, b) => latest(b) - latest(a));
+  }
+  return arr;
+}
+
+/* ================= 表示 ================= */
+
+/* プレビュー可能な形式。別ページ（preview.html）で開く。
+   無理な形式（XLS/XLSX/ZIP等）はプレビューボタン自体を出さない */
+const PREVIEW_KINDS = {
+  PDF: 'pdf', CSV: 'csv', TSV: 'csv',
+  JPEG: 'image', JPG: 'image', PNG: 'image', GIF: 'image', WEBP: 'image', SVG: 'image',
+  GEOJSON: 'json', JSON: 'json',
+  TXT: 'text', KML: 'text', GML: 'text', XML: 'text',
+  HTML: 'html', HTM: 'html',
+};
+const previewKindOf = (r) => {
+  const byFormat = PREVIEW_KINDS[formatOf(r)];
+  if (byFormat) return byFormat;
+  const m = String(r.url || '').split(/[?#]/)[0]
+    .match(/\.(pdf|csv|tsv|jpe?g|png|gif|webp|svg|geojson|json|txt|kml|gml|xml|html?)$/i);
+  return m ? PREVIEW_KINDS[m[1].toUpperCase().replace('JPG', 'JPEG')] || null : null;
+};
+
+function resourceRow(r, datasetTitle) {
+  const url = safeUrl(r.url);
+  const name = r.name || r.description || url || '（名称なし）';
+  const meta = [fmtSize(r.size), fmtDate(r.last_modified || r.created)]
+    .filter(Boolean).join('｜');
+  const head = url
+    ? `<a class="res-name" href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`
+    : `<span class="res-name">${esc(name)}</span>`;
+  const desc = r.description && r.description !== name
+    ? `<span class="res-desc">${esc(r.description)}</span>` : '';
+  let buttons = '';
+  if (url) {
+    // 中継対象ホストは中継経由で添付ファイルとして保存させる
+    let downloadUrl = url;
+    if (SITE.useProxy) {
+      try {
+        if ((SITE.dataHosts || []).includes(new URL(url).hostname)) {
+          downloadUrl = '/proxy/data?download=1&url=' + encodeURIComponent(url);
+        }
+      } catch (e) { /* 直接リンクのまま */ }
+    }
+    const kind = previewKindOf(r);
+    if (kind) {
+      const q = new URLSearchParams({ url, kind, name, dataset: datasetTitle || '' });
+      buttons += `<a class="res-btn res-preview" href="preview.html?${esc(q.toString())}" target="_blank" rel="noopener">プレビュー</a>`;
+    }
+    buttons += `<a class="res-btn res-download" href="${esc(downloadUrl)}" download>ダウンロード</a>`;
+  }
+  return `<li class="res-item">
+    <span class="badge">${esc(formatOf(r))}</span>
+    <span class="res-info">${head}${desc}</span>
+    <span class="res-buttons">${buttons}</span>
+    <span class="res-meta">${esc(meta)}</span>
+  </li>`;
+}
+
+/* 30件ずつの遅延表示（件数対策。階層の分割はしない） */
+function renderLazy(container, items, renderItem) {
+  let shown = 0;
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'catalog-more';
+  const step = () => {
+    const next = items.slice(shown, shown + PAGE_RENDER);
+    for (const item of next) container.insertBefore(renderItem(item), more);
+    shown += next.length;
+    if (shown >= items.length) more.remove();
+    else more.textContent = `もっと見る（残り${items.length - shown}件）`;
+  };
+  more.addEventListener('click', step);
+  container.appendChild(more);
+  step();
+}
+
+/* 最小単位＝同じデータを示す別ファイル形式のリソースの集まり。
+   別データのファイルを形式（PDF等）でまとめることはしない。
+   同じデータかは、拡張子と形式名を取り除いた名前の一致で判定する。
+   系列データ（年度別ファイル等）が1データセットに入っている場合は
+   ファイル単位で並べ、多い場合のみ年で分ける（年→ファイル）。 */
+function resourceBaseKey(r) {
+  let name = String(r.name || '');
+  if (!name && r.url) {
+    try { name = decodeURIComponent(new URL(r.url).pathname.split('/').pop() || ''); } catch (e) { name = ''; }
+  }
+  return name
+    .replace(/\.[A-Za-z0-9]{2,5}$/, '')
+    .replace(/[（(\[【]\s*(csv|tsv|pdf|xls|xlsx|geojson|json|xml|zip|shp|kml|txt|html?)\s*[）)\]】]/gi, '')
+    .replace(/[\s　_\-・/／]+/g, '')
+    .toLowerCase();
+}
+function renderResources(container, resources, datasetTitle) {
+  const resList = (list) => (parent) => {
+    const ul = document.createElement('ul');
+    ul.className = 'res-list';
+    parent.appendChild(ul);
+    renderLazy(ul, list, (r) => {
+      const li = document.createElement('template');
+      li.innerHTML = resourceRow(r, datasetTitle);
+      return li.content.firstElementChild;
+    });
+  };
+  // 同じデータ（最小単位）ごとにまとめ、単位内は形式順、単位間は名前順
+  const units = new Map();
+  for (const r of resources) {
+    const k = resourceBaseKey(r) || String(r.id || r.url || Math.random());
+    if (!units.has(k)) units.set(k, []);
+    units.get(k).push(r);
+  }
+  const sorted = [...units.values()]
+    .map((list) => list.sort((a, b) => formatOf(a).localeCompare(formatOf(b))))
+    .sort((a, b) => String(a[0].name || '').localeCompare(String(b[0].name || ''), 'ja', { numeric: true }))
+    .flat();
+  const yearOf = (r) => {
+    const m = String(r.name || r.description || '')
+      .match(/(令和|平成|昭和)(元|\d{1,2})年|(\d{4})年/);
+    return m ? m[0] : null;
+  };
+  if (sorted.length > PAGE_RENDER) {
+    const byYear = new Map(); const noYear = [];
+    for (const r of sorted) {
+      const y = yearOf(r);
+      if (y) {
+        if (!byYear.has(y)) byYear.set(y, []);
+        byYear.get(y).push(r);
+      } else noYear.push(r);
+    }
+    if (byYear.size >= 2 && noYear.length < sorted.length / 2) {
+      const years = [...byYear.entries()].sort((a, b) => a[0].localeCompare(b[0], 'ja', { numeric: true }));
+      for (const [y, rs] of years) {
+        container.appendChild(collapsibleSection('catalog-subgroup', y, rs.length + '件', resList(rs)));
+      }
+      if (noYear.length) resList(noYear)(container);
+      return;
+    }
+  }
+  resList(sorted)(container);
+}
+
+function datasetCard(ds) {
+  const resources = ds.resources || [];
+  const formats = [...new Set(resources.map(formatOf))];
+  const meta = [
+    fmtDate(ds.metadata_modified) ? '更新 ' + fmtDate(ds.metadata_modified) : '',
+    'ファイル ' + resources.length + '件',
+    ds.license_title || '',
+  ].filter(Boolean).join('｜');
+  const notes = ds.notes ? `<p class="ds-notes">${esc(ds.notes)}</p>` : '';
+  const official = CATALOG_DATASET_URL && ds.name
+    ? `<p class="ds-official"><a href="${esc(CATALOG_DATASET_URL + encodeURIComponent(ds.name))}" target="_blank" rel="noopener">公式カタログで詳細を見る</a></p>`
+    : '';
+  const card = document.createElement('article');
+  card.className = 'catalog-card';
+  card.innerHTML = `
+    <button type="button" class="ds-head" aria-expanded="false">
+      <span class="ds-title-text">${esc(ds.title || ds.name || '（名称なし）')}</span>
+      <span class="ds-formats">${formats.map((f) => `<span class="badge">${esc(f)}</span>`).join('')}</span>
+      <span class="ds-toggle" aria-hidden="true">▸</span>
+    </button>
+    <p class="ds-meta">${esc(meta)}</p>
+    <div class="ds-body" hidden>
+      ${notes}
+      <div class="res-formats"></div>
+      ${official}
+    </div>`;
+  const head = card.querySelector('.ds-head');
+  const body = card.querySelector('.ds-body');
+  let rendered = false;
+  head.addEventListener('click', () => {
+    const open = body.hidden;
+    if (open && !rendered) {
+      const box = card.querySelector('.res-formats');
+      if (resources.length) renderResources(box, resources, ds.title || ds.name || '');
+      else box.innerHTML = '<p class="ds-notes">ファイルがありません</p>';
+      rendered = true;
+    }
+    body.hidden = !open;
+    head.setAttribute('aria-expanded', String(open));
+    card.classList.toggle('open', open);
+  });
+  return card;
+}
+
+/* 並び順をデータセット配列へ適用 */
+function sortDatasets(list) {
+  const arr = [...list];
+  if (sortEl.value === 'title') {
+    arr.sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'ja'));
+  } else if (sortEl.value === 'resources') {
+    arr.sort((a, b) => (b.resources || []).length - (a.resources || []).length);
+  } else {
+    arr.sort((a, b) => String(b.metadata_modified || '').localeCompare(String(a.metadata_modified || '')));
+  }
+  return arr;
+}
+
+/* 折りたたみセクション（分野・グループ・形式共通）。中身は初回展開時に描画 */
+function collapsibleSection(className, title, countText, renderBody) {
+  const section = document.createElement('section');
+  section.className = className;
+  section.innerHTML = `
+    <button type="button" class="sec-head" aria-expanded="false">
+      <span class="sec-title">${esc(title)}</span>
+      <span class="sec-count">${esc(countText)}</span>
+      <span class="ds-toggle" aria-hidden="true">▸</span>
+    </button>
+    <div class="sec-body" hidden></div>`;
+  const head = section.querySelector('.sec-head');
+  const body = section.querySelector('.sec-body');
+  let rendered = false;
+  head.addEventListener('click', () => {
+    const open = body.hidden;
+    if (open && !rendered) { renderBody(body); rendered = true; }
+    body.hidden = !open;
+    head.setAttribute('aria-expanded', String(open));
+    section.classList.toggle('open', open);
+  });
+  return section;
+}
+
+function renderNodes(container, nodes) {
+  renderLazy(container, nodes, (node) => {
+    if (node.series) {
+      return collapsibleSection(
+        'catalog-series', node.series, node.datasets.length + '件',
+        (body) => renderLazy(body, sortDatasets(node.datasets), datasetCard));
+    }
+    return datasetCard(node.datasets[0]);
+  });
+}
+
+function renderHierarchy() {
+  const { fields, total, seriesCount } = buildHierarchy(allDatasets);
+  listEl.innerHTML = '';
+  moreBtn.hidden = true;
+  const parts = [`${fields.length}分野`];
+  if (seriesCount) parts.push(`シリーズ${seriesCount}組`);
+  countEl.textContent = `全 ${total} 件（${parts.join('、')}）`;
+  for (const entry of fields) {
+    listEl.appendChild(collapsibleSection(
+      'catalog-field', entry.field, entry.count + '件',
+      (body) => renderNodes(body, entry.nodes)));
+  }
+}
+
+function renderMore() {
+  const next = filtered.slice(shown, shown + PAGE_RENDER);
+  for (const ds of next) listEl.appendChild(datasetCard(ds));
+  shown += next.length;
+  moreBtn.hidden = shown >= filtered.length;
+  countEl.textContent = filtered.length === allDatasets.length
+    ? `全 ${allDatasets.length} 件（${shown} 件表示中）`
+    : `${filtered.length} 件（全 ${allDatasets.length} 件中、${shown} 件表示中）`;
+}
+
+function applyFilter() {
+  const q = searchEl.value.trim().toLowerCase();
+  const fmt = formatEl.value;
+  // 検索・形式フィルタ中、または一覧表示指定時はフラット表示
+  if (!q && !fmt && (!viewEl || viewEl.value === 'hierarchy')) {
+    renderHierarchy();
+    return;
+  }
+  filtered = allDatasets.filter((ds) => {
+    const o = overrideOf(ds);
+    if (o && o.exclude) return false;
+    if (fmt && !(ds.resources || []).some((r) => formatOf(r) === fmt)) return false;
+    if (!q) return true;
+    const hay = [ds.title, ds.notes, ...(ds.tags || []).map((t) => t.name),
+      ...(ds.resources || []).map((r) => r.name)].join(' ').toLowerCase();
+    return q.split(/\s+/).every((w) => hay.includes(w));
+  });
+  filtered = sortDatasets(filtered);
+  shown = 0;
+  listEl.innerHTML = '';
+  if (!filtered.length) {
+    countEl.textContent = '該当するデータセットがありません';
+    moreBtn.hidden = true;
+    return;
+  }
+  renderMore();
+}
+
+async function init() {
+  try {
+    const all = [];
+    for (let start = 0; ; start += API_PAGE_SIZE) {
+      const fq = SITE.catalogAllFq ? `&fq=${encodeURIComponent(SITE.catalogAllFq)}` : '';
+      const resp = await fetch(`${API_BASE}package_search?rows=${API_PAGE_SIZE}&start=${start}${fq}`);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const json = await resp.json();
+      const page = (json.result && json.result.results) || [];
+      all.push(...page);
+      const count = (json.result && json.result.count) || all.length;
+      if (!page.length || all.length >= count) break;
+    }
+    allDatasets = SITE.orgPrefix
+      ? all.filter((d) => ((d.organization && d.organization.name) || '').startsWith(SITE.orgPrefix))
+      : all;
+  } catch (e) {
+    countEl.textContent = 'データセット一覧を取得できませんでした。通信環境を確認して再読み込みしてください。';
+    return;
+  }
+  // 形式フィルタの選択肢（件数の多い順）
+  const fmtCount = new Map();
+  for (const ds of allDatasets) {
+    for (const f of new Set((ds.resources || []).map(formatOf))) {
+      fmtCount.set(f, (fmtCount.get(f) || 0) + 1);
+    }
+  }
+  for (const [f, n] of [...fmtCount.entries()].sort((a, b) => b[1] - a[1])) {
+    const opt = document.createElement('option');
+    opt.value = f;
+    opt.textContent = `${f}（${n}件）`;
+    formatEl.appendChild(opt);
+  }
+  applyFilter();
+}
+
+searchEl.addEventListener('input', applyFilter);
+formatEl.addEventListener('change', applyFilter);
+sortEl.addEventListener('change', applyFilter);
+if (viewEl) viewEl.addEventListener('change', applyFilter);
+moreBtn.addEventListener('click', renderMore);
+init();

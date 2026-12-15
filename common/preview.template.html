@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- {{title}} ファイルプレビュー  Copyright (C) 2026 chaton.rw
+     SPDX-License-Identifier: GPL-3.0-or-later  (see LICENSE) -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ファイルプレビュー｜{{title}}</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="catalog.css">{{gaTag}}
+</head>
+<body class="catalog-page preview-page">
+<header>
+  <div class="header-main">
+    <h1>{{orgName}}データカタログ</h1>
+    <span class="header-links"><a href="catalog.html">カタログに戻る</a><a id="mapLink" href="index.html">マップに進む</a>{{portalLink}}</span>
+  </div>
+  <p class="unofficial">このサイトは個人が作成・運営する非公式サイトです。{{unofficialNote}}。</p>
+</header>
+
+<main class="catalog-main preview-main">
+  <p class="preview-dataset" id="previewDataset"></p>
+  <h2 class="preview-title" id="previewTitle">ファイルプレビュー</h2>
+  <p class="preview-actions">
+    <a id="previewDownload" class="preview-btn primary" href="#" download>ダウンロード</a>
+    <a id="previewOpen" class="preview-btn" href="#" target="_blank" rel="noopener">公開先で開く</a>
+    <a class="preview-btn" href="catalog.html">カタログに戻る</a>
+    <span id="previewNote" class="preview-note"></span>
+  </p>
+  <div id="previewBody" class="preview-body">
+    <p class="preview-msg">読み込み中…</p>
+  </div>
+  <noscript><p>プレビューの表示にはJavaScriptが必要です。「公開先で開く」からファイルをご覧ください。</p></noscript>
+</main>
+
+<footer>
+  <span>出典：{{orgName}}オープンデータ（<a href="{{catalogUrl}}" target="_blank" rel="noopener">{{catalogName}}</a>）</span>
+  <span class="foot-sep">｜</span>
+  <span>運営：個人（非公式）</span>
+  <span class="foot-sep">｜</span>
+  <span>連絡先：<a href="mailto:chaton.rw@gmail.com">chaton.rw@gmail.com</a></span>
+</footer>
+
+<script>window.SITE_CONFIG = {{siteConfigJson}};</script>
+<script src="preview.js"></script>
+</body>
+</html>
