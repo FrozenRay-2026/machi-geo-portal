@@ -1,0 +1,47 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。佐世保市が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogDatasetUrl": "https://data.bodik.jp/ja/dataset/",
+  "catalogAllFq": "organization:422029",
+  "catalogFq": "organization:422029 AND res_format:GeoJSON",
+  "center": [
+   33.18,
+   129.72
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "健康・福祉",
+   "観光・文化",
+   "施設・行政",
+   "まちづくり",
+   "その他"
+  ],
+  "orgName": "佐世保市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "佐世保市オープンデータカタログサイト",
+ "catalogUrl": "https://odcs.bodik.jp/422029/",
+ "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/422029/\" target=\"_blank\" rel=\"noopener\">佐世保市オープンデータカタログサイト</a>で公開されている佐世保市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "佐世保市",
+ "osmExtra": "",
+ "readmeData": "GeoJSON保有8データセット全件（期日前・当日投票所、給水スポット、犬猫の飼い主支援、\n地区自治協議会・町内会、公園トイレ、認知症カフェ、塗分け用ポリゴン）。\n各データセットとも最新のGeoJSONだけを対象とする。地区自治協議会・町内会は\n町内会ポリゴンと町内会名称ポイントの2リソース（自治協議会ポリゴンは\n町内会ポリゴンと同一ファイルのため出さない）。",
+ "readmeIntro": "佐世保市オープンデータカタログ（BODIK）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイトの試作。姫路市オープンデータマップのUIを踏襲。",
+ "readmeProxy": "BODIK（data.bodik.jp）はCORSが開いていないため、カタログAPIとGeoJSONは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。\n\n- `/proxy/api/<action>?...` → `https://data.bodik.jp/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → GeoJSONファイル（`https://data.bodik.jp` 配下のみ許可。他ホストは403）",
+ "searchExamples": "投票所、給水、公園",
+ "sizeNote": "件数の多いデータは読み込み前に確認が出ます。",
+ "title": "佐世保市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、佐世保市とは関係がありません。",
+ "unofficialNote": "佐世保市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "data.bodik.jp",
+  "dataHost": "data.bodik.jp",
+  "userAgent": "sasebo-open-data-map"
+ },
+ "zipPath": "sasebo-open-data-map.zip",
+ "portalUrl": "https://open-data-map-hub.pages.dev"
+}
