@@ -1,0 +1,49 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。和歌山県が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogDatasetUrl": "https://data.bodik.jp/ja/dataset/",
+  "catalogAllFq": "organization:300004",
+  "catalogFq": "organization:300004 AND res_format:GeoJSON",
+  "center": [
+   33.9,
+   135.5
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "orgName": "和歌山県",
+  "useProxy": true,
+  "zoom": 9
+ },
+ "catalogName": "和歌山県オープンデータカタログサイト",
+ "catalogUrl": "https://odcs.bodik.jp/300004/",
+ "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/300004/\" target=\"_blank\" rel=\"noopener\">和歌山県オープンデータカタログサイト</a>で公開されている和歌山県のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "和歌山県",
+ "osmExtra": "",
+ "readmeData": "GeoJSON保有10データセット全件（61リソース）。福祉のまちづくりマップ公共施設、\n子育て支援パスポート協賛店、地価調査・地価公示、環境保全図、屋外広告物規制、\n特定景観形成地域、埋蔵文化財包蔵地、道路規制情報、異常気象時の道路規制、\n福祉避難所。テーマが分かれるものはテーマごとにリソースを出す。\n埋蔵文化財包蔵地の引出し線・番号は属性が空の地図表現用補助データのため出さない。",
+ "readmeIntro": "和歌山県オープンデータカタログ（BODIK）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイトの試作。姫路市オープンデータマップのUIを踏襲。",
+ "readmeProxy": "カタログAPI（data.bodik.jp）とGeoJSON実ファイル（wakayamaken.geocloud.jp）は\nどちらもCORSが開いていないため、同梱の `_worker.js`\n（Cloudflare Pages Functions / Advanced Mode）が同一オリジンで中継する。\nGeoJSON配信サーバはブラウザ以外のUser-Agentを403で弾くため、\n中継のUser-AgentはMozilla互換表記にしている。\n\n- `/proxy/api/<action>?...` → `https://data.bodik.jp/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → GeoJSONファイル（`https://wakayamaken.geocloud.jp` 配下のみ許可。他ホストは403）",
+ "searchExamples": "福祉、避難所、公園",
+ "sizeNote": "件数の多いデータは読み込み前に確認が出ます。",
+ "title": "和歌山県オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、和歌山県とは関係がありません。",
+ "unofficialNote": "和歌山県および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "data.bodik.jp",
+  "dataHost": "wakayamaken.geocloud.jp",
+  "userAgent": "Mozilla/5.0 (compatible; wakayama-open-data-map)"
+ },
+ "zipPath": "wakayama-open-data-map.zip",
+ "portalUrl": "https://open-data-map-hub.pages.dev"
+}
