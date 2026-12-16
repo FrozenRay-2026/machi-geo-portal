@@ -1,0 +1,49 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。熊本県が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogAllFq": "organization:430005",
+  "catalogDatasetUrl": "https://data.bodik.jp/ja/dataset/",
+  "catalogFq": "organization:430005 AND (res_format:shape OR res_format:QGIS)",
+  "center": [
+   32.7898,
+   130.7416
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "施設・行政",
+   "まちづくり",
+   "その他"
+  ],
+  "orgName": "熊本県",
+  "useProxy": true,
+  "zoom": 9
+ },
+ "catalogName": "熊本県オープンデータカタログサイト",
+ "catalogUrl": "https://odcs.bodik.jp/430005/",
+ "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/430005/\" target=\"_blank\" rel=\"noopener\">熊本県オープンデータカタログサイト</a>で公開されている熊本県のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "熊本県",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "GeoJSONはないがSHAPE形式の県有林小班界（R07）・津波浸水想定区域図を地図対象として登録。洪水浸水想定区域図（12ファイル・計約3.6GB）と高潮浸水想定区域図（3ファイル・計約495MB）は巨大なため kind:none でメタデータのみ登録し地図一覧には出していない。カタログ全428件。",
+ "readmeIntro": "熊本県オープンデータカタログ（BODIK）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "BODIK（data.bodik.jp）はCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。\n\n- `/proxy/api/<action>?...` → `https://data.bodik.jp/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → データファイル（`https://data.bodik.jp` 配下のみ許可。他ホストは403）",
+ "searchExamples": "浸水、避難",
+ "sizeNote": "件数の多いデータは読み込み前に確認が出ます。",
+ "title": "熊本県オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、熊本県とは関係がありません。",
+ "unofficialNote": "熊本県および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "data.bodik.jp",
+  "dataHost": "data.bodik.jp",
+  "userAgent": "kumamotoken-open-data-map"
+ },
+ "zipPath": "kumamotoken-open-data-map.zip"
+}
