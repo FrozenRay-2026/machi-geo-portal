@@ -1,0 +1,417 @@
+/* オープンデータマップ 共通カタログページ  Copyright (C) 2026 chaton.rw
+   SPDX-License-Identifier: GPL-3.0-or-later  (see LICENSE) */
+/* style.css（地図ページ用）を土台に、カタログページ分だけ上書き・追加する。
+   ボタン高さは文字に対して高くしすぎない（スマホでも地図ページと統一）。
+   色は変数に集約し、prefers-color-scheme: dark で差し替える。 */
+:root {
+  --cat-bg: #f7f7f5; --cat-surface: #fff; --cat-text: #222;
+  --cat-muted: #666; --cat-faint: #888;
+  --cat-border: #ddd; --cat-border-soft: #eee; --cat-input-border: #bbb;
+  --cat-accent: #1f5fa8; --cat-accent-dark: #174a82; --cat-accent-soft: #eef2f7;
+  --cat-on-accent: #fff; --cat-focus: #d35400;
+  --cat-field-border: #cfdce9; --cat-field-title: #173f6e;
+  --cat-series-border: #b9c9da;
+  --cat-group-bg: #f4f7fb; --cat-group-border: #d7e2ee; --cat-sub-border: #c4d2e0;
+  --cat-format-bg: #fbfaf7; --cat-format-border: #e3ddcf;
+  --cat-new-bg: #c25e00; --cat-shadow: rgba(0, 0, 0, .18);
+  --cat-fresh-month: #d32f2f; --cat-fresh-year: #f9a825;
+  --cat-fresh-3year: #2e7d32; --cat-fresh-old: #9e9e9e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --cat-bg: #16181d; --cat-surface: #1f2229; --cat-text: #e8eaed;
+    --cat-muted: #a7adb8; --cat-faint: #8b929e;
+    --cat-border: #3a3f4a; --cat-border-soft: #2c3038; --cat-input-border: #4a505c;
+    --cat-accent: #7ab3e8; --cat-accent-dark: #a8cdf2; --cat-accent-soft: #24344a;
+    --cat-on-accent: #10233a; --cat-focus: #ffa94d;
+    --cat-field-border: #33506f; --cat-field-title: #bcd7f5;
+    --cat-series-border: #3d5a7a;
+    --cat-group-bg: #1c2735; --cat-group-border: #2f435c; --cat-sub-border: #3a4d63;
+    --cat-format-bg: #26231c; --cat-format-border: #4a4433;
+    --cat-new-bg: #e08a3c; --cat-shadow: rgba(0, 0, 0, .55);
+    --cat-fresh-month: #ff6b6b; --cat-fresh-year: #ffd43b;
+    --cat-fresh-3year: #69db7c; --cat-fresh-old: #868e96;
+  }
+}
+body.catalog-page { height: auto; min-height: 100dvh; background: var(--cat-bg); color: var(--cat-text); }
+body.catalog-page footer { background: var(--cat-bg); color: var(--cat-muted); border-top-color: var(--cat-border); }
+body.catalog-page footer a { color: var(--cat-accent); }
+body.catalog-page .badge { background: var(--cat-accent-soft); color: var(--cat-accent); }
+body.catalog-page a:focus-visible, body.catalog-page button:focus-visible,
+body.catalog-page input:focus-visible, body.catalog-page select:focus-visible,
+body.catalog-page summary:focus-visible {
+  outline: 3px solid var(--cat-focus); outline-offset: 2px;
+}
+/* ヘッダー（ポータルに戻る等）はマップページと共通（style.css） */
+.catalog-main {
+  flex: 1; width: 100%; max-width: 1180px; margin: 0 auto;
+  padding: 12px 12px 24px; background: var(--cat-bg);
+}
+/* フィルター（データ形式・更新時期・分野）は右側に表示 */
+.catalog-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 16px; align-items: start;
+}
+.catalog-sidebar {
+  grid-column: 2; grid-row: 1;
+  position: sticky; top: 12px;
+  max-height: calc(100dvh - 24px); overflow: auto;
+  background: var(--cat-surface); border: 1px solid var(--cat-border);
+  border-radius: 8px; padding: 10px 12px;
+}
+.catalog-content { grid-column: 1; grid-row: 1; min-width: 0; }
+.catalog-lead { font-size: 13px; line-height: 1.7; margin: 4px 0 12px; }
+.catalog-lead a { color: var(--cat-accent); }
+.catalog-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.catalog-tools input[type="search"] {
+  flex: 1 1 220px; padding: 8px 10px; font-size: 15px;
+  border: 1px solid var(--cat-input-border); border-radius: 6px; min-height: 40px;
+  background: var(--cat-surface); color: var(--cat-text);
+}
+.catalog-tools select {
+  padding: 8px; font-size: 14px; border: 1px solid var(--cat-input-border); border-radius: 6px;
+  min-height: 40px; background: var(--cat-surface); color: var(--cat-text);
+}
+/* 左バーのフィルタ（データ形式→更新時期→大項目の順。伊藤さん指示 2026-12-16） */
+.side-filter { padding: 4px 0; }
+.side-filter + .side-filter { border-top: 1px solid var(--cat-border-soft); margin-top: 4px; }
+.side-filter summary {
+  display: flex; align-items: center; gap: 6px; cursor: pointer;
+  font-size: 14px; font-weight: 700; min-height: 32px; list-style: none;
+  color: var(--cat-text);
+}
+.side-filter summary::-webkit-details-marker { display: none; }
+.side-filter summary::after { content: '▾'; margin-left: auto; color: var(--cat-accent); font-size: 12px; }
+.side-filter:not([open]) summary::after { content: '▸'; }
+.format-selected { font-size: 12px; font-weight: 600; color: var(--cat-accent); }
+.format-list { padding-top: 4px; }
+.side-filter-body { padding: 4px 0 6px; }
+.format-option {
+  display: flex; align-items: center; gap: 8px; padding: 5px 6px;
+  font-size: 13px; cursor: pointer; border-radius: 6px; min-height: 32px;
+}
+.format-option:hover { background: var(--cat-accent-soft); }
+.format-option input[type="checkbox"], .format-option input[type="radio"] { width: 16px; height: 16px; flex: none; margin: 0; }
+.format-name { flex: 1; min-width: 0; word-break: break-word; }
+.format-count {
+  flex: none; font-size: 12px; color: var(--cat-muted);
+  background: var(--cat-accent-soft); border-radius: 999px; padding: 1px 8px;
+}
+.format-clear {
+  display: block; margin: 0 0 4px auto; background: none; border: 0; cursor: pointer;
+  color: var(--cat-accent); font-size: 12px; padding: 4px 8px; min-height: 28px;
+}
+.format-clear:disabled { color: var(--cat-faint); cursor: default; }
+.catalog-count { font-size: 13px; color: var(--cat-muted); margin: 10px 0 8px; }
+.catalog-list { display: flex; flex-direction: column; gap: 8px; }
+.catalog-card { background: var(--cat-surface); border: 1px solid var(--cat-border); border-radius: 8px; padding: 8px 10px; }
+.catalog-card.open { border-color: var(--cat-accent); box-shadow: inset 3px 0 0 var(--cat-accent); }
+.catalog-card .ds-head {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  background: none; border: 0; padding: 4px 0; margin: 0; cursor: pointer;
+  font: inherit; color: inherit; text-align: left; min-height: 36px;
+}
+.catalog-card .ds-title-text { flex: 0 1 auto; min-width: 0; font-weight: 600; font-size: 15px; }
+.catalog-card .ds-head:hover .ds-title-text { color: var(--cat-accent); text-decoration: underline; }
+.catalog-card .ds-formats { flex: none; margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.catalog-card .ds-formats .badge { margin-left: 0; }
+/* 新着バッジは最小単位・リソースの名称に空白を空けて右（伊藤さん指示 2026-12-16） */
+body.catalog-page .ds-new { flex: none; margin-left: .5em; background: var(--cat-new-bg); color: #fff; font-weight: 700; }
+/* 更新の新しさ（色の点）: 1ヶ月以内=赤、1年以内=黄、3年以内=緑、それ以降=灰。
+   点はグループ（分野）・シリーズの名称のすぐ左にだけ付ける */
+.fresh-dot {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  flex: none; vertical-align: baseline;
+}
+.fresh-month { background: var(--cat-fresh-month); }
+.fresh-year { background: var(--cat-fresh-year); }
+.fresh-3year { background: var(--cat-fresh-3year); }
+.fresh-old { background: var(--cat-fresh-old); }
+.fresh-legend { font-size: 12px; color: var(--cat-muted); margin: 8px 0 0; line-height: 1.8; }
+.fresh-legend .fresh-dot { margin: 0 3px 0 10px; }
+.fresh-legend .fresh-dot:first-child { margin-left: 2px; }
+.catalog-card .ds-toggle { flex: none; color: var(--cat-accent); font-size: 14px; transition: transform .15s; }
+.catalog-card.open .ds-toggle { transform: rotate(90deg); }
+.catalog-card .ds-meta { font-size: 12px; color: var(--cat-muted); margin: 2px 0 0; }
+.catalog-card .ds-body { margin-top: 8px; border-top: 1px solid var(--cat-border-soft); padding-top: 8px; }
+.catalog-card .ds-detail-meta { font-size: 12px; color: var(--cat-muted); margin: 0 0 8px; word-break: break-word; }
+.catalog-card .ds-detail-meta a { color: var(--cat-accent); }
+.catalog-card .ds-notes { font-size: 13px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; margin: 0 0 8px; }
+.res-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.res-item {
+  display: flex; align-items: center; gap: 8px;
+  border-top: 1px solid var(--cat-border-soft); padding: 6px 0; font-size: 13px; min-height: 36px;
+}
+.res-item:first-child { border-top: 0; }
+/* 行クリックでプレビュー画面を開く */
+.res-item[data-preview] { cursor: pointer; }
+.res-item[data-preview]:hover { background: var(--cat-accent-soft); }
+.res-format { flex: none; margin-left: 0; font-weight: 700; min-width: 52px; text-align: center; }
+.res-info { flex: 1; min-width: 0; }
+.res-name-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.res-name { font-weight: 600; word-break: break-word; min-width: 0; }
+a.res-name { color: var(--cat-accent); }
+.res-desc { display: block; font-size: 12px; color: var(--cat-muted); word-break: break-word; margin-top: 2px; }
+.res-meta { flex: none; font-size: 12px; color: var(--cat-faint); white-space: nowrap; }
+.ds-official { font-size: 12px; margin: 8px 0 0; }
+.ds-official a { color: var(--cat-accent); }
+/* 階層表示：分野 → シリーズ → データセット */
+.catalog-field, .catalog-series { border-radius: 8px; }
+.catalog-field { background: var(--cat-accent-soft); border: 1px solid var(--cat-field-border); padding: 6px 10px; }
+.catalog-series { background: var(--cat-surface); border: 1px dashed var(--cat-series-border); padding: 4px 10px; }
+.catalog-field .sec-head, .catalog-series .sec-head {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  background: none; border: 0; padding: 4px 0; margin: 0; cursor: pointer;
+  font: inherit; color: inherit; text-align: left; min-height: 36px;
+}
+.catalog-field .sec-title { flex: 0 1 auto; min-width: 0; font-weight: 700; font-size: 16px; color: var(--cat-field-title); }
+.catalog-series .sec-title { flex: 0 1 auto; min-width: 0; font-weight: 600; font-size: 15px; }
+.sec-head:hover .sec-title { color: var(--cat-accent); text-decoration: underline; }
+.sec-count { flex: none; margin-left: auto; font-size: 12px; color: var(--cat-muted); }
+.sec-head .ds-toggle { flex: none; color: var(--cat-accent); font-size: 14px; transition: transform .15s; }
+.catalog-field.open > .sec-head .ds-toggle,
+.catalog-series.open > .sec-head .ds-toggle { transform: rotate(90deg); }
+.catalog-field .sec-body, .catalog-series .sec-body {
+  display: flex; flex-direction: column; gap: 8px; padding: 6px 0 8px;
+}
+.catalog-field .sec-body[hidden], .catalog-series .sec-body[hidden] { display: none; }
+.catalog-more {
+  display: block; margin: 14px auto 0; background: var(--cat-accent); color: var(--cat-on-accent);
+  border: 0; border-radius: 8px; padding: 10px 28px; font-size: 14px;
+  font-weight: 700; min-height: 44px; cursor: pointer;
+}
+.catalog-more[hidden] { display: none; }
+/* 階層表示（分野・シリーズ・サブシリーズ） */
+.tree-node { background: var(--cat-surface); border: 1px solid var(--cat-border); border-radius: 8px; }
+.tree-node > summary {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 8px 10px; min-height: 36px; list-style: none;
+}
+.tree-node > summary::-webkit-details-marker { display: none; }
+.tree-node > summary::before {
+  content: '▸'; flex: none; color: var(--cat-accent); font-size: 14px;
+  transition: transform .15s;
+}
+.tree-node[open] > summary::before { transform: rotate(90deg); }
+.tree-name { flex: 1; min-width: 0; font-weight: 700; }
+.tree-level-1 > summary .tree-name { font-size: 16px; }
+.tree-level-2 > summary .tree-name { font-size: 15px; }
+.tree-level-3 > summary .tree-name { font-size: 14px; font-weight: 600; }
+.tree-count {
+  flex: none; font-size: 12px; color: var(--cat-muted); background: var(--cat-accent-soft);
+  border-radius: 999px; padding: 2px 8px;
+}
+.tree-body {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 0 8px 8px 18px;
+}
+.tree-level-1[open] { border-color: var(--cat-accent); }
+.res-year { border-top: 1px solid var(--cat-border-soft); padding: 4px 0; }
+.res-year > details > summary {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  font-weight: 600; font-size: 13px; min-height: 32px; list-style: none;
+}
+.res-year > details > summary::-webkit-details-marker { display: none; }
+.res-year > details > summary::before { content: '▸'; color: var(--cat-accent); }
+.res-year > details[open] > summary::before { content: '▾'; }
+.res-year .res-list { padding-left: 14px; }
+.res-more { padding: 8px 0; text-align: center; }
+.res-more-btn {
+  background: var(--cat-surface); color: var(--cat-accent); border: 1px solid var(--cat-accent);
+  border-radius: 8px; padding: 6px 18px; font-size: 13px;
+  font-weight: 700; min-height: 36px; cursor: pointer;
+}
+@media (max-width: 760px) {
+  /* スマホ：左バーは上部に回し、折りたたみ（初期は閉）で一覧を圧迫しない */
+  .catalog-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .catalog-sidebar { grid-column: 1; grid-row: 1; }
+  .catalog-content { grid-column: 1; grid-row: 2; }
+  .catalog-sidebar { position: static; max-height: none; overflow: visible; padding: 6px 12px; }
+  .format-list { max-height: 40dvh; overflow: auto; }
+}
+@media (max-width: 600px) {
+  header h1 { font-size: 20px; }
+  .catalog-tools select { flex: 1 1 140px; }
+}
+/* 階層表示：分野 → グループ/シリーズ → データセット → 形式 */
+.catalog-group, .catalog-format, .catalog-subgroup { border-radius: 8px; }
+.catalog-group { background: var(--cat-group-bg); border: 1px solid var(--cat-group-border); padding: 4px 10px; }
+.catalog-subgroup { background: var(--cat-surface); border: 1px dashed var(--cat-sub-border); padding: 2px 8px; }
+.catalog-format { background: var(--cat-format-bg); border: 1px solid var(--cat-format-border); padding: 2px 8px; margin-top: 6px; }
+.catalog-group .sec-head, .catalog-format .sec-head, .catalog-subgroup .sec-head {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  background: none; border: 0; padding: 4px 0; margin: 0; cursor: pointer;
+  font: inherit; color: inherit; text-align: left; min-height: 36px;
+}
+.catalog-group .sec-title { flex: 1; min-width: 0; font-weight: 600; font-size: 15px; }
+.catalog-format .sec-title { flex: 1; min-width: 0; font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+.catalog-subgroup .sec-title { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; }
+.catalog-group .sec-body, .catalog-format .sec-body, .catalog-subgroup .sec-body {
+  display: flex; flex-direction: column; gap: 8px; padding: 6px 0 8px;
+}
+.catalog-group .sec-body[hidden], .catalog-format .sec-body[hidden],
+.catalog-subgroup .sec-body[hidden] { display: none; }
+.catalog-group.open > .sec-head .ds-toggle,
+.catalog-format.open > .sec-head .ds-toggle,
+.catalog-subgroup.open > .sec-head .ds-toggle { transform: rotate(90deg); }
+.res-formats { display: flex; flex-direction: column; }
+/* リソース行のボタン（ダウンロード／プレビュー）とプレビューページ */
+.res-buttons { flex: none; display: flex; gap: 6px; }
+.res-btn {
+  display: inline-flex; align-items: center; background: var(--cat-surface); color: var(--cat-accent);
+  border: 1px solid var(--cat-accent); border-radius: 6px; padding: 4px 10px;
+  font-size: 12px; font-weight: 700; min-height: 32px; text-decoration: none;
+  white-space: nowrap;
+}
+.res-btn:hover { background: var(--cat-accent-soft); }
+.res-download { background: var(--cat-accent); color: var(--cat-on-accent); }
+.res-download:hover { background: var(--cat-accent-dark); }
+.preview-main { max-width: 1100px; }
+.preview-dataset { font-size: 13px; color: var(--cat-muted); margin: 4px 0 2px; word-break: break-word; }
+.preview-title {
+  font-weight: 700; font-size: 18px; margin: 2px 0 8px; word-break: break-word;
+}
+.preview-actions {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: 13px; margin: 8px 0 12px;
+}
+.preview-btn {
+  display: inline-flex; align-items: center; background: var(--cat-surface); color: var(--cat-accent);
+  border: 1px solid var(--cat-accent); border-radius: 6px; padding: 6px 14px;
+  font-size: 13px; font-weight: 700; min-height: 36px; text-decoration: none;
+}
+.preview-btn:hover { background: var(--cat-accent-soft); }
+.preview-btn.primary { background: var(--cat-accent); color: var(--cat-on-accent); }
+.preview-btn.primary:hover { background: var(--cat-accent-dark); }
+.preview-note { color: var(--cat-muted); font-size: 12px; }
+.preview-body { display: flex; flex-direction: column; }
+.preview-pdf {
+  width: 100%; height: 78dvh; min-height: 420px;
+  border: 1px solid var(--cat-border); border-radius: 6px; background: var(--cat-surface);
+}
+.preview-image-wrap {
+  border: 1px solid var(--cat-border); border-radius: 6px; background: var(--cat-surface);
+  padding: 8px; text-align: center; overflow: auto;
+}
+.preview-image { max-width: 100%; height: auto; }
+.preview-text {
+  border: 1px solid var(--cat-border); border-radius: 6px; background: var(--cat-surface);
+  color: var(--cat-text);
+  padding: 10px; font-size: 12px; line-height: 1.6; overflow: auto;
+  max-height: 78dvh; white-space: pre-wrap; word-break: break-all; margin: 0;
+}
+.preview-msg { font-size: 13px; color: var(--cat-muted); margin: 4px 0 8px; }
+.preview-table-wrap { overflow: auto; border: 1px solid var(--cat-border); border-radius: 6px; background: var(--cat-surface); }
+.preview-table { border-collapse: collapse; font-size: 12px; white-space: nowrap; }
+.preview-table th, .preview-table td {
+  border: 1px solid var(--cat-border-soft); padding: 4px 8px; text-align: left;
+  max-width: 320px; overflow: hidden; text-overflow: ellipsis;
+}
+.preview-table th { background: var(--cat-accent-soft); position: sticky; top: 0; }
+@media (max-width: 600px) {
+  /* リソース行は2行に収める：1行目=形式+名前（省略）、2行目=メタ+ボタン */
+  .res-item {
+    display: grid; grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas: "fresh badge info" "meta meta buttons";
+    column-gap: 8px; row-gap: 2px; align-items: center;
+  }
+  .res-item .badge { grid-area: badge; margin-left: 0; }
+  .res-info { grid-area: info; overflow: hidden; }
+  .res-name { flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .res-desc { display: none; }
+  .res-meta {
+    grid-area: meta; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; text-align: left;
+  }
+  .res-buttons { grid-area: buttons; justify-self: end; }
+  .res-btn { padding: 4px 8px; }
+  .preview-pdf { height: 70dvh; min-height: 320px; }
+  .preview-title { font-size: 16px; }
+}
+/* 印刷：操作部を除き、開いた内容はそのまま出す */
+@media print {
+  body.catalog-page { background: #fff; color: #000; }
+  .catalog-main { background: #fff; max-width: none; padding: 0; }
+  .catalog-tools, .catalog-more, .res-buttons, .header-links, .catalog-sidebar { display: none !important; }
+  .catalog-layout { display: block; }
+  .catalog-card, .catalog-field, .catalog-series, .catalog-group,
+  .catalog-subgroup, .catalog-format {
+    background: #fff; border-color: #999; box-shadow: none; break-inside: avoid;
+  }
+  .catalog-field .sec-title, .sec-head:hover .sec-title,
+  .catalog-card .ds-head:hover .ds-title-text { color: #000; }
+  .ds-body[hidden], .sec-body[hidden] { display: block !important; }
+  .ds-toggle { display: none; }
+  a { color: #000; text-decoration: none; }
+}
+.unit-card { padding: 8px 12px; }
+.unit-dataset { margin: 0 0 4px; }
+.catalog-sidebar #catalogSearch {
+  width: 100%; padding: 8px 10px; font-size: 15px; min-height: 40px; margin-bottom: 8px;
+  border: 1px solid var(--cat-input-border); border-radius: 6px;
+  background: var(--cat-surface); color: var(--cat-text);
+}
+/* シリーズ・データセット・リソースの名称欄は最低限の幅を確保する */
+.catalog-series .sec-title, .catalog-field .sec-title,
+.catalog-group .sec-title, .catalog-subgroup .sec-title {
+  flex: 1 1 auto; min-width: min(200px, 55%);
+}
+.catalog-card .ds-title-text { flex: 1 1 auto; min-width: min(200px, 55%); }
+.res-info { flex: 1 1 240px; min-width: min(240px, 50%); }
+.res-name { min-width: min(160px, 100%); }
+.preview-section { border: 1px solid var(--cat-border); border-radius: 8px; margin-bottom: 8px; background: var(--cat-surface); }
+.preview-section > summary { padding: 10px 12px; font-weight: 700; cursor: pointer; list-style: none; }
+.preview-section > summary::-webkit-details-marker { display: none; }
+.preview-section > summary::after { content: '▸'; float: right; color: var(--cat-accent); }
+.preview-section[open] > summary::after { content: '▾'; }
+.preview-section-body { padding: 0 12px 12px; }
+/* データ形式バッジは枠からはみ出さず縦に改行する */
+.catalog-card .ds-formats {
+  flex: 0 1 auto; min-width: 0; max-width: 45%;
+}
+.catalog-card .ds-formats .badge {
+  white-space: normal; word-break: break-all; text-align: center; line-height: 1.3;
+}
+.res-item .badge { white-space: normal; word-break: break-all; text-align: center; }
+
+.fresh-left { flex: none; display: inline-flex; align-items: center; gap: 4px; }
+@media (max-width: 600px) { .fresh-left { grid-area: fresh; } }
+.preview-attr-panel {
+  margin-top: 8px; max-height: 40dvh; overflow: auto;
+  border: 1px solid var(--cat-border); border-radius: 10px; padding: 8px 12px;
+  background: var(--cat-surface); font-size: 13px;
+}
+/* バッジとファイル形式の間の余分な空白をなくす */
+.res-item > .badge { margin-left: 0; }
+.res-item { gap: 6px; }
+/* バッジとファイル形式は密着させる */
+.res-item { gap: 4px; column-gap: 4px; }
+.res-item .fresh-left { gap: 2px; margin: 0; padding: 0; }
+.res-item .fresh-left .badge, .res-item .fresh-left .ds-new { margin-left: 0; }
+.res-item > .badge { margin: 0; }
+.res-item { gap: 0; column-gap: 0; }
+.res-item .res-info { margin-left: 6px; }
+.res-item .res-meta, .res-item .res-buttons { margin-left: 6px; }
+
+/* 全階層: バッジは左端、次要素との間隔0 */
+.sec-head, .ds-head { gap: 0; }
+.sec-head .sec-title, .ds-head .ds-title-text { margin-left: 6px; }
+.sec-head .fresh-dot, .ds-head .fresh-left { margin: 0; }
+.ds-head .ds-formats { margin-left: auto; }
+@media (max-width: 600px) {
+  .res-item { display: flex; flex-wrap: wrap; align-items: center; gap: 0; row-gap: 2px; }
+  .res-item .fresh-left, .res-item > .badge { flex: none; }
+  .res-item .res-info { flex: 1 1 0; min-width: 0; margin-left: 6px; }
+  .res-item .res-meta { flex: 1 1 auto; margin-left: 0; }
+  .res-item .res-buttons { flex: none; margin-left: auto; }
+}
+@media (max-width: 600px) {
+  .res-item .res-meta { order: 4; flex: 1 1 55%; }
+  .res-item .res-buttons { order: 5; }
+  .res-item .res-info { flex-basis: calc(100% - 80px); }
+}
+@media (max-width: 600px) {
+  .res-item .res-meta { flex: 0 1 auto; }
+  .res-item .res-buttons { margin-left: auto; }
+}

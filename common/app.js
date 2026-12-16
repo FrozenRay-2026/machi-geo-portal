@@ -66,16 +66,12 @@ const freshTier = (t) => {
 const freshLabel = (t, dateStr) => `更新: ${dateStr || ''}（${FRESH_LABEL[freshTier(t)]}）`;
 /* 色の点（グループ見出し用。名称のすぐ左に置く） */
 const freshDotHtml = (t, dateStr) => {
-  const tier = freshTier(t);
-  if (!tier) return '';
-  const label = freshLabel(t, dateStr);
+  const tier = freshTier(t) || 'old'; // 日時不明でも灰の点を常に出す
+  const label = t ? freshLabel(t, dateStr) : '更新日時不明';
   return `<span class="fresh-dot fresh-${tier}" role="img" aria-label="${esc(label)}" title="${esc(label)}"></span>`;
 };
 /* 新着バッジ（データセット・リソース用。1ヶ月以内のみ、名称に空白を空けて右） */
-const freshBadgeHtml = (t, dateStr) => {
-  if (freshTier(t) !== 'month') return '';
-  return `<span class="badge ds-new" title="${esc(freshLabel(t, dateStr))}">新着</span>`;
-};
+const freshBadgeHtml = (t, dateStr) => freshDotHtml(t, dateStr); // 新着バッジは不要（色の点のみ）
 const freshBadgeOfResource = (r) =>
   freshBadgeHtml(resourceTime(r), String((r || {}).last_modified || (r || {}).created || '').slice(0, 10));
 /* データセットの最新更新（表示対象リソース優先、無ければ metadata_modified） */
@@ -96,7 +92,7 @@ const freshDotOfDatasets = (list) => {
     const cur = latestOfDataset(ds);
     if (cur.t && (!best || cur.t > best.t)) best = cur;
   }
-  return best ? freshDotHtml(best.t, best.dateStr) : '';
+  return best ? freshDotHtml(best.t, best.dateStr) : freshDotHtml(0, '');
 };
 
 /* 自治体キー: 統合版はURLパス先頭（/<key>/）、個別版はhostname先頭から推定する */
@@ -170,7 +166,7 @@ const LocateControl = L.Control.extend({
 map.addControl(new LocateControl());
 map.on('locationfound', (e) => {
   L.circleMarker(e.latlng, { radius: 7, color: '#1f5fa8', fillColor: '#4a90d9', fillOpacity: 0.9 })
-    .addTo(map).bindPopup('現在地').openPopup();
+    .addTo(map);
 });
 map.on('locationerror', () => showStatus('現在地を取得できませんでした', true, 4000));
 
@@ -289,13 +285,12 @@ function buildLayer(title, resName, gj, filter, prevCatMap, numFilters, paneName
     if (gt && gt.includes('Polygon')) return { color, weight: 1, fillColor: color, fillOpacity: 0.45 };
     return { color, weight: 2 };
   };
-  // スマホでは属性ボックスが大きく表示されすぎないよう画面幅80%・高さ40dvh以下に制限
-  const popupFn = (feature, layer) =>
-    layer.bindPopup(popupHtml(feature.properties || {}, labelField, cfg.popupHide),
-      window.innerWidth <= 768
-        ? { maxWidth: Math.floor(window.innerWidth * 0.8),
-            maxHeight: Math.floor(window.innerHeight * 0.4) }
-        : { maxWidth: 340, maxHeight: Math.floor(window.innerHeight * 0.55) });
+  // ポップアップは不要。クリックした地物の属性は地図下部の属性パネルに出す
+  const popupFn = (feature, layer) => {
+    if (layer && layer.on) {
+      layer.on('click', () => showAttrPanel(feature && feature.properties));
+    }
+  };
 
   const group = L.layerGroup();
   const allFeats = gj.features || [];
@@ -863,7 +858,7 @@ function setToggleDisabled(key, disabled) {
     else b.removeAttribute('aria-busy');
   });
 }
-/* 一覧カードのハイライトと「表示中」バッジを表示状態に合わせる */
+/* 一覧カードのハイライトと左の「表示／表示中」ボタンを表示状態に合わせる */
 function syncCardStates() {
   document.querySelectorAll('button.ds-toggle').forEach((btn) => {
     const cur = active.get(btn.dataset.key);
@@ -877,8 +872,6 @@ function syncCardStates() {
       const anyOn = [...card.querySelectorAll('button.ds-toggle')]
         .some((b) => { const c = active.get(b.dataset.key); return !!(c && c.visible); });
       card.classList.toggle('on', anyOn);
-      const badge = card.querySelector('.ds-state');
-      if (badge) badge.hidden = !anyOn;
     }
   });
   document.querySelectorAll('button.ds-show').forEach((btn) => {
@@ -1189,6 +1182,24 @@ function parseHash() {
   return { view, layers };
 }
 
+/* クリックした地物の属性表示（ポップアップではなく地図下部のパネル） */
+function showAttrPanel(props) {
+  const panel = document.getElementById('attrPanel');
+  const body = document.getElementById('attrPanelBody');
+  if (!panel || !body) return;
+  const entries = Object.entries(props || {})
+    .filter(([, v]) => v !== null && v !== undefined && v !== '');
+  body.innerHTML = entries.length
+    ? '<table class="attr-panel-table"><tbody>' + entries.map(([k, v]) =>
+        `<tr><th>${esc(k)}</th><td>${esc(typeof v === 'object' ? JSON.stringify(v) : String(v))}</td></tr>`
+      ).join('') + '</tbody></table>'
+    : '<p>属性はありません。</p>';
+  panel.hidden = false;
+}
+document.getElementById('attrPanelClose')?.addEventListener('click', () => {
+  document.getElementById('attrPanel').hidden = true;
+});
+
 /* ---------- データセット一覧UI ---------- */
 const listEl = document.getElementById('datasetList');
 function datasetCard(ds) {
@@ -1215,11 +1226,11 @@ function datasetCard(ds) {
     `<button type="button" class="ds-show" ${toggleAttrs(r, resName)} aria-pressed="false" aria-label="${esc(resName)}を表示する" title="レイヤに追加して表示する">表示</button>`;
   let head = '';
   if (resources.length === 1) {
-    head = `<div class="ds-title">${showBtn(resources[0], meta.title)}${toggleBtn(resources[0], meta.title, esc(meta.title))}${freshBadge}<span class="badge ds-state" hidden>表示中</span></div>`;
+    head = `<div class="ds-title"><span class="fresh-left">${freshBadge}</span>${showBtn(resources[0], meta.title)}${toggleBtn(resources[0], meta.title, esc(meta.title))}</div>`;
   } else {
-    head = `<div class="ds-title ds-title-multi"><span>${esc(meta.title)}<span class="badge">${resources.length}ファイル</span></span>${freshBadge}<span class="badge ds-state" hidden>表示中</span></div>
+    head = `<div class="ds-title ds-title-multi"><span class="fresh-left">${freshBadge}</span><span>${esc(meta.title)}<span class="badge">${resources.length}ファイル</span></span></div>
       <div class="resource-list">${resources.map(r =>
-        `<div class="resource-item">${showBtn(r, r.name)}${toggleBtn(r, r.name, esc(r.name))}${freshBadgeOfResource(r)}<span class="rsize">${fmtSize(r.size)}</span></div>`
+        `<div class="resource-item"><span class="fresh-left">${freshBadgeOfResource(r)}</span>${showBtn(r, r.name)}${toggleBtn(r, r.name, esc(r.name))}<span class="rsize">${fmtSize(r.size)}</span></div>`
       ).join('')}</div>`;
   }
   card.innerHTML = `${head}
@@ -1407,6 +1418,33 @@ function resolveFreshResources(meta, cfg) {
   return { ...cfg, resources };
 }
 
+/* dataeye系カタログ（ckan_api）の互換正規化: name/idが数値、ライセンスは
+   リソース単位の resource_license_id に入る。表示用に文字列化・補完する */
+const LICENSE_LABELS = {
+  'cc-by4_0': 'CC BY 4.0', 'cc-by': 'CC BY', 'cc-by2_1': 'CC BY 2.1 JP',
+  'CC-BY-SA': 'CC BY-SA', 'cc-zero': 'CC0', pdl: 'PDL1.0（公共データ利用規約）',
+  gov: '政府標準利用規約', 'other-open': 'その他（オープンライセンス）',
+  'other-pd': 'Public Domain', 'other-closed': 'その他（非オープンライセンス）',
+};
+function normalizeDataset(ds) {
+  if (ds.name != null) ds.name = String(ds.name);
+  if (!ds.license_title) {
+    const ids = [...new Set((ds.resources || [])
+      .map((r) => r.resource_license_id).filter(Boolean))];
+    if (ids.length) ds.license_title = ids.map((i) => LICENSE_LABELS[i] || i).join(' / ');
+  }
+  return ds;
+}
+const orgMatches = (d) => {
+  if (SITE.orgId != null) {
+    const o = d.organization || {};
+    const ids = (Array.isArray(SITE.orgId) ? SITE.orgId : [SITE.orgId]).map(String);
+    return ids.includes(String(o.id)) || ids.includes(String(o.name));
+  }
+  if (SITE.orgPrefix) return String((d.organization && d.organization.name) || '').startsWith(SITE.orgPrefix);
+  return true;
+};
+
 async function init() {
   const { view, layers } = parseHash();
   if (view) map.setView([view.lat, view.lng], view.z);
@@ -1425,9 +1463,7 @@ async function init() {
       const count = (json.result && json.result.count) || all.length;
       if (!page.length || all.length >= count) break;
     }
-    results = SITE.orgPrefix
-      ? all.filter((d) => ((d.organization && d.organization.name) || '').startsWith(SITE.orgPrefix))
-      : all;  // fq指定サイトはカタログ側で絞り込み済み
+    results = all.map(normalizeDataset).filter(orgMatches);  // fq指定サイトはカタログ側で絞り込み済み、orgId/orgPrefixはここで絞る
   } catch (e) {
     listEl.innerHTML = '<p class="loading-note">データセット一覧を取得できませんでした。通信環境を確認して再読み込みしてください。</p>';
     return;
@@ -1510,35 +1546,56 @@ document.addEventListener('keydown', (e) => {
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
-/* ---------- スマホ: ボトムシートの開閉（全開／半分／収納） ---------- */
+/* ---------- スマホ: ボトムシートの開閉（全開／最小化の二択。中途半端に止めない） ---------- */
 (function () {
   const panel = document.getElementById('panel');
   const handle = document.getElementById('sheetHandle');
   if (!panel || !handle) return;
   const mobileMq = window.matchMedia('(max-width: 768px)');
-  const STAGES = ['stowed', 'half', 'full'];
-  let stage = 'half';
-  let lastOpen = 'half'; // 収納から戻るときの高さ
+  const STAGES = ['stowed', 'full'];
+  let stage = 'stowed';
+  let lastOpen = 'full'; // 収納から戻るときの高さ
 
   function stageHeightPx(s) {
     if (s === 'stowed') return 76;
-    if (s === 'full') return window.innerHeight * 0.78;
-    return window.innerHeight * 0.30;
+    return document.getElementById('layout').getBoundingClientRect().height; // 全開は地図を完全に覆う
   }
   function refreshMapSoon() {
     setTimeout(() => { if (typeof map !== 'undefined' && map.invalidateSize) map.invalidateSize(); }, 320);
   }
-  function setStage(next) {
+  let stageTimer = null;
+  function setStage(next, instant) {
     stage = next;
     if (next !== 'stowed') lastOpen = next;
-    panel.classList.remove('sheet-stowed', 'sheet-half', 'sheet-full');
-    panel.classList.add('sheet-' + next);
-    panel.style.height = '';
     handle.setAttribute('aria-expanded', String(next !== 'stowed'));
     handle.setAttribute('aria-label', next === 'stowed' ? 'パネルを開く' : 'パネルをしまう');
-    refreshMapSoon();
+    clearTimeout(stageTimer);
+    if (instant || !mobileMq.matches) {
+      panel.classList.remove('sheet-stowed', 'sheet-full');
+      panel.classList.add('sheet-' + next);
+      panel.style.height = '';
+      refreshMapSoon();
+      return;
+    }
+    // 高さをpxでアニメーションしてから最終状態のクラスを付ける（滑らかに上げ下げ）
+    const layout = document.getElementById('layout');
+    const target = next === 'full' ? layout.getBoundingClientRect().height : stageHeightPx('stowed');
+    const start = panel.getBoundingClientRect().height;
+    panel.classList.remove('sheet-full');
+    panel.style.flex = 'none';
+    panel.style.height = start + 'px';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      panel.style.height = target + 'px';
+    }));
+    stageTimer = setTimeout(() => {
+      panel.classList.remove('sheet-stowed', 'sheet-full');
+      panel.classList.add('sheet-' + next);
+      panel.style.height = '';
+      panel.style.flex = '';
+      refreshMapSoon();
+    }, 380);
   }
-  setStage('half');
+  setStage('stowed', true);
   setSheetStage = setStage;
   let resizeTimer = null;
   window.addEventListener('resize', () => {
@@ -1567,6 +1624,13 @@ document.addEventListener('keydown', (e) => {
     if (!mobileMq.matches) return;
     drag = { y: e.clientY, h: panel.getBoundingClientRect().height, moved: false };
     panel.classList.add('sheet-dragging');
+    // 全開中は地図が隠れているので、ドラッグ開始時に地図を戻して高さを固定する
+    if (panel.classList.contains('sheet-full')) {
+      panel.classList.remove('sheet-full');
+      panel.style.flex = 'none';
+      panel.style.height = drag.h + 'px';
+      if (typeof map !== 'undefined' && map.invalidateSize) map.invalidateSize();
+    }
     try { handle.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
   });
   handle.addEventListener('pointermove', (e) => {
@@ -1575,9 +1639,18 @@ document.addEventListener('keydown', (e) => {
     if (Math.abs(dy) > 8) drag.moved = true;
     if (!drag.moved) return;
     const min = stageHeightPx('stowed');
-    const max = stageHeightPx('full');
+    const max = document.getElementById('layout').getBoundingClientRect().height;
     const h = Math.min(max, Math.max(min, drag.h - dy));
-    panel.style.height = h + 'px';
+    // 指の動きにそのまま追従させる（古い高さを描画しない）
+    drag.pendingH = h;
+    if (!drag.raf) {
+      drag.raf = requestAnimationFrame(() => {
+        if (!drag) return;
+        drag.raf = null;
+        panel.style.flex = 'none';
+        panel.style.height = drag.pendingH + 'px';
+      });
+    }
   });
   function endDrag(e) {
     if (!drag) return;
@@ -1585,7 +1658,7 @@ document.addEventListener('keydown', (e) => {
     const dy = e.clientY - drag.y;
     drag = null;
     panel.classList.remove('sheet-dragging');
-    if (!wasDrag) { panel.style.height = ''; return; } // タップはclickに任せる
+    if (!wasDrag) { panel.style.height = ''; panel.style.flex = ''; return; } // タップはclickに任せる
     suppressClick = true;
     // 十分に動かしたら1段階以上、そうでなければ最寄りの段階へ
     const h = panel.getBoundingClientRect().height;
@@ -1595,7 +1668,7 @@ document.addEventListener('keydown', (e) => {
     }
     if (Math.abs(dy) > 60) {
       const idx = STAGES.indexOf(stage);
-      const stepped = STAGES[Math.min(2, Math.max(0, idx + (dy < 0 ? 1 : -1)))];
+      const stepped = STAGES[Math.min(STAGES.length - 1, Math.max(0, idx + (dy < 0 ? 1 : -1)))];
       // スワイプ方向の段階が最寄りより先ならそちらを採用
       if (dy < 0 && STAGES.indexOf(stepped) > STAGES.indexOf(nearest)) nearest = stepped;
       if (dy > 0 && STAGES.indexOf(stepped) < STAGES.indexOf(nearest)) nearest = stepped;

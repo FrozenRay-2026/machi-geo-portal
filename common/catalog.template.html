@@ -18,8 +18,9 @@
 <body class="catalog-page">
 <header>
   <div class="header-main">
+    {{portalLink}}
     <h1>{{orgName}}データカタログ</h1>
-    <span class="header-links"><a id="mapLink" href="index.html">マップに進む</a>{{portalLink}}</span>
+    <span class="header-links"><a id="mapLink" href="index.html">マップ表示</a></span>
   </div>
   <p class="unofficial">このサイトは個人が作成・運営する非公式サイトです。{{unofficialNote}}。</p>
 </header>
@@ -29,29 +30,27 @@
 
   <div class="catalog-layout">
   <aside class="catalog-sidebar">
+    <input id="catalogSearch" type="search" placeholder="キーワードで探す（例：{{searchExamples}}）" aria-label="データセット検索">
     <details id="catalogFormat" class="format-filter side-filter" open>
       <summary aria-label="データ形式で絞り込み">データ形式<span id="catalogFormatLabel" class="format-selected"></span></summary>
       <div id="catalogFormatList" class="format-list" role="group" aria-label="データ形式（複数選択可）"></div>
     </details>
     <details id="catalogFreshWrap" class="side-filter fresh-filter" open>
       <summary aria-label="更新時期で絞り込み">更新時期<span id="catalogFreshLabel" class="format-selected"></span></summary>
-      <div class="side-filter-body">
-        <select id="catalogFresh" aria-label="更新時期で絞り込み">
-          <option value="">指定なし</option>
-          <option value="month">1ヶ月以内に更新</option>
-          <option value="year">1年以内に更新</option>
-          <option value="3year">3年以内に更新</option>
-        </select>
+      <div id="catalogFresh" class="format-list fresh-list" role="radiogroup" aria-label="更新時期で絞り込み">
+        <label class="format-option"><input type="radio" name="catalogFresh" value="" checked><span class="format-name">指定なし</span></label>
+        <label class="format-option"><input type="radio" name="catalogFresh" value="month"><span class="format-name">1ヶ月以内に更新</span></label>
+        <label class="format-option"><input type="radio" name="catalogFresh" value="year"><span class="format-name">1年以内に更新</span></label>
+        <label class="format-option"><input type="radio" name="catalogFresh" value="3year"><span class="format-name">3年以内に更新</span></label>
       </div>
     </details>
     <details id="catalogField" class="side-filter field-filter" open>
-      <summary aria-label="大項目（分野）で絞り込み">大項目<span id="catalogFieldLabel" class="format-selected"></span></summary>
-      <div id="catalogFieldList" class="format-list field-list" role="group" aria-label="大項目（分野、複数選択可）"></div>
+      <summary aria-label="分野で絞り込み">分野<span id="catalogFieldLabel" class="format-selected"></span></summary>
+      <div id="catalogFieldList" class="format-list field-list" role="group" aria-label="分野（複数選択可）"></div>
     </details>
   </aside>
   <div class="catalog-content">
   <div class="catalog-tools">
-    <input id="catalogSearch" type="search" placeholder="キーワードで探す（例：{{searchExamples}}）" aria-label="データセット検索">
     <select id="catalogView" aria-label="表示方法">
       <option value="hierarchy">階層表示</option>
       <option value="flat">一覧表示</option>
@@ -63,7 +62,7 @@
       <option value="title-desc">名前の降順</option>
     </select>
   </div>
-  <p class="fresh-legend">更新の新しさ（色の点）：<span class="fresh-dot fresh-month" aria-hidden="true"></span>1ヶ月以内<span class="fresh-dot fresh-year" aria-hidden="true"></span>1年以内<span class="fresh-dot fresh-3year" aria-hidden="true"></span>3年以内<span class="fresh-dot fresh-old" aria-hidden="true"></span>それ以降。「新着」は1ヶ月以内に更新されたものです。</p>
+  <p class="fresh-legend">更新の新しさ（色の点）：<span class="fresh-dot fresh-month" aria-hidden="true"></span>1ヶ月以内<span class="fresh-dot fresh-year" aria-hidden="true"></span>1年以内<span class="fresh-dot fresh-3year" aria-hidden="true"></span>3年以内<span class="fresh-dot fresh-old" aria-hidden="true"></span>それ以降。</p>
   <p id="catalogCount" class="catalog-count" role="status">データセット一覧を読み込み中…</p>
   <div id="catalogList" class="catalog-list"></div>
   <button id="catalogMore" type="button" class="catalog-more" hidden>もっと見る</button>
@@ -76,8 +75,7 @@
   <span>出典：{{orgName}}オープンデータ（<a href="{{catalogUrl}}" target="_blank" rel="noopener">{{catalogName}}</a>）</span>
   <span class="foot-sep">｜</span>
   <span>運営：個人（非公式）</span>
-  <span class="foot-sep">｜</span>
-  <span>連絡先：<a href="mailto:chaton.rw@gmail.com">chaton.rw@gmail.com</a></span>
+    <a href="https://github.com/FrozenRay-2026/machi-geo-portal/issues" target="_blank" rel="noopener">不具合報告（GitHub）</a>
   <a class="foot-about" href="index.html#about">このサイトについて</a>
 </footer>
 

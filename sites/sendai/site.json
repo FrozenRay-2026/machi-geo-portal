@@ -1,0 +1,56 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。仙台市が公開しているオープンデータを宮城県及び市町村共同オープンデータポータルサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogDatasetUrl": "https://miyagi.dataeye.jp/datasets/",
+  "center": [
+   38.2682,
+   140.8695
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": 2,
+  "orgName": "仙台市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "宮城県及び市町村共同オープンデータポータルサイト",
+ "catalogUrl": "https://miyagi.dataeye.jp/",
+ "dataSourceNote": "データは<a href=\"https://miyagi.dataeye.jp/\" target=\"_blank\" rel=\"noopener\">宮城県及び市町村共同オープンデータポータルサイト</a>で公開されている仙台市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "仙台市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "地図レイヤ登録対象（GeoJSON/FGB/SHP等で緯度経度確認済みのもの）はないため、地図一覧は空でカタログページのみ全16件を閲覧・ダウンロードできる。ライセンスはリソース単位でCC BY 4.0中心（PDL1.0・CC BY・CC0・未指定含む、各データセットの表示に従う）。",
+ "readmeIntro": "宮城県及び市町村共同オープンデータポータルサイトで公開されている仙台市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "宮城県及び市町村共同オープンデータポータルサイトはCORSが開いていないため、カタログAPI（ckan_api）とデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "仙台市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、仙台市とは関係がありません。",
+ "unofficialNote": "仙台市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "miyagi.dataeye.jp",
+  "apiPath": "ckan_api",
+  "dataHost": "miyagi.dataeye.jp",
+  "dataHosts": [
+   "miyagi.dataeye.jp",
+   "www.city.sendai.jp",
+   "ckan.odpt.org"
+  ],
+  "userAgent": "sendai-open-data-map"
+ },
+ "zipPath": "sendai-open-data-map.zip"
+}

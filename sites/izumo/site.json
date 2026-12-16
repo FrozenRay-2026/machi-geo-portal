@@ -1,0 +1,55 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。出雲市が公開しているオープンデータを広島広域都市圏・広島県オープンデータポータルサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogDatasetUrl": "https://hiroshima-opendata.dataeye.jp/datasets/",
+  "center": [
+   35.367,
+   132.7547
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": 143,
+  "orgName": "出雲市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "広島広域都市圏・広島県オープンデータポータルサイト",
+ "catalogUrl": "https://hiroshima-opendata.dataeye.jp/",
+ "dataSourceNote": "データは<a href=\"https://hiroshima-opendata.dataeye.jp/\" target=\"_blank\" rel=\"noopener\">広島広域都市圏・広島県オープンデータポータルサイト</a>で公開されている出雲市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "出雲市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "地図レイヤ登録対象（GeoJSON/FGB/SHP等で緯度経度確認済みのもの）はないため、地図一覧は空でカタログページのみ全12件を閲覧・ダウンロードできる。ライセンスはリソース単位でPDL1.0（公共データ利用規約）中心（CC BY等含む、各データセットの表示に従う）。",
+ "readmeIntro": "広島広域都市圏・広島県オープンデータポータルサイトで公開されている出雲市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "広島広域都市圏・広島県オープンデータポータルサイトはCORSが開いていないため、カタログAPI（ckan_api）とデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "出雲市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、出雲市とは関係がありません。",
+ "unofficialNote": "出雲市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "hiroshima-opendata.dataeye.jp",
+  "apiPath": "ckan_api",
+  "dataHost": "shimane-opendata.jp",
+  "dataHosts": [
+   "shimane-opendata.jp",
+   "hiroshima-opendata.dataeye.jp"
+  ],
+  "userAgent": "izumo-open-data-map"
+ },
+ "zipPath": "izumo-open-data-map.zip"
+}

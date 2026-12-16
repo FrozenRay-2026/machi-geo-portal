@@ -18,8 +18,9 @@
 <body>
 <header>
   <div class="header-main">
+    {{portalLink}}
     <h1>{{title}}</h1>
-    <span class="header-links">{{headerLinks}}<a id="catalogLink" href="catalog.html">カタログ</a></span>
+    <span class="header-links">{{headerLinks}}<a id="catalogLink" href="catalog.html">データカタログ</a></span>
   </div>
   <p class="unofficial">このサイトは個人が作成・運営する非公式サイトです。{{unofficialNote}}。</p>
 </header>
@@ -35,7 +36,7 @@
     </div>
     <section id="tabDatasets" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnDatasets">
       <input id="searchBox" type="search" placeholder="キーワードで探す（例：{{searchExamples}}）" aria-label="データセット検索">
-      <p class="fresh-legend">更新の新しさ（色の点）：<span class="fresh-dot fresh-month" aria-hidden="true"></span>1ヶ月以内<span class="fresh-dot fresh-year" aria-hidden="true"></span>1年以内<span class="fresh-dot fresh-3year" aria-hidden="true"></span>3年以内<span class="fresh-dot fresh-old" aria-hidden="true"></span>それ以降。「新着」は1ヶ月以内に更新されたものです。</p>
+      <p class="fresh-legend">更新の新しさ（色の点）：<span class="fresh-dot fresh-month" aria-hidden="true"></span>1ヶ月以内<span class="fresh-dot fresh-year" aria-hidden="true"></span>1年以内<span class="fresh-dot fresh-3year" aria-hidden="true"></span>3年以内<span class="fresh-dot fresh-old" aria-hidden="true"></span>それ以降。</p>
       <div id="datasetList" class="dataset-list">
         <p class="loading-note">データセット一覧を読み込み中…</p>
       </div>
@@ -48,6 +49,11 @@
     <div id="map"></div>
     <div id="chipBar" hidden></div>
     <div id="loadStatus" hidden></div>
+    <div id="attrPanel" hidden>
+      <div class="attr-panel-head"><strong>属性</strong>
+      <button type="button" id="attrPanelClose" aria-label="属性を閉じる">×</button></div>
+      <div id="attrPanelBody"></div>
+    </div>
   </main>
 </div>
 
@@ -55,8 +61,7 @@
   <span>出典：{{orgName}}オープンデータ（<a href="{{catalogUrl}}" target="_blank" rel="noopener">{{catalogName}}</a>）</span>
   <span class="foot-sep">｜</span>
   <span>運営：個人（非公式）</span>
-  <span class="foot-sep">｜</span>
-  <span>連絡先：<a href="mailto:chaton.rw@gmail.com">chaton.rw@gmail.com</a></span>
+    <a href="https://github.com/FrozenRay-2026/machi-geo-portal/issues" target="_blank" rel="noopener">不具合報告（GitHub）</a>
   <a id="aboutBtn" class="foot-about" href="#about">このサイトについて</a>
 </footer>
 
@@ -96,7 +101,6 @@
           <p><span class="ui-chip">詳細</span> でカタログサイトのデータページが開きます。<span class="ui-chip">ダウンロード</span> で表示中のデータをその場で保存できます。</p></div>
         </li>
       </ol>
-      <p class="about-tip"><strong>ヒント：</strong>地図上の点や区域を押すと、その場所の情報が表示されます。</p>
 
       <h3>データと出典</h3>
       <ul>
@@ -117,8 +121,8 @@
       </ul>
 
       <h3>連絡先</h3>
-      <p>ご意見・ご感想など、お気軽にどうぞ。</p>
-      <p>メール：<a href="mailto:chaton.rw@gmail.com">chaton.rw@gmail.com</a></p>
+      <p>不具合の報告やご意見は、GitHubのIssuesへお願いします。<br>
+      <a href="https://github.com/FrozenRay-2026/machi-geo-portal/issues" target="_blank" rel="noopener">https://github.com/FrozenRay-2026/machi-geo-portal/issues</a></p>
     </div>
     <button id="aboutClose" type="button">閉じる</button>
   </div>

@@ -3,7 +3,7 @@
 /* Cloudflare Pages の _worker.js（Advanced Mode）。統合版用。
    トップ=hub、各自治体は /<key>/ 配下。カタログはCORSが開いていないため
    同一オリジンで中継する。パス先頭の自治体キーで中継先を切り替える。
-     /<key>/proxy/api/<action>?...   -> https://<apiHost>/api/3/action/<action>?...
+     /<key>/proxy/api/<action>?...   -> https://<apiHost>/api/3/action/<action>?...（apiPath指定時はその経路。dataeye系はckan_api）
      /<key>/proxy/data?url=<encoded> -> データファイル（自治体ごとの許可ホストのみ）
    中継先は自治体ごとの許可ホストに限定し、それ以外は403（オープンリレーにしない）。
    CSVプレビュー用に Range ヘッダを転送し、Content-Range 等を返す。
@@ -46,7 +46,7 @@ export default {
       if (!site) return new Response('Not Found', { status: 404 });
       if (request.method !== 'GET') return new Response('Method Not Allowed', { status: 405 });
       if (m[3]) {
-        const target = `https://${site.apiHost}/api/3/action/${m[3]}${url.search}`;
+        const target = `https://${site.apiHost}/${site.apiPath || 'api/3/action'}/${m[3]}${url.search}`;
         return relay(site, target);
       }
       const raw = url.searchParams.get('url');

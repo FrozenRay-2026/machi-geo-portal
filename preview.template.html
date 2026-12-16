@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<!-- {{title}} ファイルプレビュー  Copyright (C) 2026 chaton.rw
+     SPDX-License-Identifier: GPL-3.0-or-later  (see LICENSE) -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ファイルプレビュー｜{{title}}</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="catalog.css">{{gaTag}}
+<style>
+/* プレビューページ追加分（catalog.cssは共通のためここに置く） */
+.preview-loading {
+  font-size: 13px; color: #555; margin: 4px 0 8px;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.preview-loading .preview-slow { color: #8a5a00; }
+.preview-retry, .preview-tool-btn {
+  display: inline-flex; align-items: center; background: #fff; color: #1f5fa8;
+  border: 1px solid #1f5fa8; border-radius: 6px; padding: 3px 10px;
+  font-size: 12px; font-weight: 700; min-height: 30px; cursor: pointer;
+}
+.preview-retry:hover, .preview-tool-btn:hover { background: #eef2f7; }
+.preview-tool-btn[aria-pressed="true"] { background: #1f5fa8; color: #fff; }
+.preview-tool-btn:disabled { opacity: .55; cursor: default; }
+.preview-toolbar {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  font-size: 12px; color: #555; margin: 4px 0 8px;
+}
+.preview-toolbar .preview-toolbar-label { margin-right: 2px; }
+.preview-table-wrap { max-height: 72dvh; }
+.preview-table th:first-child, .preview-table td:first-child {
+  position: sticky; left: 0; background: #fff; z-index: 1;
+  box-shadow: 1px 0 0 #e5e5e5;
+}
+.preview-table th { z-index: 2; }
+.preview-table th:first-child { background: #eef2f7; z-index: 3; }
+.preview-table td, .preview-table th { cursor: pointer; }
+.preview-table-wrap.fs-s .preview-table { font-size: 11px; }
+.preview-table-wrap.fs-m .preview-table { font-size: 12px; }
+.preview-table-wrap.fs-l .preview-table { font-size: 15px; }
+.preview-table-wrap.fs-l .preview-table th,
+.preview-table-wrap.fs-l .preview-table td { padding: 6px 10px; }
+.preview-cell-pop {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 1000;
+  max-width: 640px; margin: 0 auto; background: #fff; color: #222;
+  border: 1px solid #b9c9da; border-radius: 8px; padding: 10px 36px 10px 12px;
+  font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+  max-height: 40dvh; overflow: auto; box-shadow: 0 4px 18px rgba(0,0,0,.25);
+}
+.preview-cell-pop[hidden] { display: none; }
+.preview-cell-pop-close {
+  position: absolute; top: 4px; right: 4px; width: 28px; height: 28px;
+  border: 0; background: none; font-size: 16px; cursor: pointer; color: #555;
+}
+.preview-map {
+  height: 55dvh; min-height: 300px; border: 1px solid #ddd;
+  border-radius: 6px; z-index: 0; margin-bottom: 10px;
+}
+/* 地物の属性表示：ホバー（PC）ツールチップ／タップ（スマホ）ポップアップ。
+   スマホでは画面幅80%・高さ40dvh以下に制限し、内部スクロール */
+.attr-box { font-size: 12px; }
+.attr-scroll { max-height: 46dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.attr-table { width: 100%; }
+.attr-table td { word-break: break-word; }
+.attr-more { margin: 4px 0 0; color: #666; font-size: 11px; }
+.leaflet-tooltip.attr-tip {
+  max-width: min(340px, 80vw); white-space: normal; padding: 6px 8px;
+  border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.25);
+}
+.leaflet-tooltip.attr-tip .attr-scroll { max-height: 40dvh; overflow: hidden; }
+.preview-map .leaflet-popup-content-wrapper { max-width: min(340px, 85vw); }
+.preview-map .leaflet-popup-content {
+  max-width: calc(min(340px, 85vw) - 24px); max-height: 55dvh; margin: 12px 14px;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 768px) {
+  .preview-map .leaflet-popup-content-wrapper { max-width: 80vw; }
+  .preview-map .leaflet-popup-content {
+    max-width: calc(80vw - 20px); max-height: 40dvh; margin: 10px 12px;
+    font-size: 12px;
+  }
+  .preview-map .attr-scroll { max-height: calc(40dvh - 8px); }
+  .leaflet-tooltip.attr-tip { max-width: 80vw; }
+  .leaflet-tooltip.attr-tip .attr-scroll { max-height: 40dvh; }
+}
+/* GeoJSON/KMLプレビューのタブ（地図／先頭地物の属性／文字列／表） */
+.preview-tabs {
+  display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto;
+  border-bottom: 2px solid #1f5fa8; margin: 4px 0 10px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.preview-tabs::-webkit-scrollbar { display: none; }
+.preview-tab {
+  flex: 1 1 auto; white-space: nowrap; background: #eef2f7; color: #1f5fa8;
+  border: 1px solid #b9c9da; border-bottom: 0; border-radius: 6px 6px 0 0;
+  padding: 6px 10px; font-size: 13px; font-weight: 700; min-height: 36px;
+  cursor: pointer;
+}
+.preview-tab:hover { background: #dde8f2; }
+.preview-tab.on, .preview-tab[aria-selected="true"] {
+  background: #1f5fa8; color: #fff; border-color: #1f5fa8;
+}
+.preview-tab-panel[hidden] { display: none; }
+.preview-tab-panel .preview-attr-table { width: 100%; }
+/* リソースのメタデータ（他形式は上部折りたたみ、GeoJSON/KMLはタブ内） */
+/* CSV座標パネル（自動判別＋手動設定＋地図表示） */
+.preview-coord { margin: 4px 0 10px; border: 1px solid #d7e1ec; border-radius: 8px; padding: 2px 10px 8px; }
+.preview-coord summary { font-size: 13px; font-weight: 700; color: #1f5fa8; cursor: pointer; padding: 6px 2px; min-height: 30px; }
+.preview-coord-tools label { display: inline-flex; align-items: center; gap: 4px; }
+.preview-coord-tools select { min-height: 30px; font-size: 12px; max-width: 44vw; }
+.preview-meta { margin: 4px 0 10px; }
+.preview-meta summary {
+  font-size: 13px; font-weight: 700; color: #1f5fa8; cursor: pointer;
+  padding: 6px 2px; min-height: 30px;
+}
+.preview-meta-table { width: 100%; }
+.preview-meta-table th { width: 9em; }
+.preview-meta-desc { white-space: pre-wrap; }
+.preview-attr-table { border-collapse: collapse; font-size: 12px; background: #fff; }
+.preview-attr-table th, .preview-attr-table td {
+  border: 1px solid #e5e5e5; padding: 4px 8px; text-align: left;
+  word-break: break-word; vertical-align: top;
+}
+.preview-attr-table th { background: #eef2f7; white-space: nowrap; }
+.preview-media { width: 100%; max-height: 72dvh; background: #000; border-radius: 6px; }
+audio.preview-media { background: none; }
+.preview-image { cursor: zoom-in; }
+.preview-image-wrap.original { text-align: left; }
+.preview-image-wrap.original .preview-image {
+  max-width: none; width: auto; cursor: zoom-out;
+}
+.preview-exif { font-size: 12px; color: #555; margin: 6px 0 0; }
+.preview-body :focus-visible, .preview-actions :focus-visible,
+.preview-cell-pop :focus-visible, header :focus-visible {
+  outline: 3px solid #f0a500; outline-offset: 2px;
+}
+/* スマホ：プレビューヘッダー圧縮 */
+@media (max-width: 600px) {
+  .preview-page header { padding: 6px 10px; }
+  .preview-page header h1 { font-size: 16px; }
+  .preview-page .unofficial {
+    font-size: 11px; margin: 2px 0 0; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .preview-main { padding: 8px 8px 16px; }
+  .preview-dataset { font-size: 12px; margin: 0; }
+  .preview-title { font-size: 15px; margin: 0 0 4px; }
+  .preview-actions { gap: 6px; margin: 4px 0 8px; }
+  .preview-btn { padding: 4px 10px; min-height: 32px; font-size: 12px; }
+  .preview-note { flex-basis: 100%; }
+  .preview-map { height: 48dvh; min-height: 240px; }
+  .preview-tab { font-size: 12px; padding: 5px 6px; min-height: 34px; }
+  .preview-meta-table th { width: 7em; }
+}
+/* ダークモード（プレビュー範囲） */
+@media (prefers-color-scheme: dark) {
+  body.catalog-page.preview-page { background: #16181a; color: #e8e8e8; }
+  .preview-page .catalog-main { background: #16181a; }
+  .preview-page .preview-dataset, .preview-page .preview-note,
+  .preview-page .preview-msg, .preview-page .preview-loading,
+  .preview-page .preview-toolbar, .preview-page .preview-exif { color: #b8b8b8; }
+  .preview-page .preview-btn, .preview-page .preview-retry,
+  .preview-page .preview-tool-btn {
+    background: #22262a; color: #7db3e8; border-color: #4a7db0;
+  }
+  .preview-page .preview-btn:hover, .preview-page .preview-retry:hover,
+  .preview-page .preview-tool-btn:hover { background: #2b3138; }
+  .preview-page .preview-btn.primary,
+  .preview-page .preview-tool-btn[aria-pressed="true"] {
+    background: #1f5fa8; color: #fff;
+  }
+  .preview-page .preview-table-wrap, .preview-page .preview-text,
+  .preview-page .preview-image-wrap,
+  .preview-page .preview-attr-table { background: #1e2124; border-color: #3a3f45; }
+  .preview-page .preview-table th, .preview-page .preview-attr-table th {
+    background: #26313d;
+  }
+  .preview-page .preview-table td:first-child { background: #1e2124; }
+  .preview-page .preview-table th:first-child { background: #26313d; }
+  .preview-page .preview-table th, .preview-page .preview-table td,
+  .preview-page .preview-attr-table th, .preview-page .preview-attr-table td {
+    border-color: #3a3f45;
+  }
+  .preview-page .preview-cell-pop {
+    background: #22262a; color: #e8e8e8; border-color: #4a7db0;
+  }
+  .preview-page .preview-cell-pop-close { color: #b8b8b8; }
+  .preview-page a { color: #7db3e8; }
+  .leaflet-tooltip.attr-tip,
+  .preview-map .leaflet-popup-content-wrapper,
+  .preview-map .leaflet-popup-tip { background: #262a30; color: #e8eaed; border-color: #3a3f46; }
+  .leaflet-tooltip-top.attr-tip::before { border-top-color: #262a30; }
+  .attr-more { color: #a8adb5; }
+  .preview-page .preview-tabs { border-bottom-color: #4a7db0; }
+  .preview-page .preview-tab {
+    background: #22262a; color: #7db3e8; border-color: #3a3f45;
+  }
+  .preview-page .preview-tab:hover { background: #2b3138; }
+  .preview-page .preview-tab.on,
+  .preview-page .preview-tab[aria-selected="true"] {
+    background: #1f5fa8; color: #fff; border-color: #1f5fa8;
+  }
+  .preview-page .preview-meta summary { color: #7db3e8; }
+  .preview-page .preview-coord { border-color: #3a3f45; }
+  .preview-page .preview-coord summary { color: #7db3e8; }
+  .preview-page .preview-coord-tools select { background: #22262a; color: #e8e8e8; border-color: #3a3f45; }
+}
+/* 印刷（プレビュー範囲） */
+@media print {
+  .preview-page header, .preview-page footer, .preview-actions,
+  .preview-toolbar, .catalog-more, .preview-cell-pop, .preview-tabs,
+  .preview-loading { display: none !important; }
+  .preview-main { max-width: none; padding: 0; background: #fff; }
+  .preview-table-wrap, .preview-text,   .preview-table { white-space: normal; }
+  .preview-table th, .preview-table td {
+    max-width: none; overflow: visible; text-overflow: clip;
+  }
+  .preview-table th:first-child, .preview-table td:first-child {
+    position: static; box-shadow: none;
+  }
+  .preview-pdf { height: auto; min-height: 0; }
+  .preview-map { height: 120mm; }
+}
+</style>
+</head>
+<body class="catalog-page preview-page">
+<header>
+  <div class="header-main">
+    {{portalLink}}
+    <h1>{{orgName}}データカタログ</h1>
+    <span class="header-links"><a id="mapLink" href="index.html">マップ表示</a></span>
+  </div>
+  <p class="unofficial">このサイトは個人が作成・運営する非公式サイトです。{{unofficialNote}}。</p>
+</header>
+
+<main class="catalog-main preview-main">
+  <p class="preview-dataset" id="previewDataset"></p>
+  <h2 class="preview-title" id="previewTitle">ファイルプレビュー</h2>
+  <p class="preview-actions">
+    <a id="previewDownload" class="preview-btn primary" href="#" download>ダウンロード</a>
+    <a id="previewOpen" class="preview-btn" href="#" target="_blank" rel="noopener">公開先で開く</a>
+    <span id="previewNote" class="preview-note"></span>
+  </p>
+  <div id="previewBody" class="preview-body">
+    <p class="preview-msg">読み込み中…</p>
+  </div>
+  <div id="previewMeta"></div>
+  <noscript><p>プレビューの表示にはJavaScriptが必要です。「公開先で開く」からファイルをご覧ください。</p></noscript>
+</main>
+
+<footer>
+  <span>出典：{{orgName}}オープンデータ（<a href="{{catalogUrl}}" target="_blank" rel="noopener">{{catalogName}}</a>）</span>
+  <span class="foot-sep">｜</span>
+  <span>運営：個人（非公式）</span>
+    <a href="https://github.com/FrozenRay-2026/machi-geo-portal/issues" target="_blank" rel="noopener">不具合報告（GitHub）</a>
+  <a class="foot-about" href="index.html#about">このサイトについて</a>
+</footer>
+
+<script>window.SITE_CONFIG = {{siteConfigJson}};</script>
+<script src="preview.js"></script>
+</body>
+</html>

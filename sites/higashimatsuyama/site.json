@@ -1,0 +1,55 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。東松山市が公開しているオープンデータを埼玉県オープンデータポータルサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogDatasetUrl": "https://opendata.pref.saitama.lg.jp/datasets/",
+  "center": [
+   36.0422,
+   139.4
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": 35,
+  "orgName": "東松山市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "埼玉県オープンデータポータルサイト",
+ "catalogUrl": "https://opendata.pref.saitama.lg.jp/",
+ "dataSourceNote": "データは<a href=\"https://opendata.pref.saitama.lg.jp/\" target=\"_blank\" rel=\"noopener\">埼玉県オープンデータポータルサイト</a>で公開されている東松山市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "東松山市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "地図レイヤ登録対象（GeoJSON/FGB/SHP等で緯度経度確認済みのもの）はないため、地図一覧は空でカタログページのみ全6件を閲覧・ダウンロードできる。ライセンスはリソース単位でPDL1.0（公共データ利用規約）中心（CC BY等含む、各データセットの表示に従う）。",
+ "readmeIntro": "埼玉県オープンデータポータルサイトで公開されている東松山市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "埼玉県オープンデータポータルサイトはCORSが開いていないため、カタログAPI（ckan_api）とデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "東松山市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、東松山市とは関係がありません。",
+ "unofficialNote": "東松山市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "opendata.pref.saitama.lg.jp",
+  "apiPath": "ckan_api",
+  "dataHost": "opendata.pref.saitama.lg.jp",
+  "dataHosts": [
+   "opendata.pref.saitama.lg.jp",
+   "www.city.higashimatsuyama.lg.jp"
+  ],
+  "userAgent": "higashimatsuyama-open-data-map"
+ },
+ "zipPath": "higashimatsuyama-open-data-map.zip"
+}

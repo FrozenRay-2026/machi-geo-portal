@@ -87,7 +87,16 @@ SITES = ['himeji', 'oita', 'minato', 'manazuru', 'chino', 'takamatsu', 'wakayama
          'asago', 'kyotoshi', 'satsumasendai', 'okazaki', 'omura', 'hiji',
          'isahaya', 'maibara', 'hita', 'dazaifu', 'bungotakada', 'bungoono',
          'usuki', 'iwade', 'minamiosumi', 'nakatane', 'kanda', 'shime',
-         'kobayashi', 'kozagawa', 'habikino', 'moriyama', 'harima', 'takasago']
+         'kobayashi', 'kozagawa', 'habikino', 'moriyama', 'harima', 'takasago',
+         'shinagawa', 'chofu', 'komae', 'ota', 'edogawa', 'itabashi', 'sumida', 'taito', 'nakano', 'shinjuku', 'machida', 'tachikawa',
+         'suginami', 'koto', 'nerima', 'hachioji', 'kiyose', 'tama', 'bunkyo', 'ome', 'koganei', 'chuo', 'higashimurayama', 'nishitokyo', 'fuchu', 'arakawa', 'toshima',
+         'katsushika', 'mitaka', 'hinoshi', 'kunitachi', 'chiyoda', 'hamura', 'kokubunji', 'setagaya', 'akiruno', 'musashino', 'higashiyamato', 'higashikurume', 'kodaira', 'akishima', 'inagi',
+         'shibuya', 'musashimurayama', 'hachijo', 'fussa', 'hinode', 'adachi', 'mizuho', 'ogasawara', 'toshimamura', 'kita', 'niijima', 'mikurajima', 'okutama', 'hinohara', 'aogashima', 'oshima', 'miyake',
+         'yokohama', 'toyama', 'gifuken', 'gifushi', 'ogaki', 'takayama', 'tajimi', 'seki', 'nakatsugawa', 'mino', 'mizunami', 'hashima', 'ena', 'minokamo', 'toki', 'kakamigahara', 'kani', 'yamagatashi', 'mizuhoshi', 'hida', 'motosu', 'gujo', 'gero', 'kaizu', 'ginan', 'kasamatsu', 'yoro', 'tarui', 'sekigahara', 'godo', 'wanouchi', 'anpachi', 'ibigawa', 'ono', 'ikeda', 'kitagata', 'sakahogi', 'tomika', 'kawabe', 'hichiso', 'yaotsu', 'shirakawa', 'higashishirakawa', 'mitake', 'shirakawamura',
+         'miyagiken', 'sendai', 'ishinomaki', 'shiogama', 'kesennuma', 'shiroishishi', 'natori', 'kakuda', 'tagajo', 'iwanuma', 'tome', 'kurihara', 'higashimatsushima', 'osaki', 'tomiya', 'zao', 'shichikashuku', 'ogawara', 'murata', 'shibata', 'kawasakimiyagi', 'marumori', 'watari', 'yamamoto', 'matsushima', 'shichigahama', 'rifu', 'taiwa', 'osato', 'ohira', 'shikama', 'kamimachi', 'wakuya', 'misatomiyagi', 'onagawa', 'minamisanriku',
+         'saitamaken', 'saitamashi', 'kawagoe', 'kumagaya', 'kawaguchi', 'gyoda', 'chichibu', 'tokorozawa', 'hanno', 'kazo', 'honjo', 'higashimatsuyama', 'kasukabe', 'sayama', 'hanyu', 'konosu', 'fukaya', 'ageo', 'soka', 'koshigaya', 'warabi', 'toda', 'iruma', 'asaka', 'shiki', 'wako', 'niiza', 'okegawa', 'kuki', 'kitamoto', 'yashio', 'fujimi', 'misatoshi', 'hasuda', 'sakado', 'satte', 'tsurugashima', 'hidaka', 'yoshikawa', 'fujimino', 'shiraoka', 'ina', 'miyoshi', 'moroyama', 'ogose', 'namegawa', 'ranzan', 'ogawamachi', 'kawajima', 'yoshimi', 'hatoyama', 'tokigawa', 'yokoze', 'minano', 'nagatoro', 'ogano', 'higashichichibu', 'misatosaitama', 'kamikawa', 'kamisato', 'yorii', 'miyashiro', 'sugito', 'matsubushi',
+         'hiroshimaken', 'hiroshimashi', 'kure', 'takehara', 'mihara', 'onomichi', 'fukuyama', 'fuchuhiroshima', 'miyoshihiroshima', 'shobara', 'otake', 'higashihiroshima', 'hatsukaichi', 'akitakata', 'etajima', 'fuchucho', 'kaita', 'kumanohiroshima', 'sakahiroshima', 'akiota', 'kitahiroshima', 'osakikamijima', 'sera', 'iwakuni', 'yanai', 'suooshima', 'waki', 'kaminoseki', 'tabuse', 'hirao', 'hamada', 'izumo', 'masuda', 'iinan', 'kawamoto', 'misatoshimane', 'onan', 'yoshika',
+         'okayamaken', 'okayamashi', 'kurashiki', 'tsuyama', 'tamano', 'kasaoka', 'ibara', 'soja', 'takahashi', 'niimi', 'setouchi', 'maniwa', 'asakuchi', 'hayashima', 'satosho', 'yakage', 'kagamino', 'shoo', 'nagi', 'nishiawakura', 'kumenan', 'misakiokayama', 'kibichuo']
 
 GA_TAG = """
 <!-- Google tag (gtag.js) -->
@@ -351,6 +360,8 @@ def build_unified():
         w = cfg['worker']
         worker_sites[key] = {'apiHost': w['apiHost'], 'dataHosts': data_hosts,
                              'userAgent': w['userAgent']}
+        if w.get('apiPath'):
+            worker_sites[key]['apiPath'] = w['apiPath']
 
     # 単一ワーカー（パス先頭キーで自治体判別）
     tmpl = open(os.path.join(BASE, 'common', 'worker-unified.template.js'), encoding='utf-8').read()

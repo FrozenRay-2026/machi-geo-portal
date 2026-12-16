@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- {{title}} データカタログ  Copyright (C) 2026 chaton.rw
+     SPDX-License-Identifier: GPL-3.0-or-later  (see LICENSE) -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f5fa8">
+<title>{{orgName}}データカタログ｜{{title}}</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="{{catalogUrl}}">
+<link rel="preconnect" href="https://data.bodik.jp">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="catalog.css">{{gaTag}}
+</head>
+<body class="catalog-page">
+<header>
+  <div class="header-main">
+    {{portalLink}}
+    <h1>{{orgName}}データカタログ</h1>
+    <span class="header-links"><a id="mapLink" href="index.html">マップ表示</a></span>
+  </div>
+  <p class="unofficial">このサイトは個人が作成・運営する非公式サイトです。{{unofficialNote}}。</p>
+</header>
+
+<main class="catalog-main">
+  <p class="catalog-lead">{{orgName}}が公開しているオープンデータの全データセット一覧です。公式カタログ（<a href="{{catalogUrl}}" target="_blank" rel="noopener">{{catalogName}}</a>）をリアルタイムで参照しているので、常に最新の内容が表示されます。</p>
+
+  <div class="catalog-layout">
+  <aside class="catalog-sidebar">
+    <input id="catalogSearch" type="search" placeholder="キーワードで探す（例：{{searchExamples}}）" aria-label="データセット検索">
+    <details id="catalogFormat" class="format-filter side-filter" open>
+      <summary aria-label="データ形式で絞り込み">データ形式<span id="catalogFormatLabel" class="format-selected"></span></summary>
+      <div id="catalogFormatList" class="format-list" role="group" aria-label="データ形式（複数選択可）"></div>
+    </details>
+    <details id="catalogFreshWrap" class="side-filter fresh-filter" open>
+      <summary aria-label="更新時期で絞り込み">更新時期<span id="catalogFreshLabel" class="format-selected"></span></summary>
+      <div id="catalogFresh" class="format-list fresh-list" role="radiogroup" aria-label="更新時期で絞り込み">
+        <label class="format-option"><input type="radio" name="catalogFresh" value="" checked><span class="format-name">指定なし</span></label>
+        <label class="format-option"><input type="radio" name="catalogFresh" value="month"><span class="format-name">1ヶ月以内に更新</span></label>
+        <label class="format-option"><input type="radio" name="catalogFresh" value="year"><span class="format-name">1年以内に更新</span></label>
+        <label class="format-option"><input type="radio" name="catalogFresh" value="3year"><span class="format-name">3年以内に更新</span></label>
+      </div>
+    </details>
+    <details id="catalogField" class="side-filter field-filter" open>
+      <summary aria-label="分野で絞り込み">分野<span id="catalogFieldLabel" class="format-selected"></span></summary>
+      <div id="catalogFieldList" class="format-list field-list" role="group" aria-label="分野（複数選択可）"></div>
+    </details>
+  </aside>
+  <div class="catalog-content">
+  <div class="catalog-tools">
+    <select id="catalogView" aria-label="表示方法">
+      <option value="hierarchy">階層表示</option>
+      <option value="flat">一覧表示</option>
+    </select>
+    <select id="catalogSort" aria-label="並び順">
+      <option value="modified">更新日の新しい順</option>
+      <option value="modified-asc">更新日の古い順</option>
+      <option value="title">名前の昇順</option>
+      <option value="title-desc">名前の降順</option>
+    </select>
+  </div>
+  <p class="fresh-legend">更新の新しさ（色の点）：<span class="fresh-dot fresh-month" aria-hidden="true"></span>1ヶ月以内<span class="fresh-dot fresh-year" aria-hidden="true"></span>1年以内<span class="fresh-dot fresh-3year" aria-hidden="true"></span>3年以内<span class="fresh-dot fresh-old" aria-hidden="true"></span>それ以降。</p>
+  <p id="catalogCount" class="catalog-count" role="status">データセット一覧を読み込み中…</p>
+  <div id="catalogList" class="catalog-list"></div>
+  <button id="catalogMore" type="button" class="catalog-more" hidden>もっと見る</button>
+  <noscript><p>一覧の表示にはJavaScriptが必要です。公式カタログ（<a href="{{catalogUrl}}">{{catalogName}}</a>）をご覧ください。</p></noscript>
+  </div>
+  </div>
+</main>
+
+<footer>
+  <span>出典：{{orgName}}オープンデータ（<a href="{{catalogUrl}}" target="_blank" rel="noopener">{{catalogName}}</a>）</span>
+  <span class="foot-sep">｜</span>
+  <span>運営：個人（非公式）</span>
+    <a href="https://github.com/FrozenRay-2026/machi-geo-portal/issues" target="_blank" rel="noopener">不具合報告（GitHub）</a>
+  <a class="foot-about" href="index.html#about">このサイトについて</a>
+</footer>
+
+<script>window.SITE_CONFIG = {{siteConfigJson}};</script>
+<script src="catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。揖斐川町が公開しているオープンデータを岐阜県オープンデータカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogAllFq": "organization:40300",
+  "catalogDatasetUrl": "https://gifu-opendata.pref.gifu.lg.jp/dataset/",
+  "catalogFq": "organization:40300",
+  "center": [
+   35.4873,
+   136.5687
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "揖斐川町",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "岐阜県オープンデータカタログサイト",
+ "catalogUrl": "https://gifu-opendata.pref.gifu.lg.jp/",
+ "dataSourceNote": "データは<a href=\"https://gifu-opendata.pref.gifu.lg.jp/\" target=\"_blank\" rel=\"noopener\">岐阜県オープンデータカタログサイト</a>で公開されている揖斐川町のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "揖斐川町",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "地図形式（GeoJSON等）のデータセットはないため、地図一覧は空でカタログページのみ全19件を閲覧・ダウンロードできる。CC BY系中心（一部CC BY-NC等、各データセットの表示に従う）。",
+ "readmeIntro": "岐阜県オープンデータカタログサイトで公開されている揖斐川町のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "岐阜県オープンデータカタログサイトはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "揖斐川町オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、揖斐川町とは関係がありません。",
+ "unofficialNote": "揖斐川町および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "gifu-opendata.pref.gifu.lg.jp",
+  "dataHost": "gifu-opendata.pref.gifu.lg.jp",
+  "dataHosts": [
+   "gifu-opendata.pref.gifu.lg.jp"
+  ],
+  "userAgent": "ibigawa-open-data-map"
+ },
+ "zipPath": "ibigawa-open-data-map.zip"
+}

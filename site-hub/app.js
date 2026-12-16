@@ -12,6 +12,7 @@ const SITES = [
     pref: '大分県',
     url: 'https://oita-open-data-map.pages.dev',
     datasets: 26,
+    catalogTotal: 425,
     summary: '生活系＋自然・環境。食品営業許可施設、介護保険指定事業所、AED、公共施設、湿地・藻場分布など',
     catalog: '大分県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/440001'
@@ -23,6 +24,7 @@ const SITES = [
     pref: '東京都',
     url: 'https://minato-open-data-map.pages.dev',
     datasets: 17,
+    catalogTotal: 268,
     summary: '生活系。防災情報、AED、子育て施設、薬局・診療所、公共施設、住宅宿泊事業、大使館など',
     catalog: '東京都オープンデータカタログ',
     catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131032'
@@ -34,6 +36,7 @@ const SITES = [
     pref: '神奈川県',
     url: 'https://manazuru-open-data-map.pages.dev',
     datasets: 20,
+    catalogTotal: 143,
     summary: '生活系。避難場所、消火栓・防火水槽、カーブミラー、バス停、観光スポット、自治会区域など',
     catalog: '真鶴町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/143839'
@@ -45,6 +48,7 @@ const SITES = [
     pref: '長野県',
     url: 'https://chino-open-data-map.pages.dev',
     datasets: 17,
+    catalogTotal: 36,
     summary: '防災系。洪水浸水想定区域、土砂災害警戒区域、液状化危険度分布、避難場所など',
     catalog: '茅野市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/202142'
@@ -56,6 +60,7 @@ const SITES = [
     pref: '香川県',
     url: 'https://takamatsu-open-data-map.pages.dev',
     datasets: 78,
+    catalogTotal: 111,
     summary: '生活系。AED、避難場所、公園、病院、公衆トイレ、学校・保育・福祉施設、投票所など',
     catalog: '高松市オープンデータ',
     catalogUrl: 'https://opendata.smartcity-takamatsu.jp/ckan/organization/takamatsu'
@@ -67,6 +72,7 @@ const SITES = [
     pref: '和歌山県',
     url: 'https://wakayama-open-data-map.pages.dev',
     datasets: 10,
+    catalogTotal: 108,
     summary: '福祉のまちづくりマップ公共施設、福祉避難所、道路規制情報、埋蔵文化財包蔵地、環境保全図など',
     catalog: '和歌山県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/300004'
@@ -78,6 +84,7 @@ const SITES = [
     pref: '長崎県',
     url: 'https://sasebo-open-data-map.pages.dev',
     datasets: 8,
+    catalogTotal: 111,
     summary: '生活系。給水スポット、認知症カフェ、公園、投票所、町内会区域など',
     catalog: '佐世保市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/422029'
@@ -89,6 +96,7 @@ const SITES = [
     pref: '熊本県',
     url: 'https://tamana-open-data-map.pages.dev',
     datasets: 10,
+    catalogTotal: 29,
     summary: '生活系。指定緊急避難場所、小中学校校区、鉄道・駅、公園、ランドマークなど',
     catalog: '玉名市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/432067'
@@ -100,6 +108,7 @@ const SITES = [
     pref: '大分県',
     url: 'https://taketa-open-data-map.pages.dev',
     datasets: 6,
+    catalogTotal: 42,
     summary: '街区別人口データマップ（国勢調査・塗分け用ポリゴン）',
     catalog: '竹田市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442089'
@@ -111,6 +120,7 @@ const SITES = [
     pref: '熊本県',
     url: 'https://uki-open-data-map.pages.dev',
     datasets: 5,
+    catalogTotal: 27,
     summary: '行政区・町別人口、用途地域、都市計画区域など',
     catalog: '宇城市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/432130'
@@ -122,6 +132,7 @@ const SITES = [
     pref: '福岡県',
     url: 'https://iizuka-open-data-map.pages.dev',
     datasets: 4,
+    catalogTotal: 49,
     summary: '都市計画区域、都市機能誘導区域、居住誘導区域、塗分け用ポリゴンなど',
     catalog: '飯塚市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402052'
@@ -133,6 +144,7 @@ const SITES = [
     pref: '大阪府',
     url: 'https://toyonaka-open-data-map.pages.dev',
     datasets: 4,
+    catalogTotal: 55,
     summary: '自治会エリア、投票区、小中学校区など',
     catalog: '豊中市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272035'
@@ -144,6 +156,7 @@ const SITES = [
     pref: '兵庫県',
     url: 'https://toyooka-open-data-map.pages.dev',
     datasets: 3,
+    catalogTotal: 36,
     summary: '小中学校区、行政区、塗分け用ポリゴンなど',
     catalog: '豊岡市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/282090'
@@ -155,6 +168,7 @@ const SITES = [
     pref: '兵庫県',
     url: 'https://fukusaki-open-data-map.pages.dev',
     datasets: 3,
+    catalogTotal: 11,
     summary: '小地域人口、洪水浸水想定区域、塗分け用ポリゴン',
     catalog: '福崎町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/284432'
@@ -166,6 +180,7 @@ const SITES = [
     pref: '大阪府',
     url: 'https://matsubara-open-data-map.pages.dev',
     datasets: 3,
+    catalogTotal: 11,
     summary: '地域・年齢別人口、国勢調査人口（塗分け用ポリゴン）',
     catalog: '松原市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272175'
@@ -177,6 +192,7 @@ const SITES = [
     pref: '福岡県',
     url: 'https://fukuoka-open-data-map.pages.dev',
     datasets: 3,
+    catalogTotal: 1007,
     summary: '市町村別・15圏域の塗分け用ポリゴン',
     catalog: '福岡県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/400009'
@@ -188,6 +204,7 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://kagoshima-open-data-map.pages.dev',
     datasets: 2,
+    catalogTotal: 597,
     summary: '市町村別塗分け用ポリゴン、用途地域（テスト）',
     catalog: '鹿児島県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/460001'
@@ -199,6 +216,7 @@ const SITES = [
     pref: '兵庫県',
     url: 'https://kami-open-data-map.pages.dev',
     datasets: 2,
+    catalogTotal: 12,
     summary: '洪水浸水想定区域、塗分け用ポリゴン',
     catalog: '香美町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/285854'
@@ -210,6 +228,7 @@ const SITES = [
     pref: '長崎県',
     url: 'https://nagasaki-open-data-map.pages.dev',
     datasets: 2,
+    catalogTotal: 202,
     summary: '森林計画図（市町別）、市町村別塗分け用ポリゴン',
     catalog: '長崎県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/420000'
@@ -221,6 +240,7 @@ const SITES = [
     pref: '栃木県',
     url: 'https://moka-open-data-map.pages.dev',
     datasets: 2,
+    catalogTotal: 134,
     summary: '都市機能誘導区域、塗分け用ポリゴン',
     catalog: '真岡市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/092096'
@@ -232,6 +252,7 @@ const SITES = [
     pref: '東京都',
     url: 'https://meguro-open-data-map.pages.dev',
     datasets: 2,
+    catalogTotal: 190,
     summary: '年齢3区分人口、街区別人口（塗分け用ポリゴン）',
     catalog: '目黒区オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/131105'
@@ -243,6 +264,7 @@ const SITES = [
     pref: '福岡県',
     url: 'https://hirokawa-open-data-map.pages.dev',
     datasets: 1,
+    catalogTotal: 2,
     summary: '塗分け用ポリゴン（避難場所データは実体がExcelのため地図対象外）',
     catalog: '広川町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/405442'
@@ -254,6 +276,7 @@ const SITES = [
     pref: '三重県',
     url: 'https://yokkaichi-open-data-map.pages.dev',
     datasets: 2,
+    catalogTotal: 116,
     summary: '地区別階層別人口（地区界）、塗分け用ポリゴン',
     catalog: '四日市市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/242021'
@@ -265,6 +288,7 @@ const SITES = [
     pref: '和歌山県',
     url: 'https://wakayamashi-open-data-map.pages.dev',
     datasets: 2,
+    catalogTotal: 45,
     summary: '42地区概略ポリゴン、塗分け用ポリゴン',
     catalog: '和歌山市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/302015'
@@ -276,6 +300,7 @@ const SITES = [
     pref: '福岡県',
     url: 'https://koga-open-data-map.pages.dev',
     datasets: 2,
+    catalogTotal: 10,
     summary: 'ゆれやすさマップ、塗分け用ポリゴン',
     catalog: '古賀市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402231'
@@ -287,6 +312,7 @@ const SITES = [
     pref: '神奈川県',
     url: 'https://atsugi-open-data-map.pages.dev',
     datasets: 1,
+    catalogTotal: 196,
     summary: '塗分け用ポリゴン（公共基準点は平面直角座標のため地図対象外）',
     catalog: '厚木市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/142123'
@@ -298,6 +324,7 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://minamikyushu-open-data-map.pages.dev',
     datasets: 2,
+    catalogTotal: 15,
     summary: '市道一覧、塗分け用ポリゴン',
     catalog: '南九州市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462233'
@@ -309,6 +336,7 @@ const SITES = [
     pref: '福岡県',
     url: 'https://kitakyushu-open-data-map.pages.dev',
     datasets: 2,
+    catalogTotal: 721,
     summary: '小地域境界データ、塗分け用ポリゴン',
     catalog: '北九州市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/401005'
@@ -320,6 +348,7 @@ const SITES = [
     pref: '京都府',
     url: 'https://kyoto-open-data-map.pages.dev',
     datasets: 2,
+    catalogTotal: 509,
     summary: '市町村別塗分け用ポリゴン',
     catalog: '京都府オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/260002'
@@ -331,7 +360,8 @@ const SITES = [
     pref: '千葉県',
     url: 'https://funabashi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全606件）',
+    catalogTotal: 606,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '船橋市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/122041'
   },
@@ -342,7 +372,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://ishigaki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全560件）',
+    catalogTotal: 560,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '石垣市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/472077'
   },
@@ -353,7 +384,8 @@ const SITES = [
     pref: '佐賀県',
     url: 'https://saga-open-data-map.pages.dev',
     datasets: 1,
-    summary: '市町村別塗分け用ポリゴン（カタログ全526件）',
+    catalogTotal: 526,
+    summary: '市町村別塗分け用ポリゴン',
     catalog: '佐賀県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/410004'
   },
@@ -364,7 +396,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://fukuokashi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全500件）',
+    catalogTotal: 500,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '福岡市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/401307'
   },
@@ -375,7 +408,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://miyakonojo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全495件）',
+    catalogTotal: 495,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '都城市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/452025'
   },
@@ -386,7 +420,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://miyazaki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '市町村別塗分け用ポリゴン（カタログ全486件）',
+    catalogTotal: 486,
+    summary: '市町村別塗分け用ポリゴン',
     catalog: '宮崎県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/450006'
   },
@@ -397,7 +432,8 @@ const SITES = [
     pref: '奈良県',
     url: 'https://ikoma-open-data-map.pages.dev',
     datasets: 1,
-    summary: '健康ウォーキングコース24本（カタログ全437件）',
+    catalogTotal: 437,
+    summary: '健康ウォーキングコース24本',
     catalog: '生駒市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/292095'
   },
@@ -408,7 +444,8 @@ const SITES = [
     pref: '愛知県',
     url: 'https://nisshin-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全334件）',
+    catalogTotal: 334,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '日進市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/232301'
   },
@@ -419,7 +456,8 @@ const SITES = [
     pref: '栃木県',
     url: 'https://tochigi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '市町村別塗分け用ポリゴン（カタログ全293件）',
+    catalogTotal: 293,
+    summary: '市町村別塗分け用ポリゴン',
     catalog: '栃木県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/090000'
   },
@@ -430,7 +468,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://fukuchiyama-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全260件）',
+    catalogTotal: 260,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '福知山市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262013'
   },
@@ -441,7 +480,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://okinawashi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全258件）',
+    catalogTotal: 258,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '沖縄市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/472115'
   },
@@ -452,7 +492,8 @@ const SITES = [
     pref: '兵庫県',
     url: 'https://sanda-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全238件）',
+    catalogTotal: 238,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '三田市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/282197'
   },
@@ -463,7 +504,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://kurume-open-data-map.pages.dev',
     datasets: 1,
-    summary: '小学校区ポリゴン（カタログ全212件）',
+    catalogTotal: 212,
+    summary: '小学校区ポリゴン',
     catalog: '久留米市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402036'
   },
@@ -474,7 +516,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://oitashi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全207件）',
+    catalogTotal: 207,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大分市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442011'
   },
@@ -485,7 +528,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://izumisano-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全177件）',
+    catalogTotal: 177,
+    summary: '国勢調査人口ポリゴン',
     catalog: '泉佐野市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272132'
   },
@@ -496,7 +540,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://nagasakishi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全155件）',
+    catalogTotal: 155,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '長崎市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/422011'
   },
@@ -507,7 +552,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://hyuga-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全144件）',
+    catalogTotal: 144,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '日向市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/452068'
   },
@@ -518,7 +564,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://okinawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '市町村別塗分け用ポリゴン（カタログ全142件）',
+    catalogTotal: 142,
+    summary: '市町村別塗分け用ポリゴン',
     catalog: '沖縄県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/470007'
   },
@@ -529,7 +576,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://miyazakishi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全140件）',
+    catalogTotal: 140,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '宮崎市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/452017'
   },
@@ -540,7 +588,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://kusatsu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全138件）',
+    catalogTotal: 138,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '草津市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/252069'
   },
@@ -551,7 +600,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://ibaraki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全137件）',
+    catalogTotal: 137,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '茨木市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272116'
   },
@@ -562,7 +612,8 @@ const SITES = [
     pref: '千葉県',
     url: 'https://urayasu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全132件）',
+    catalogTotal: 132,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '浦安市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/122271'
   },
@@ -573,7 +624,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://shijonawate-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全112件）',
+    catalogTotal: 112,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '四條畷市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272299'
   },
@@ -584,7 +636,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://seika-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全99件）',
+    catalogTotal: 99,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '精華町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/263664'
   },
@@ -595,7 +648,8 @@ const SITES = [
     pref: '秋田県',
     url: 'https://kazuno-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全91件）',
+    catalogTotal: 91,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '鹿角市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/052094'
   },
@@ -606,7 +660,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://kuwana-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全83件）',
+    catalogTotal: 83,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '桑名市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/242055'
   },
@@ -617,7 +672,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://osaka-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全82件）',
+    catalogTotal: 82,
+    summary: '国勢調査人口ポリゴン',
     catalog: '大阪府オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/270008'
   },
@@ -628,7 +684,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://nobeoka-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全80件）',
+    catalogTotal: 80,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '延岡市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/452033'
   },
@@ -639,7 +696,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://kameyama-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全80件）',
+    catalogTotal: 80,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '亀山市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/242101'
   },
@@ -650,7 +708,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://neyagawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全74件）',
+    catalogTotal: 74,
+    summary: '国勢調査人口ポリゴン',
     catalog: '寝屋川市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272159'
   },
@@ -661,7 +720,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://mizumaki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全72件）',
+    catalogTotal: 72,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '水巻町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/403822'
   },
@@ -672,7 +732,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://hino-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全59件）',
+    catalogTotal: 59,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '日野町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/253839'
   },
@@ -683,7 +744,8 @@ const SITES = [
     pref: '佐賀県',
     url: 'https://sagashi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全58件）',
+    catalogTotal: 58,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '佐賀市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/412015'
   },
@@ -694,7 +756,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://sakai-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全56件）',
+    catalogTotal: 56,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '堺市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/271403'
   },
@@ -705,7 +768,8 @@ const SITES = [
     pref: '福島県',
     url: 'https://sukagawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全53件）',
+    catalogTotal: 53,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '須賀川市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/072079'
   },
@@ -716,7 +780,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://takachiho-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全50件）',
+    catalogTotal: 50,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '高千穂町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/454419'
   },
@@ -727,7 +792,8 @@ const SITES = [
     pref: '和歌山県',
     url: 'https://kainan-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全44件）',
+    catalogTotal: 44,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '海南市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/302023'
   },
@@ -738,7 +804,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://nichinan-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全44件）',
+    catalogTotal: 44,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '日南市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/452041'
   },
@@ -749,7 +816,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://hikone-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全42件）',
+    catalogTotal: 42,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '彦根市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/252026'
   },
@@ -760,7 +828,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://kameoka-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全40件）',
+    catalogTotal: 40,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '亀岡市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262064'
   },
@@ -771,7 +840,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://naha-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全39件）',
+    catalogTotal: 39,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '那覇市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/472018'
   },
@@ -782,7 +852,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://maizuru-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全30件）',
+    catalogTotal: 30,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '舞鶴市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262021'
   },
@@ -793,7 +864,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://tagawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全30件）',
+    catalogTotal: 30,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '田川市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402061'
   },
@@ -804,7 +876,8 @@ const SITES = [
     pref: '群馬県',
     url: 'https://maebashi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全29件）',
+    catalogTotal: 29,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '前橋市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/102016'
   },
@@ -815,7 +888,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://takatsuki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全28件）',
+    catalogTotal: 28,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '高槻市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272078'
   },
@@ -826,7 +900,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://nagaokakyo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全27件）',
+    catalogTotal: 27,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '長岡京市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262099'
   },
@@ -837,7 +912,8 @@ const SITES = [
     pref: '佐賀県',
     url: 'https://takeo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全27件）',
+    catalogTotal: 27,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '武雄市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/412066'
   },
@@ -848,7 +924,8 @@ const SITES = [
     pref: '愛媛県',
     url: 'https://kumakogen-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全27件）',
+    catalogTotal: 27,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '久万高原町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/383864'
   },
@@ -859,7 +936,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://takashima-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全25件）',
+    catalogTotal: 25,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '高島市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/252123'
   },
@@ -870,7 +948,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://kaizuka-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全25件）',
+    catalogTotal: 25,
+    summary: '国勢調査人口ポリゴン',
     catalog: '貝塚市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272086'
   },
@@ -881,7 +960,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://matsuura-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全25件）',
+    catalogTotal: 25,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '松浦市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/422088'
   },
@@ -892,7 +972,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://ogori-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全25件）',
+    catalogTotal: 25,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '小郡市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402168'
   },
@@ -903,7 +984,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://daito-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全25件）',
+    catalogTotal: 25,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大東市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272183'
   },
@@ -914,7 +996,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://tsuno-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全24件）',
+    catalogTotal: 24,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '都農町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/454061'
   },
@@ -925,7 +1008,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://yomitan-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全24件）',
+    catalogTotal: 24,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '読谷村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473243'
   },
@@ -936,7 +1020,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://saikai-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全24件）',
+    catalogTotal: 24,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '西海市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/422126'
   },
@@ -947,7 +1032,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://omuta-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全24件）',
+    catalogTotal: 24,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大牟田市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402028'
   },
@@ -958,7 +1044,8 @@ const SITES = [
     pref: '愛媛県',
     url: 'https://tobe-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全22件）',
+    catalogTotal: 22,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '砥部町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/384020'
   },
@@ -969,7 +1056,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://shimabara-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全21件）',
+    catalogTotal: 21,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '島原市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/422037'
   },
@@ -980,7 +1068,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://amakusa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全21件）',
+    catalogTotal: 21,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '天草市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/432156'
   },
@@ -991,7 +1080,8 @@ const SITES = [
     pref: '奈良県',
     url: 'https://sango-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全21件）',
+    catalogTotal: 21,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '三郷町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/293431'
   },
@@ -1002,7 +1092,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://minoh-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全20件）',
+    catalogTotal: 20,
+    summary: '国勢調査人口ポリゴン',
     catalog: '箕面市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272205'
   },
@@ -1013,7 +1104,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://kasuga-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全20件）',
+    catalogTotal: 20,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '春日市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402184'
   },
@@ -1024,7 +1116,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://ukiha-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全20件）',
+    catalogTotal: 20,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: 'うきは市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402257'
   },
@@ -1035,7 +1128,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://china-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全19件）',
+    catalogTotal: 19,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '知名町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/465348'
   },
@@ -1046,7 +1140,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://toin-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全19件）',
+    catalogTotal: 19,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '東員町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/243248'
   },
@@ -1057,7 +1152,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://uji-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全19件）',
+    catalogTotal: 19,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '宇治市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262048'
   },
@@ -1068,7 +1164,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://ookawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全19件）',
+    catalogTotal: 19,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大川市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402125'
   },
@@ -1079,7 +1176,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://yamaga-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全19件）',
+    catalogTotal: 19,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '山鹿市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/432083'
   },
@@ -1090,7 +1188,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://goto-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全19件）',
+    catalogTotal: 19,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '五島市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/422118'
   },
@@ -1101,7 +1200,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://tondabayashi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全18件）',
+    catalogTotal: 18,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '富田林市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272141'
   },
@@ -1112,7 +1212,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://oki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全18件）',
+    catalogTotal: 18,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大木町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/405221'
   },
@@ -1123,7 +1224,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://haebara-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全18件）',
+    catalogTotal: 18,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '南風原町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473502'
   },
@@ -1134,7 +1236,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://kadoma-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全17件）',
+    catalogTotal: 17,
+    summary: '国勢調査人口ポリゴン',
     catalog: '門真市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272230'
   },
@@ -1145,7 +1248,8 @@ const SITES = [
     pref: '和歌山県',
     url: 'https://kimino-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全17件）',
+    catalogTotal: 17,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '紀美野町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/303046'
   },
@@ -1156,7 +1260,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://nagayo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全17件）',
+    catalogTotal: 17,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '長与町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/423076'
   },
@@ -1167,7 +1272,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://kyotango-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全17件）',
+    catalogTotal: 17,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '京丹後市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262129'
   },
@@ -1178,7 +1284,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://aso-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全16件）',
+    catalogTotal: 16,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '阿蘇市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/432148'
   },
@@ -1189,7 +1296,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://tokitsu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全16件）',
+    catalogTotal: 16,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '時津町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/423084'
   },
@@ -1200,7 +1308,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://shibushi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全16件）',
+    catalogTotal: 16,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '志布志市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462217'
   },
@@ -1211,7 +1320,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://kimotsuki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全16件）',
+    catalogTotal: 16,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '肝付町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/464929'
   },
@@ -1222,7 +1332,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://yamato-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全16件）',
+    catalogTotal: 16,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '山都町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/434477'
   },
@@ -1233,7 +1344,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://kamiamakusa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全16件）',
+    catalogTotal: 16,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '上天草市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/432121'
   },
@@ -1244,7 +1356,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://uruma-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全16件）',
+    catalogTotal: 16,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: 'うるま市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/472131'
   },
@@ -1255,7 +1368,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://tsushima-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全16件）',
+    catalogTotal: 16,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '対馬市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/422096'
   },
@@ -1266,7 +1380,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://omihachiman-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '近江八幡市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/252042'
   },
@@ -1277,7 +1392,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://takamori-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '高森町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/434281'
   },
@@ -1288,7 +1404,8 @@ const SITES = [
     pref: '佐賀県',
     url: 'https://genkai-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '玄海町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/413879'
   },
@@ -1299,7 +1416,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://yanagawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '柳川市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402079'
   },
@@ -1310,7 +1428,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://kumano-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '熊野市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/242128'
   },
@@ -1321,7 +1440,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://minamiaso-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '南阿蘇村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/434337'
   },
@@ -1332,7 +1452,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://oogimi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大宜味村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473022'
   },
@@ -1343,7 +1464,8 @@ const SITES = [
     pref: '佐賀県',
     url: 'https://taku-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '多久市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/412040'
   },
@@ -1354,7 +1476,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://nagomi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '和水町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/433691'
   },
@@ -1365,7 +1488,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://tarumizu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '垂水市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462144'
   },
@@ -1376,7 +1500,8 @@ const SITES = [
     pref: '兵庫県',
     url: 'https://tanba-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '丹波市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/282235'
   },
@@ -1387,7 +1512,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://shinkamigoto-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '新上五島町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/424111'
   },
@@ -1398,7 +1524,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://yatsushiro-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '八代市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/432024'
   },
@@ -1409,7 +1536,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://iga-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全15件）',
+    catalogTotal: 15,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '伊賀市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/242161'
   },
@@ -1420,7 +1548,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://mashiki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全14件）',
+    catalogTotal: 14,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '益城町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/434434'
   },
@@ -1431,7 +1560,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://ashikita-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全14件）',
+    catalogTotal: 14,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '芦北町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/434825'
   },
@@ -1442,7 +1572,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://misato-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全14件）',
+    catalogTotal: 14,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '美里町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/433489'
   },
@@ -1453,7 +1584,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://matsusaka-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全14件）',
+    catalogTotal: 14,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '松阪市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/242047'
   },
@@ -1464,7 +1596,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://hisayama-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全14件）',
+    catalogTotal: 14,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '久山町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/403482'
   },
@@ -1475,7 +1608,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://kawatana-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全14件）',
+    catalogTotal: 14,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '川棚町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/423220'
   },
@@ -1486,7 +1620,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://arao-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全13件）',
+    catalogTotal: 13,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '荒尾市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/432041'
   },
@@ -1497,7 +1632,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://chatan-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全13件）',
+    catalogTotal: 13,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '北谷町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473260'
   },
@@ -1508,7 +1644,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://tachiarai-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全13件）',
+    catalogTotal: 13,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大刀洗町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/405035'
   },
@@ -1519,7 +1656,8 @@ const SITES = [
     pref: '北海道',
     url: 'https://kamisunagawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全13件）',
+    catalogTotal: 13,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '上砂川町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/014257'
   },
@@ -1530,7 +1668,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://taragi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全13件）',
+    catalogTotal: 13,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '多良木町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/435058'
   },
@@ -1541,7 +1680,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://taketomi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全13件）',
+    catalogTotal: 13,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '竹富町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473812'
   },
@@ -1552,7 +1692,8 @@ const SITES = [
     pref: '島根県',
     url: 'https://ama-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全12件）',
+    catalogTotal: 12,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '海士町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/325252'
   },
@@ -1563,7 +1704,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://kirishima-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全12件）',
+    catalogTotal: 12,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '霧島市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462187'
   },
@@ -1574,7 +1716,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://hikawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全12件）',
+    catalogTotal: 12,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '氷川町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/434680'
   },
@@ -1585,7 +1728,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://tsunagi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全12件）',
+    catalogTotal: 12,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '津奈木町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/434841'
   },
@@ -1596,7 +1740,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://kyotanabe-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全12件）',
+    catalogTotal: 12,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '京田辺市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262111'
   },
@@ -1607,7 +1752,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://minamidaito-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全12件）',
+    catalogTotal: 12,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '南大東村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473570'
   },
@@ -1618,7 +1764,8 @@ const SITES = [
     pref: '佐賀県',
     url: 'https://ogi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全12件）',
+    catalogTotal: 12,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '小城市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/412082'
   },
@@ -1629,7 +1776,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://yawata-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全12件）',
+    catalogTotal: 12,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '八幡市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262102'
   },
@@ -1640,7 +1788,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://takanabe-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全11件）',
+    catalogTotal: 11,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '高鍋町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/454010'
   },
@@ -1651,7 +1800,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://kusu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全11件）',
+    catalogTotal: 11,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '玖珠町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/444626'
   },
@@ -1662,7 +1812,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://kumatori-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全11件）',
+    catalogTotal: 11,
+    summary: '国勢調査人口ポリゴン',
     catalog: '熊取町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/273619'
   },
@@ -1673,7 +1824,8 @@ const SITES = [
     pref: '和歌山県',
     url: 'https://gobo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全11件）',
+    catalogTotal: 11,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '御坊市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/302058'
   },
@@ -1684,7 +1836,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://joyo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全11件）',
+    catalogTotal: 11,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '城陽市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262072'
   },
@@ -1695,7 +1848,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://shintomi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全11件）',
+    catalogTotal: 11,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '新富町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/454028'
   },
@@ -1706,7 +1860,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://muko-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全11件）',
+    catalogTotal: 11,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '向日市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262081'
   },
@@ -1717,7 +1872,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://aira-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全11件）',
+    catalogTotal: 11,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '姶良市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462250'
   },
@@ -1728,7 +1884,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://munakata-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全11件）',
+    catalogTotal: 11,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '宗像市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402206'
   },
@@ -1739,7 +1896,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://kikuyo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全10件）',
+    catalogTotal: 10,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '菊陽町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/434043'
   },
@@ -1750,7 +1908,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://ayabe-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全10件）',
+    catalogTotal: 10,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '綾部市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262030'
   },
@@ -1761,7 +1920,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://shimamoto-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全10件）',
+    catalogTotal: 10,
+    summary: '国勢調査人口ポリゴン',
     catalog: '島本町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/273015'
   },
@@ -1772,7 +1932,8 @@ const SITES = [
     pref: '和歌山県',
     url: 'https://kinokawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全10件）',
+    catalogTotal: 10,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '紀の川市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/302082'
   },
@@ -1783,7 +1944,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://kitanakagusuku-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全10件）',
+    catalogTotal: 10,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '北中城村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473278'
   },
@@ -1794,7 +1956,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://nakatsu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全10件）',
+    catalogTotal: 10,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '中津市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442038'
   },
@@ -1805,7 +1968,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://yufu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全10件）',
+    catalogTotal: 10,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '由布市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442135'
   },
@@ -1816,7 +1980,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://hasami-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全9件）',
+    catalogTotal: 9,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '波佐見町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/423238'
   },
@@ -1827,7 +1992,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://fukutsu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全9件）',
+    catalogTotal: 9,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '福津市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402249'
   },
@@ -1838,7 +2004,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://ojika-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全9件）',
+    catalogTotal: 9,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '小値賀町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/423831'
   },
@@ -1849,7 +2016,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://kanoya-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全9件）',
+    catalogTotal: 9,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '鹿屋市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462039'
   },
@@ -1860,7 +2028,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://ootsu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全9件）',
+    catalogTotal: 9,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大津町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/434035'
   },
@@ -1871,7 +2040,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://hirado-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全9件）',
+    catalogTotal: 9,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '平戸市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/422070'
   },
@@ -1882,7 +2052,8 @@ const SITES = [
     pref: '長野県',
     url: 'https://nagano-open-data-map.pages.dev',
     datasets: 1,
-    summary: '市町村別塗分け用ポリゴン（カタログ全8件）',
+    catalogTotal: 8,
+    summary: '市町村別塗分け用ポリゴン',
     catalog: '長野県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/200000'
   },
@@ -1893,7 +2064,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://saito-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全8件）',
+    catalogTotal: 8,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '西都市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/452084'
   },
@@ -1904,7 +2076,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://higashisonogi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全8件）',
+    catalogTotal: 8,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '東彼杵町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/423211'
   },
@@ -1915,7 +2088,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://sassa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全8件）',
+    catalogTotal: 8,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '佐々町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/423912'
   },
@@ -1926,7 +2100,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://iki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全8件）',
+    catalogTotal: 8,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '壱岐市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/422100'
   },
@@ -1937,7 +2112,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://kunisaki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全8件）',
+    catalogTotal: 8,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '国東市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442143'
   },
@@ -1948,7 +2124,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://yame-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全8件）',
+    catalogTotal: 8,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '八女市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402109'
   },
@@ -1959,7 +2136,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://miyako-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全8件）',
+    catalogTotal: 8,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: 'みやこ町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/406252'
   },
@@ -1970,7 +2148,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://minamitane-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全8件）',
+    catalogTotal: 8,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '南種子町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/465020'
   },
@@ -1981,7 +2160,8 @@ const SITES = [
     pref: '兵庫県',
     url: 'https://yabu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '養父市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/282227'
   },
@@ -1992,7 +2172,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://gyokuto-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '玉東町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/433641'
   },
@@ -2003,7 +2184,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://unzen-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '雲仙市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/422134'
   },
@@ -2014,7 +2196,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://tsukumi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '津久見市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442071'
   },
@@ -2025,7 +2208,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://koka-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '甲賀市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/252093'
   },
@@ -2036,7 +2220,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://chikushino-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '筑紫野市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402176'
   },
@@ -2047,7 +2232,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://oguni-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '小国町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/434248'
   },
@@ -2058,7 +2244,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://kizugawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '木津川市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262145'
   },
@@ -2069,7 +2256,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://oonojo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大野城市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402192'
   },
@@ -2080,7 +2268,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://nanjo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '南城市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/472158'
   },
@@ -2091,7 +2280,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://nankan-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '南関町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/433675'
   },
@@ -2102,7 +2292,8 @@ const SITES = [
     pref: '北海道',
     url: 'https://hakodate-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '函館市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/012025'
   },
@@ -2113,7 +2304,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://kushima-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '串間市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/452076'
   },
@@ -2124,7 +2316,8 @@ const SITES = [
     pref: '兵庫県',
     url: 'https://kakogawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '加古川市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/282103'
   },
@@ -2135,7 +2328,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://hitoyoshi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全7件）',
+    catalogTotal: 7,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '人吉市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/432032'
   },
@@ -2146,7 +2340,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://sue-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '須恵町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/403440'
   },
@@ -2157,7 +2352,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://nishiki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '錦町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/435015'
   },
@@ -2168,7 +2364,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://nishihara-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '西原村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/434329'
   },
@@ -2179,7 +2376,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://ashiya-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '芦屋町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/403814'
   },
@@ -2190,7 +2388,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://ritto-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '栗東市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/252085'
   },
@@ -2201,7 +2400,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://kikuchi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '菊池市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/432105'
   },
@@ -2212,7 +2412,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://kosa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '甲佐町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/434442'
   },
@@ -2223,7 +2424,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://shingumachi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '新宮町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/403458'
   },
@@ -2234,7 +2436,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://itoshima-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '糸島市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402303'
   },
@@ -2245,7 +2448,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://kawaminami-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '川南町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/454052'
   },
@@ -2256,7 +2460,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://okagaki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '岡垣町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/403831'
   },
@@ -2267,7 +2472,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://himejima-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '姫島村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/443221'
   },
@@ -2278,7 +2484,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://miyawaka-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '宮若市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402265'
   },
@@ -2289,7 +2496,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://ginoza-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '宜野座村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473138'
   },
@@ -2300,7 +2508,8 @@ const SITES = [
     pref: '佐賀県',
     url: 'https://yoshinogari-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '吉野ヶ里町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/413275'
   },
@@ -2311,7 +2520,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://kama-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '嘉麻市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402273'
   },
@@ -2322,7 +2532,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://nago-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '名護市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/472093'
   },
@@ -2333,7 +2544,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://minamishimabara-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '南島原市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/422142'
   },
@@ -2344,7 +2556,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://kyotanba-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '京丹波町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/264075'
   },
@@ -2355,7 +2568,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://kokonoe-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全6件）',
+    catalogTotal: 6,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '九重町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/444618'
   },
@@ -2366,7 +2580,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://nishiharamachi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全5件）',
+    catalogTotal: 5,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '西原町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473294'
   },
@@ -2377,7 +2592,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://sennan-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全5件）',
+    catalogTotal: 5,
+    summary: '国勢調査人口ポリゴン',
     catalog: '泉南市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272281'
   },
@@ -2388,7 +2604,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://chikujo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全5件）',
+    catalogTotal: 5,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '築上町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/406473'
   },
@@ -2399,7 +2616,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://nakagawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全5件）',
+    catalogTotal: 5,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '那珂川市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/403059'
   },
@@ -2410,7 +2628,8 @@ const SITES = [
     pref: '富山県',
     url: 'https://himi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全5件）',
+    catalogTotal: 5,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '氷見市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/162051'
   },
@@ -2421,7 +2640,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://miyazu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全5件）',
+    catalogTotal: 5,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '宮津市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262056'
   },
@@ -2432,7 +2652,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://oosakasayama-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全5件）',
+    catalogTotal: 5,
+    summary: '国勢調査人口ポリゴン',
     catalog: '大阪狭山市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272311'
   },
@@ -2443,7 +2664,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://oosaki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全5件）',
+    catalogTotal: 5,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大崎町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/464686'
   },
@@ -2454,7 +2676,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://ebino-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全5件）',
+    catalogTotal: 5,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: 'えびの市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/452092'
   },
@@ -2465,7 +2688,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://saeki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全5件）',
+    catalogTotal: 5,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '佐伯市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442054'
   },
@@ -2476,7 +2700,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://kurate-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '鞍手町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/404021'
   },
@@ -2487,7 +2712,8 @@ const SITES = [
     pref: '徳島県',
     url: 'https://awa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '阿波市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/362069'
   },
@@ -2498,7 +2724,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://tomigusuku-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '豊見城市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/472123'
   },
@@ -2509,7 +2736,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://yasu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '野洲市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/252107'
   },
@@ -2520,7 +2748,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://chikugo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '筑後市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402117'
   },
@@ -2531,7 +2760,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://kihoku-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '紀北町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/245437'
   },
@@ -2542,7 +2772,8 @@ const SITES = [
     pref: '佐賀県',
     url: 'https://shiroishi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '白石町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/414255'
   },
@@ -2553,7 +2784,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://misaki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '国勢調査人口ポリゴン',
     catalog: '岬町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/273660'
   },
@@ -2564,7 +2796,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://uto-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '宇土市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/432113'
   },
@@ -2575,7 +2808,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://soo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '曽於市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462179'
   },
@@ -2586,7 +2820,8 @@ const SITES = [
     pref: '和歌山県',
     url: 'https://shingushi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '新宮市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/302074'
   },
@@ -2597,7 +2832,8 @@ const SITES = [
     pref: '兵庫県',
     url: 'https://hyogo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '市町村別塗分け用ポリゴン（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '市町村別塗分け用ポリゴン',
     catalog: '兵庫県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/280003'
   },
@@ -2608,7 +2844,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://izumi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '出水市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462080'
   },
@@ -2619,7 +2856,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://minamisatsuma-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '南さつま市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462209'
   },
@@ -2630,7 +2868,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://miyama-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全4件）',
+    catalogTotal: 4,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: 'みやま市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402290'
   },
@@ -2641,7 +2880,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://kawara-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '香春町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/406015'
   },
@@ -2652,7 +2892,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://kinko-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '錦江町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/464902'
   },
@@ -2663,7 +2904,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://kin-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '金武町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473146'
   },
@@ -2674,7 +2916,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://itoman-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '糸満市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/472107'
   },
@@ -2685,7 +2928,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://sasaguri-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '篠栗町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/403423'
   },
@@ -2696,7 +2940,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://tamaki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '玉城町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/244619'
   },
@@ -2707,7 +2952,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://urasoe-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '浦添市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/472085'
   },
@@ -2718,7 +2964,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://higashi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '東村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473031'
   },
@@ -2729,7 +2976,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://higashikushira-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '東串良町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/464821'
   },
@@ -2740,7 +2988,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://honbu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '本部町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473081'
   },
@@ -2751,7 +3000,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://tsu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '津市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/242012'
   },
@@ -2762,7 +3012,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://hioki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '日置市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462161'
   },
@@ -2773,7 +3024,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://mihama-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '御浜町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/245615'
   },
@@ -2784,7 +3036,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://meiwa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '明和町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/244422'
   },
@@ -2795,7 +3048,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://tokunoshima-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '徳之島町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/465305'
   },
@@ -2806,7 +3060,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://miyakojima-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '宮古島市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/472140'
   },
@@ -2817,7 +3072,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://ujitawara-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '宇治田原町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/263443'
   },
@@ -2828,7 +3084,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://umi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '宇美町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/403415'
   },
@@ -2839,7 +3096,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://taiki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大紀町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/244716'
   },
@@ -2850,7 +3108,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://minamiyamashiro-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '南山城村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/263672'
   },
@@ -2861,7 +3120,8 @@ const SITES = [
     pref: '山形県',
     url: 'https://oe-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大江町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/063240'
   },
@@ -2872,7 +3132,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://amagi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '天城町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/465313'
   },
@@ -2883,7 +3144,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://ine-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '伊根町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/264636'
   },
@@ -2894,7 +3156,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://nakama-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '中間市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402150'
   },
@@ -2905,7 +3168,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://yonabaru-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '与那原町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473481'
   },
@@ -2916,7 +3180,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://nakagusuku-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全3件）',
+    catalogTotal: 3,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '中城村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473286'
   },
@@ -2927,7 +3192,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://onga-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '遠賀町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/403849'
   },
@@ -2938,7 +3204,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://nagashima-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '長島町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/464040'
   },
@@ -2949,7 +3216,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://kadogawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '門川町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/454214'
   },
@@ -2960,7 +3228,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://buzen-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '豊前市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402141'
   },
@@ -2971,7 +3240,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://yukuhashi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '行橋市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402133'
   },
@@ -2982,7 +3252,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://chikuzen-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '筑前町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/404471'
   },
@@ -2993,7 +3264,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://kasagi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '笠置町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/263648'
   },
@@ -3004,7 +3276,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://aguni-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '粟国村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473553'
   },
@@ -3015,7 +3288,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://ryuo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '竜王町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/253847'
   },
@@ -3026,7 +3300,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://fukuchi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '福智町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/406104'
   },
@@ -3037,7 +3312,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://tokashiki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '渡嘉敷村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473537'
   },
@@ -3048,7 +3324,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://tonaki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '渡名喜村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473561'
   },
@@ -3059,7 +3336,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://katsuragawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '桂川町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/404217'
   },
@@ -3070,7 +3348,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://asakura-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '朝倉市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402281'
   },
@@ -3081,7 +3360,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://aisho-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '愛荘町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/254258'
   },
@@ -3092,7 +3372,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://zamami-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '座間味村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473545'
   },
@@ -3103,7 +3384,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://kotake-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '小竹町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/404012'
   },
@@ -3114,7 +3396,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://kawasakimachi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '川崎町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/406058'
   },
@@ -3125,7 +3408,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://tarama-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '多良間村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473758'
   },
@@ -3136,7 +3420,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://ooyamazaki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大山崎町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/263036'
   },
@@ -3147,7 +3432,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://onna-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '恩納村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473111'
   },
@@ -3158,7 +3444,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://oto-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '大任町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/406082'
   },
@@ -3169,7 +3456,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://kitadaito-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '北大東村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473588'
   },
@@ -3180,7 +3468,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://wazuka-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '和束町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/263656'
   },
@@ -3191,7 +3480,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://nantan-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '南丹市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/262137'
   },
@@ -3202,7 +3492,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://taki-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '多気町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/244414'
   },
@@ -3213,7 +3504,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://kunigami-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '国頭村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473014'
   },
@@ -3224,7 +3516,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://iheya-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '伊平屋村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473596'
   },
@@ -3235,7 +3528,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://isa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '伊佐市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462241'
   },
@@ -3246,7 +3540,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://izena-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '伊是名村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473600'
   },
@@ -3257,7 +3552,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://kumiyama-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '久御山町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/263222'
   },
@@ -3268,7 +3564,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://kumeshima-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '久米島町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473618'
   },
@@ -3279,7 +3576,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://ide-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '井手町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/263435'
   },
@@ -3290,7 +3588,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://yosano-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '与謝野町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/264652'
   },
@@ -3301,7 +3600,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://yonakuni-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '与那国町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473821'
   },
@@ -3312,7 +3612,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://koge-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '上毛町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/406465'
   },
@@ -3323,7 +3624,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://takaishi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '国勢調査人口ポリゴン',
     catalog: '高石市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272256'
   },
@@ -3334,7 +3636,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://akune-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '阿久根市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462063'
   },
@@ -3345,7 +3648,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://toyono-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '国勢調査人口ポリゴン',
     catalog: '豊能町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/273210'
   },
@@ -3356,7 +3660,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://toyosato-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '豊郷町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/254410'
   },
@@ -3367,7 +3672,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://nose-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '国勢調査人口ポリゴン',
     catalog: '能勢町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/273228'
   },
@@ -3378,7 +3684,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://nishimera-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '西米良村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/454036'
   },
@@ -3389,7 +3696,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://kora-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '甲良町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/254428'
   },
@@ -3400,7 +3708,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://aya-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '綾町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/453838'
   },
@@ -3411,7 +3720,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://misatomachi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '美郷町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/454311'
   },
@@ -3422,7 +3732,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://tajiri-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '国勢調査人口ポリゴン',
     catalog: '田尻町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/273627'
   },
@@ -3433,7 +3744,8 @@ const SITES = [
     pref: '山形県',
     url: 'https://shirataka-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '白鷹町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/064025'
   },
@@ -3444,7 +3756,8 @@ const SITES = [
     pref: '秋田県',
     url: 'https://katagami-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '潟上市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/052116'
   },
@@ -3455,7 +3768,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://kanan-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '国勢調査人口ポリゴン',
     catalog: '河南町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/273821'
   },
@@ -3466,7 +3780,8 @@ const SITES = [
     pref: '和歌山県',
     url: 'https://hashimoto-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '橋本市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/302031'
   },
@@ -3477,7 +3792,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://kijo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '木城町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/454044'
   },
@@ -3488,7 +3804,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://kashiwabara-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '国勢調査人口ポリゴン',
     catalog: '柏原市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272213'
   },
@@ -3499,7 +3816,8 @@ const SITES = [
     pref: '和歌山県',
     url: 'https://arida-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '有田市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/302040'
   },
@@ -3510,7 +3828,8 @@ const SITES = [
     pref: '山形県',
     url: 'https://shinjo-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '新庄市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/062057'
   },
@@ -3521,7 +3840,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://hirakata-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '国勢調査人口ポリゴン',
     catalog: '枚方市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272108'
   },
@@ -3532,7 +3852,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://tadaoka-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '国勢調査人口ポリゴン',
     catalog: '忠岡町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/273414'
   },
@@ -3543,7 +3864,8 @@ const SITES = [
     pref: '山形県',
     url: 'https://tozawa-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '戸沢村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/063673'
   },
@@ -3554,7 +3876,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://ginowan-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '宜野湾市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/472051'
   },
@@ -3565,7 +3888,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://taishi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '国勢調査人口ポリゴン',
     catalog: '太子町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/273813'
   },
@@ -3576,7 +3900,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://kadena-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '嘉手納町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473251'
   },
@@ -3587,7 +3912,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://taga-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '多賀町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/254436'
   },
@@ -3598,7 +3924,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://koshi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '合志市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/432164'
   },
@@ -3609,7 +3936,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://chihayaakasaka-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '国勢調査人口ポリゴン',
     catalog: '千早赤阪村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/273830'
   },
@@ -3620,7 +3948,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://izumishi-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '国勢調査人口ポリゴン',
     catalog: '和泉市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272191'
   },
@@ -3631,7 +3960,8 @@ const SITES = [
     pref: '沖縄県',
     url: 'https://nakijin-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '今帰仁村オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/473065'
   },
@@ -3642,7 +3972,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://katano-open-data-map.pages.dev',
     datasets: 1,
-    summary: '国勢調査人口ポリゴン（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '国勢調査人口ポリゴン',
     catalog: '交野市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272302'
   },
@@ -3653,7 +3984,8 @@ const SITES = [
     pref: '佐賀県',
     url: 'https://karatsu-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '唐津市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/412023'
   },
@@ -3664,7 +3996,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://gokase-open-data-map.pages.dev',
     datasets: 1,
-    summary: '塗分け用ポリゴン（町丁・字界）（カタログ全1件）',
+    catalogTotal: 1,
+    summary: '塗分け用ポリゴン（町丁・字界）',
     catalog: '五ヶ瀬町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/454435'
   },
@@ -3675,7 +4008,8 @@ const SITES = [
     pref: '愛知県',
     url: 'https://nagoya-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全623件）',
+    catalogTotal: 623,
+    summary: '地図データなし（カタログのみ）',
     catalog: '名古屋市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/231002'
   },
@@ -3686,7 +4020,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://otsu-open-data-map.pages.dev',
     datasets: 13,
-    summary: '防災系SHAPEデータ（浸水想定・土砂災害警戒区域・活断層・避難場所など）（カタログ全524件）',
+    catalogTotal: 524,
+    summary: '防災系SHAPEデータ（浸水想定・土砂災害警戒区域・活断層・避難場所など）',
     catalog: '大津市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/252018'
   },
@@ -3697,7 +4032,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://kumamotoken-open-data-map.pages.dev',
     datasets: 2,
-    summary: '県有林小班界・津波浸水想定区域図（SHAPE）（カタログ全428件）',
+    catalogTotal: 428,
+    summary: '県有林小班界・津波浸水想定区域図（SHAPE）',
     catalog: '熊本県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/430005'
   },
@@ -3708,7 +4044,8 @@ const SITES = [
     pref: '神奈川県',
     url: 'https://yokosuka-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全346件）',
+    catalogTotal: 346,
+    summary: '地図データなし（カタログのみ）',
     catalog: '横須賀市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/142018'
   },
@@ -3719,7 +4056,8 @@ const SITES = [
     pref: '愛知県',
     url: 'https://toyota-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全331件）',
+    catalogTotal: 331,
+    summary: '地図データなし（カタログのみ）',
     catalog: '豊田市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/232114'
   },
@@ -3730,7 +4068,8 @@ const SITES = [
     pref: '静岡県',
     url: 'https://shizuoka-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全235件）',
+    catalogTotal: 235,
+    summary: '地図データなし（カタログのみ）',
     catalog: '静岡市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/221007'
   },
@@ -3741,7 +4080,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://higashiomi-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全153件）',
+    catalogTotal: 153,
+    summary: '地図データなし（カタログのみ）',
     catalog: '東近江市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/252131'
   },
@@ -3752,7 +4092,8 @@ const SITES = [
     pref: '三重県',
     url: 'https://mie-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全126件）',
+    catalogTotal: 126,
+    summary: '地図データなし（カタログのみ）',
     catalog: '三重県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/240001'
   },
@@ -3763,7 +4104,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://kagoshimashi-open-data-map.pages.dev',
     datasets: 12,
-    summary: 'SHPデータ（小中学校区・市道網図・騒音/振動/悪臭規制区域など）（カタログ全118件）',
+    catalogTotal: 118,
+    summary: 'SHPデータ（小中学校区・市道網図・騒音/振動/悪臭規制区域など）',
     catalog: '鹿児島市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462012'
   },
@@ -3774,7 +4116,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://nagahama-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全117件）',
+    catalogTotal: 117,
+    summary: '地図データなし（カタログのみ）',
     catalog: '長浜市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/252034'
   },
@@ -3785,7 +4128,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://kasuya-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全110件）',
+    catalogTotal: 110,
+    summary: '地図データなし（カタログのみ）',
     catalog: '粕屋町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/403491'
   },
@@ -3796,7 +4140,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://kishiwada-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全102件）',
+    catalogTotal: 102,
+    summary: '地図データなし（カタログのみ）',
     catalog: '岸和田市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272027'
   },
@@ -3807,7 +4152,8 @@ const SITES = [
     pref: '熊本県',
     url: 'https://kumamotoshi-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全85件）',
+    catalogTotal: 85,
+    summary: '地図データなし（カタログのみ）',
     catalog: '熊本市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/431001'
   },
@@ -3818,7 +4164,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://kitsuki-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全75件）',
+    catalogTotal: 75,
+    summary: '地図データなし（カタログのみ）',
     catalog: '杵築市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442101'
   },
@@ -3829,7 +4176,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://nogata-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全72件）',
+    catalogTotal: 72,
+    summary: '地図データなし（カタログのみ）',
     catalog: '直方市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402044'
   },
@@ -3840,7 +4188,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://beppu-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全28件）',
+    catalogTotal: 28,
+    summary: '地図データなし（カタログのみ）',
     catalog: '別府市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442020'
   },
@@ -3851,7 +4200,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://higashiosaka-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全27件）',
+    catalogTotal: 27,
+    summary: '地図データなし（カタログのみ）',
     catalog: '東大阪市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272272'
   },
@@ -3862,7 +4212,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://shiga-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全25件）',
+    catalogTotal: 25,
+    summary: '地図データなし（カタログのみ）',
     catalog: '滋賀県オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/250007'
   },
@@ -3873,7 +4224,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://konan-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全24件）',
+    catalogTotal: 24,
+    summary: '地図データなし（カタログのみ）',
     catalog: '湖南市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/252115'
   },
@@ -3884,7 +4236,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://settsu-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全23件）',
+    catalogTotal: 23,
+    summary: '地図データなし（カタログのみ）',
     catalog: '摂津市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272248'
   },
@@ -3895,7 +4248,8 @@ const SITES = [
     pref: '奈良県',
     url: 'https://kashihara-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全19件）',
+    catalogTotal: 19,
+    summary: '地図データなし（カタログのみ）',
     catalog: '橿原市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/292052'
   },
@@ -3906,7 +4260,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://amami-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全19件）',
+    catalogTotal: 19,
+    summary: '地図データなし（カタログのみ）',
     catalog: '奄美市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462225'
   },
@@ -3917,7 +4272,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://usa-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全16件）',
+    catalogTotal: 16,
+    summary: '地図データなし（カタログのみ）',
     catalog: '宇佐市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442119'
   },
@@ -3928,7 +4284,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://hannan-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全12件）',
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
     catalog: '阪南市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272329'
   },
@@ -3939,7 +4296,8 @@ const SITES = [
     pref: '兵庫県',
     url: 'https://asago-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全12件）',
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
     catalog: '朝来市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/282251'
   },
@@ -3950,7 +4308,8 @@ const SITES = [
     pref: '京都府',
     url: 'https://kyotoshi-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全12件）',
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
     catalog: '京都市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/261009'
   },
@@ -3961,7 +4320,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://satsumasendai-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全11件）',
+    catalogTotal: 11,
+    summary: '地図データなし（カタログのみ）',
     catalog: '薩摩川内市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/462152'
   },
@@ -3972,7 +4332,8 @@ const SITES = [
     pref: '愛知県',
     url: 'https://okazaki-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全11件）',
+    catalogTotal: 11,
+    summary: '地図データなし（カタログのみ）',
     catalog: '岡崎市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/232025'
   },
@@ -3983,7 +4344,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://omura-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全10件）',
+    catalogTotal: 10,
+    summary: '地図データなし（カタログのみ）',
     catalog: '大村市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/422053'
   },
@@ -3994,7 +4356,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://hiji-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全8件）',
+    catalogTotal: 8,
+    summary: '地図データなし（カタログのみ）',
     catalog: '日出町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/443417'
   },
@@ -4005,7 +4368,8 @@ const SITES = [
     pref: '長崎県',
     url: 'https://isahaya-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全6件）',
+    catalogTotal: 6,
+    summary: '地図データなし（カタログのみ）',
     catalog: '諫早市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/422045'
   },
@@ -4016,7 +4380,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://maibara-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全6件）',
+    catalogTotal: 6,
+    summary: '地図データなし（カタログのみ）',
     catalog: '米原市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/252140'
   },
@@ -4027,7 +4392,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://hita-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全6件）',
+    catalogTotal: 6,
+    summary: '地図データなし（カタログのみ）',
     catalog: '日田市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442046'
   },
@@ -4038,7 +4404,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://dazaifu-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全6件）',
+    catalogTotal: 6,
+    summary: '地図データなし（カタログのみ）',
     catalog: '太宰府市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/402214'
   },
@@ -4049,7 +4416,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://bungotakada-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全4件）',
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
     catalog: '豊後高田市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442097'
   },
@@ -4060,7 +4428,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://bungoono-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全4件）',
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
     catalog: '豊後大野市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442127'
   },
@@ -4071,7 +4440,8 @@ const SITES = [
     pref: '大分県',
     url: 'https://usuki-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全4件）',
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
     catalog: '臼杵市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/442062'
   },
@@ -4082,7 +4452,8 @@ const SITES = [
     pref: '和歌山県',
     url: 'https://iwade-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全4件）',
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
     catalog: '岩出市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/302091'
   },
@@ -4093,7 +4464,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://minamiosumi-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全4件）',
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
     catalog: '南大隅町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/464911'
   },
@@ -4104,7 +4476,8 @@ const SITES = [
     pref: '鹿児島県',
     url: 'https://nakatane-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全4件）',
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
     catalog: '中種子町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/465011'
   },
@@ -4115,7 +4488,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://kanda-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全3件）',
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
     catalog: '苅田町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/406210'
   },
@@ -4126,7 +4500,8 @@ const SITES = [
     pref: '福岡県',
     url: 'https://shime-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全2件）',
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
     catalog: '志免町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/403431'
   },
@@ -4137,7 +4512,8 @@ const SITES = [
     pref: '宮崎県',
     url: 'https://kobayashi-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全2件）',
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
     catalog: '小林市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/452050'
   },
@@ -4148,7 +4524,8 @@ const SITES = [
     pref: '和歌山県',
     url: 'https://kozagawa-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全2件）',
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
     catalog: '古座川町オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/304247'
   },
@@ -4159,7 +4536,8 @@ const SITES = [
     pref: '大阪府',
     url: 'https://habikino-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全1件）',
+    catalogTotal: 1,
+    summary: '地図データなし（カタログのみ）',
     catalog: '羽曳野市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/272221'
   },
@@ -4170,7 +4548,8 @@ const SITES = [
     pref: '滋賀県',
     url: 'https://moriyama-open-data-map.pages.dev',
     datasets: 0,
-    summary: '地図データなし（カタログのみ・全1件）',
+    catalogTotal: 1,
+    summary: '地図データなし（カタログのみ）',
     catalog: '守山市オープンデータカタログ（BODIK）',
     catalogUrl: 'https://data.bodik.jp/organization/252077'
   },
@@ -4181,7 +4560,8 @@ const SITES = [
     pref: '兵庫県',
     url: 'https://harima-open-data-map.pages.dev',
     datasets: 2,
-    summary: '幼稚園・こども園、学校（町立）（カタログ全2件）',
+    catalogTotal: 2,
+    summary: '幼稚園・こども園、学校（町立）',
     catalog: '姫路市・播磨圏域連携中枢都市圏オープンデータカタログ',
     catalogUrl: 'https://city.himeji.gkan.jp/gkan/organization/test06'
   },
@@ -4192,9 +4572,3190 @@ const SITES = [
     pref: '兵庫県',
     url: 'https://takasago-open-data-map.pages.dev',
     datasets: 12,
-    summary: '生活系。投票所・ポスター掲示場、消防水利、公共施設、避難場所、観光施設、文化財、AED、公園など（カタログ全21件）',
+    catalogTotal: 21,
+    summary: '生活系。投票所・ポスター掲示場、消防水利、公共施設、避難場所、観光施設、文化財、AED、公園など',
     catalog: '姫路市・播磨圏域連携中枢都市圏オープンデータカタログ',
     catalogUrl: 'https://city.himeji.gkan.jp/gkan/organization/takasago'
+  },
+  {
+    name: '品川区',
+    key: 'shinagawa',
+    code: '131091',
+    pref: '東京都',
+    url: 'https://shinagawa-open-data-map.pages.dev',
+    datasets: 13,
+    catalogTotal: 138,
+    summary: '防災系GeoJSON（防火水槽・消火栓・避難所・消防署・公園など13件）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131091'
+  },
+  {
+    name: '調布市',
+    key: 'chofu',
+    code: '132080',
+    pref: '東京都',
+    url: 'https://chofu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 1451,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132080'
+  },
+  {
+    name: '狛江市',
+    key: 'komae',
+    code: '132195',
+    pref: '東京都',
+    url: 'https://komae-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 399,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132195'
+  },
+  {
+    name: '大田区',
+    key: 'ota',
+    code: '131113',
+    pref: '東京都',
+    url: 'https://ota-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 282,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131113'
+  },
+  {
+    name: '江戸川区',
+    key: 'edogawa',
+    code: '131237',
+    pref: '東京都',
+    url: 'https://edogawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 274,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131237'
+  },
+  {
+    name: '板橋区',
+    key: 'itabashi',
+    code: '131199',
+    pref: '東京都',
+    url: 'https://itabashi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 211,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131199'
+  },
+  {
+    name: '墨田区',
+    key: 'sumida',
+    code: '131075',
+    pref: '東京都',
+    url: 'https://sumida-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 199,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131075'
+  },
+  {
+    name: '台東区',
+    key: 'taito',
+    code: '131067',
+    pref: '東京都',
+    url: 'https://taito-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 187,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131067'
+  },
+  {
+    name: '中野区',
+    key: 'nakano',
+    code: '131148',
+    pref: '東京都',
+    url: 'https://nakano-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 167,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131148'
+  },
+  {
+    name: '新宿区',
+    key: 'shinjuku',
+    code: '131041',
+    pref: '東京都',
+    url: 'https://shinjuku-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 137,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131041'
+  },
+  {
+    name: '町田市',
+    key: 'machida',
+    code: '132098',
+    pref: '東京都',
+    url: 'https://machida-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 127,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132098'
+  },
+  {
+    name: '立川市',
+    key: 'tachikawa',
+    code: '132021',
+    pref: '東京都',
+    url: 'https://tachikawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 119,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132021'
+  },
+  {
+    name: '杉並区',
+    key: 'suginami',
+    code: '131156',
+    pref: '東京都',
+    url: 'https://suginami-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 103,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131156'
+  },
+  {
+    name: '江東区',
+    key: 'koto',
+    code: '131083',
+    pref: '東京都',
+    url: 'https://koto-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 97,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131083'
+  },
+  {
+    name: '練馬区',
+    key: 'nerima',
+    code: '131202',
+    pref: '東京都',
+    url: 'https://nerima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 79,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131202'
+  },
+  {
+    name: '八王子市',
+    key: 'hachioji',
+    code: '132012',
+    pref: '東京都',
+    url: 'https://hachioji-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 79,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132012'
+  },
+  {
+    name: '清瀬市',
+    key: 'kiyose',
+    code: '132217',
+    pref: '東京都',
+    url: 'https://kiyose-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 64,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132217'
+  },
+  {
+    name: '多摩市',
+    key: 'tama',
+    code: '132241',
+    pref: '東京都',
+    url: 'https://tama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 61,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132241'
+  },
+  {
+    name: '文京区',
+    key: 'bunkyo',
+    code: '131059',
+    pref: '東京都',
+    url: 'https://bunkyo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 57,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131059'
+  },
+  {
+    name: '青梅市',
+    key: 'ome',
+    code: '132055',
+    pref: '東京都',
+    url: 'https://ome-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 51,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132055'
+  },
+  {
+    name: '小金井市',
+    key: 'koganei',
+    code: '132101',
+    pref: '東京都',
+    url: 'https://koganei-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 50,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132101'
+  },
+  {
+    name: '中央区',
+    key: 'chuo',
+    code: '131024',
+    pref: '東京都',
+    url: 'https://chuo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 47,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131024'
+  },
+  {
+    name: '東村山市',
+    key: 'higashimurayama',
+    code: '132136',
+    pref: '東京都',
+    url: 'https://higashimurayama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 45,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132136'
+  },
+  {
+    name: '西東京市',
+    key: 'nishitokyo',
+    code: '132292',
+    pref: '東京都',
+    url: 'https://nishitokyo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 37,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132292'
+  },
+  {
+    name: '府中市',
+    key: 'fuchu',
+    code: '132063',
+    pref: '東京都',
+    url: 'https://fuchu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 35,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132063'
+  },
+  {
+    name: '荒川区',
+    key: 'arakawa',
+    code: '131181',
+    pref: '東京都',
+    url: 'https://arakawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 33,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131181'
+  },
+  {
+    name: '豊島区',
+    key: 'toshima',
+    code: '131164',
+    pref: '東京都',
+    url: 'https://toshima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 32,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131164'
+  },
+  {
+    name: '葛飾区',
+    key: 'katsushika',
+    code: '131229',
+    pref: '東京都',
+    url: 'https://katsushika-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 32,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131229'
+  },
+  {
+    name: '三鷹市',
+    key: 'mitaka',
+    code: '132047',
+    pref: '東京都',
+    url: 'https://mitaka-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 32,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132047'
+  },
+  {
+    name: '日野市',
+    key: 'hinoshi',
+    code: '132128',
+    pref: '東京都',
+    url: 'https://hinoshi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 30,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132128'
+  },
+  {
+    name: '国立市',
+    key: 'kunitachi',
+    code: '132152',
+    pref: '東京都',
+    url: 'https://kunitachi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 29,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132152'
+  },
+  {
+    name: '千代田区',
+    key: 'chiyoda',
+    code: '131016',
+    pref: '東京都',
+    url: 'https://chiyoda-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 29,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131016'
+  },
+  {
+    name: '羽村市',
+    key: 'hamura',
+    code: '132276',
+    pref: '東京都',
+    url: 'https://hamura-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 27,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132276'
+  },
+  {
+    name: '国分寺市',
+    key: 'kokubunji',
+    code: '132144',
+    pref: '東京都',
+    url: 'https://kokubunji-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 25,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132144'
+  },
+  {
+    name: '世田谷区',
+    key: 'setagaya',
+    code: '131121',
+    pref: '東京都',
+    url: 'https://setagaya-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 25,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131121'
+  },
+  {
+    name: 'あきる野市',
+    key: 'akiruno',
+    code: '132284',
+    pref: '東京都',
+    url: 'https://akiruno-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 25,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132284'
+  },
+  {
+    name: '武蔵野市',
+    key: 'musashino',
+    code: '132039',
+    pref: '東京都',
+    url: 'https://musashino-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 24,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132039'
+  },
+  {
+    name: '東大和市',
+    key: 'higashiyamato',
+    code: '132209',
+    pref: '東京都',
+    url: 'https://higashiyamato-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 24,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132209'
+  },
+  {
+    name: '東久留米市',
+    key: 'higashikurume',
+    code: '132225',
+    pref: '東京都',
+    url: 'https://higashikurume-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 21,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132225'
+  },
+  {
+    name: '小平市',
+    key: 'kodaira',
+    code: '132110',
+    pref: '東京都',
+    url: 'https://kodaira-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 21,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132110'
+  },
+  {
+    name: '昭島市',
+    key: 'akishima',
+    code: '132071',
+    pref: '東京都',
+    url: 'https://akishima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 20,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132071'
+  },
+  {
+    name: '稲城市',
+    key: 'inagi',
+    code: '132250',
+    pref: '東京都',
+    url: 'https://inagi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132250'
+  },
+  {
+    name: '渋谷区',
+    key: 'shibuya',
+    code: '131130',
+    pref: '東京都',
+    url: 'https://shibuya-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131130'
+  },
+  {
+    name: '武蔵村山市',
+    key: 'musashimurayama',
+    code: '132233',
+    pref: '東京都',
+    url: 'https://musashimurayama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 14,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132233'
+  },
+  {
+    name: '八丈町',
+    key: 'hachijo',
+    code: '134015',
+    pref: '東京都',
+    url: 'https://hachijo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 14,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t134015'
+  },
+  {
+    name: '福生市',
+    key: 'fussa',
+    code: '132187',
+    pref: '東京都',
+    url: 'https://fussa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 13,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t132187'
+  },
+  {
+    name: '日の出町',
+    key: 'hinode',
+    code: '133051',
+    pref: '東京都',
+    url: 'https://hinode-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 13,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t133051'
+  },
+  {
+    name: '足立区',
+    key: 'adachi',
+    code: '131211',
+    pref: '東京都',
+    url: 'https://adachi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 10,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131211'
+  },
+  {
+    name: '瑞穂町',
+    key: 'mizuho',
+    code: '133035',
+    pref: '東京都',
+    url: 'https://mizuho-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 10,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t133035'
+  },
+  {
+    name: '小笠原村',
+    key: 'ogasawara',
+    code: '134210',
+    pref: '東京都',
+    url: 'https://ogasawara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 10,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t134210'
+  },
+  {
+    name: '利島村',
+    key: 'toshimamura',
+    code: '133621',
+    pref: '東京都',
+    url: 'https://toshimamura-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 10,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t133621'
+  },
+  {
+    name: '北区',
+    key: 'kita',
+    code: '131172',
+    pref: '東京都',
+    url: 'https://kita-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 7,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131172'
+  },
+  {
+    name: '新島村',
+    key: 'niijima',
+    code: '133639',
+    pref: '東京都',
+    url: 'https://niijima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t133639'
+  },
+  {
+    name: '御蔵島村',
+    key: 'mikurajima',
+    code: '133825',
+    pref: '東京都',
+    url: 'https://mikurajima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t133825'
+  },
+  {
+    name: '奥多摩町',
+    key: 'okutama',
+    code: '133086',
+    pref: '東京都',
+    url: 'https://okutama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t133086'
+  },
+  {
+    name: '檜原村',
+    key: 'hinohara',
+    code: '133078',
+    pref: '東京都',
+    url: 'https://hinohara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t133078'
+  },
+  {
+    name: '青ヶ島村',
+    key: 'aogashima',
+    code: '134023',
+    pref: '東京都',
+    url: 'https://aogashima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t134023'
+  },
+  {
+    name: '大島町',
+    key: 'oshima',
+    code: '133612',
+    pref: '東京都',
+    url: 'https://oshima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t133612'
+  },
+  {
+    name: '三宅村',
+    key: 'miyake',
+    code: '133817',
+    pref: '東京都',
+    url: 'https://miyake-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t133817'
+  },
+  {
+    name: '横浜市',
+    key: 'yokohama',
+    code: '141003',
+    pref: '神奈川県',
+    url: 'https://yokohama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 646,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '横浜市オープンデータポータル',
+    catalogUrl: 'https://data.city.yokohama.lg.jp/'
+  },
+  {
+    name: '富山市',
+    key: 'toyama',
+    code: '162019',
+    pref: '富山県',
+    url: 'https://toyama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 133,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '富山市オープンデータ',
+    catalogUrl: 'https://opdt.city.toyama.lg.jp/organization/toyama'
+  },
+  {
+    name: '岐阜県',
+    key: 'gifuken',
+    code: '210005',
+    pref: '岐阜県',
+    url: 'https://gifuken-open-data-map.pages.dev',
+    datasets: 1,
+    catalogTotal: 1004,
+    summary: '緊急輸送道路ネットワーク図（GeoJSON、カタログ全1004件）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization'
+  },
+  {
+    name: '岐阜市',
+    key: 'gifushi',
+    code: '212016',
+    pref: '岐阜県',
+    url: 'https://gifushi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 61,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40010'
+  },
+  {
+    name: '大垣市',
+    key: 'ogaki',
+    code: '212024',
+    pref: '岐阜県',
+    url: 'https://ogaki-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 22,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40020'
+  },
+  {
+    name: '高山市',
+    key: 'takayama',
+    code: '212032',
+    pref: '岐阜県',
+    url: 'https://takayama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 29,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40030'
+  },
+  {
+    name: '多治見市',
+    key: 'tajimi',
+    code: '212041',
+    pref: '岐阜県',
+    url: 'https://tajimi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 20,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40040'
+  },
+  {
+    name: '関市',
+    key: 'seki',
+    code: '212059',
+    pref: '岐阜県',
+    url: 'https://seki-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 29,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40050'
+  },
+  {
+    name: '中津川市',
+    key: 'nakatsugawa',
+    code: '212067',
+    pref: '岐阜県',
+    url: 'https://nakatsugawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 18,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40060'
+  },
+  {
+    name: '美濃市',
+    key: 'mino',
+    code: '212075',
+    pref: '岐阜県',
+    url: 'https://mino-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40070'
+  },
+  {
+    name: '瑞浪市',
+    key: 'mizunami',
+    code: '212083',
+    pref: '岐阜県',
+    url: 'https://mizunami-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 33,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40080'
+  },
+  {
+    name: '羽島市',
+    key: 'hashima',
+    code: '212091',
+    pref: '岐阜県',
+    url: 'https://hashima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 25,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40090'
+  },
+  {
+    name: '恵那市',
+    key: 'ena',
+    code: '212105',
+    pref: '岐阜県',
+    url: 'https://ena-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 20,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40100'
+  },
+  {
+    name: '美濃加茂市',
+    key: 'minokamo',
+    code: '212113',
+    pref: '岐阜県',
+    url: 'https://minokamo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40110'
+  },
+  {
+    name: '土岐市',
+    key: 'toki',
+    code: '212121',
+    pref: '岐阜県',
+    url: 'https://toki-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 19,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40120'
+  },
+  {
+    name: '各務原市',
+    key: 'kakamigahara',
+    code: '212130',
+    pref: '岐阜県',
+    url: 'https://kakamigahara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 18,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40130'
+  },
+  {
+    name: '可児市',
+    key: 'kani',
+    code: '212148',
+    pref: '岐阜県',
+    url: 'https://kani-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 21,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40140'
+  },
+  {
+    name: '山県市',
+    key: 'yamagatashi',
+    code: '212156',
+    pref: '岐阜県',
+    url: 'https://yamagatashi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 20,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40150'
+  },
+  {
+    name: '瑞穂市',
+    key: 'mizuhoshi',
+    code: '212164',
+    pref: '岐阜県',
+    url: 'https://mizuhoshi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 24,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40160'
+  },
+  {
+    name: '飛騨市',
+    key: 'hida',
+    code: '212172',
+    pref: '岐阜県',
+    url: 'https://hida-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 34,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40170'
+  },
+  {
+    name: '本巣市',
+    key: 'motosu',
+    code: '212181',
+    pref: '岐阜県',
+    url: 'https://motosu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 23,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40180'
+  },
+  {
+    name: '郡上市',
+    key: 'gujo',
+    code: '212199',
+    pref: '岐阜県',
+    url: 'https://gujo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40190'
+  },
+  {
+    name: '下呂市',
+    key: 'gero',
+    code: '212202',
+    pref: '岐阜県',
+    url: 'https://gero-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 18,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40200'
+  },
+  {
+    name: '海津市',
+    key: 'kaizu',
+    code: '212211',
+    pref: '岐阜県',
+    url: 'https://kaizu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 18,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40210'
+  },
+  {
+    name: '岐南町',
+    key: 'ginan',
+    code: '213021',
+    pref: '岐阜県',
+    url: 'https://ginan-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40220'
+  },
+  {
+    name: '笠松町',
+    key: 'kasamatsu',
+    code: '213039',
+    pref: '岐阜県',
+    url: 'https://kasamatsu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 19,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40230'
+  },
+  {
+    name: '養老町',
+    key: 'yoro',
+    code: '213411',
+    pref: '岐阜県',
+    url: 'https://yoro-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40240'
+  },
+  {
+    name: '垂井町',
+    key: 'tarui',
+    code: '213616',
+    pref: '岐阜県',
+    url: 'https://tarui-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 21,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40250'
+  },
+  {
+    name: '関ケ原町',
+    key: 'sekigahara',
+    code: '213624',
+    pref: '岐阜県',
+    url: 'https://sekigahara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 18,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40260'
+  },
+  {
+    name: '神戸町',
+    key: 'godo',
+    code: '213811',
+    pref: '岐阜県',
+    url: 'https://godo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 19,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40270'
+  },
+  {
+    name: '輪之内町',
+    key: 'wanouchi',
+    code: '213829',
+    pref: '岐阜県',
+    url: 'https://wanouchi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 20,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40280'
+  },
+  {
+    name: '安八町',
+    key: 'anpachi',
+    code: '213837',
+    pref: '岐阜県',
+    url: 'https://anpachi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40290'
+  },
+  {
+    name: '揖斐川町',
+    key: 'ibigawa',
+    code: '214019',
+    pref: '岐阜県',
+    url: 'https://ibigawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 19,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40300'
+  },
+  {
+    name: '大野町',
+    key: 'ono',
+    code: '214035',
+    pref: '岐阜県',
+    url: 'https://ono-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 18,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40310'
+  },
+  {
+    name: '池田町',
+    key: 'ikeda',
+    code: '214043',
+    pref: '岐阜県',
+    url: 'https://ikeda-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40320'
+  },
+  {
+    name: '北方町',
+    key: 'kitagata',
+    code: '214213',
+    pref: '岐阜県',
+    url: 'https://kitagata-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 20,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40330'
+  },
+  {
+    name: '坂祝町',
+    key: 'sakahogi',
+    code: '215015',
+    pref: '岐阜県',
+    url: 'https://sakahogi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40340'
+  },
+  {
+    name: '富加町',
+    key: 'tomika',
+    code: '215023',
+    pref: '岐阜県',
+    url: 'https://tomika-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40350'
+  },
+  {
+    name: '川辺町',
+    key: 'kawabe',
+    code: '215031',
+    pref: '岐阜県',
+    url: 'https://kawabe-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 19,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40360'
+  },
+  {
+    name: '七宗町',
+    key: 'hichiso',
+    code: '215040',
+    pref: '岐阜県',
+    url: 'https://hichiso-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 16,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40370'
+  },
+  {
+    name: '八百津町',
+    key: 'yaotsu',
+    code: '215058',
+    pref: '岐阜県',
+    url: 'https://yaotsu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 28,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40380'
+  },
+  {
+    name: '白川町',
+    key: 'shirakawa',
+    code: '215066',
+    pref: '岐阜県',
+    url: 'https://shirakawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40390'
+  },
+  {
+    name: '東白川村',
+    key: 'higashishirakawa',
+    code: '215074',
+    pref: '岐阜県',
+    url: 'https://higashishirakawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 15,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40400'
+  },
+  {
+    name: '御嵩町',
+    key: 'mitake',
+    code: '215210',
+    pref: '岐阜県',
+    url: 'https://mitake-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 19,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40410'
+  },
+  {
+    name: '白川村',
+    key: 'shirakawamura',
+    code: '216046',
+    pref: '岐阜県',
+    url: 'https://shirakawamura-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 15,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岐阜県オープンデータカタログサイト',
+    catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization/40420'
+  },
+  {
+    name: '宮城県',
+    key: 'miyagiken',
+    code: '040002',
+    pref: '宮城県',
+    url: 'https://miyagiken-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 50,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '仙台市',
+    key: 'sendai',
+    code: '041009',
+    pref: '宮城県',
+    url: 'https://sendai-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 16,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '石巻市',
+    key: 'ishinomaki',
+    code: '042021',
+    pref: '宮城県',
+    url: 'https://ishinomaki-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 19,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '塩竈市',
+    key: 'shiogama',
+    code: '042030',
+    pref: '宮城県',
+    url: 'https://shiogama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '気仙沼市',
+    key: 'kesennuma',
+    code: '042056',
+    pref: '宮城県',
+    url: 'https://kesennuma-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 8,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '白石市',
+    key: 'shiroishishi',
+    code: '042064',
+    pref: '宮城県',
+    url: 'https://shiroishishi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 13,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '名取市',
+    key: 'natori',
+    code: '042072',
+    pref: '宮城県',
+    url: 'https://natori-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 32,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '角田市',
+    key: 'kakuda',
+    code: '042081',
+    pref: '宮城県',
+    url: 'https://kakuda-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '多賀城市',
+    key: 'tagajo',
+    code: '042099',
+    pref: '宮城県',
+    url: 'https://tagajo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '岩沼市',
+    key: 'iwanuma',
+    code: '042111',
+    pref: '宮城県',
+    url: 'https://iwanuma-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 8,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '登米市',
+    key: 'tome',
+    code: '042129',
+    pref: '宮城県',
+    url: 'https://tome-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '栗原市',
+    key: 'kurihara',
+    code: '042137',
+    pref: '宮城県',
+    url: 'https://kurihara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 13,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '東松島市',
+    key: 'higashimatsushima',
+    code: '042145',
+    pref: '宮城県',
+    url: 'https://higashimatsushima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 11,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '大崎市',
+    key: 'osaki',
+    code: '042153',
+    pref: '宮城県',
+    url: 'https://osaki-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 9,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '富谷市',
+    key: 'tomiya',
+    code: '042161',
+    pref: '宮城県',
+    url: 'https://tomiya-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 5,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '蔵王町',
+    key: 'zao',
+    code: '043010',
+    pref: '宮城県',
+    url: 'https://zao-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '七ヶ宿町',
+    key: 'shichikashuku',
+    code: '043028',
+    pref: '宮城県',
+    url: 'https://shichikashuku-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '大河原町',
+    key: 'ogawara',
+    code: '043214',
+    pref: '宮城県',
+    url: 'https://ogawara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '村田町',
+    key: 'murata',
+    code: '043222',
+    pref: '宮城県',
+    url: 'https://murata-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 13,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '柴田町',
+    key: 'shibata',
+    code: '043231',
+    pref: '宮城県',
+    url: 'https://shibata-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 23,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '川崎町',
+    key: 'kawasakimiyagi',
+    code: '043249',
+    pref: '宮城県',
+    url: 'https://kawasakimiyagi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '丸森町',
+    key: 'marumori',
+    code: '043419',
+    pref: '宮城県',
+    url: 'https://marumori-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '亘理町',
+    key: 'watari',
+    code: '043613',
+    pref: '宮城県',
+    url: 'https://watari-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 11,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '山元町',
+    key: 'yamamoto',
+    code: '043621',
+    pref: '宮城県',
+    url: 'https://yamamoto-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '松島町',
+    key: 'matsushima',
+    code: '044016',
+    pref: '宮城県',
+    url: 'https://matsushima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '七ヶ浜町',
+    key: 'shichigahama',
+    code: '044041',
+    pref: '宮城県',
+    url: 'https://shichigahama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '利府町',
+    key: 'rifu',
+    code: '044067',
+    pref: '宮城県',
+    url: 'https://rifu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '大和町',
+    key: 'taiwa',
+    code: '044211',
+    pref: '宮城県',
+    url: 'https://taiwa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 13,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '大郷町',
+    key: 'osato',
+    code: '044229',
+    pref: '宮城県',
+    url: 'https://osato-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '大衡村',
+    key: 'ohira',
+    code: '044245',
+    pref: '宮城県',
+    url: 'https://ohira-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 7,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '色麻町',
+    key: 'shikama',
+    code: '044440',
+    pref: '宮城県',
+    url: 'https://shikama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '加美町',
+    key: 'kamimachi',
+    code: '044458',
+    pref: '宮城県',
+    url: 'https://kamimachi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '涌谷町',
+    key: 'wakuya',
+    code: '045012',
+    pref: '宮城県',
+    url: 'https://wakuya-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '美里町',
+    key: 'misatomiyagi',
+    code: '045055',
+    pref: '宮城県',
+    url: 'https://misatomiyagi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 8,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '女川町',
+    key: 'onagawa',
+    code: '045811',
+    pref: '宮城県',
+    url: 'https://onagawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '南三陸町',
+    key: 'minamisanriku',
+    code: '046060',
+    pref: '宮城県',
+    url: 'https://minamisanriku-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宮城県及び市町村共同オープンデータポータルサイト',
+    catalogUrl: 'https://miyagi.dataeye.jp/'
+  },
+  {
+    name: '埼玉県',
+    key: 'saitamaken',
+    code: '110001',
+    pref: '埼玉県',
+    url: 'https://saitamaken-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 227,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: 'さいたま市',
+    key: 'saitamashi',
+    code: '111007',
+    pref: '埼玉県',
+    url: 'https://saitamashi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 45,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '川越市',
+    key: 'kawagoe',
+    code: '112011',
+    pref: '埼玉県',
+    url: 'https://kawagoe-open-data-map.pages.dev',
+    datasets: 1,
+    catalogTotal: 40,
+    summary: 'SHP地図1件（カタログ全40件）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '熊谷市',
+    key: 'kumagaya',
+    code: '112020',
+    pref: '埼玉県',
+    url: 'https://kumagaya-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 35,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '川口市',
+    key: 'kawaguchi',
+    code: '112038',
+    pref: '埼玉県',
+    url: 'https://kawaguchi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 33,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '行田市',
+    key: 'gyoda',
+    code: '112062',
+    pref: '埼玉県',
+    url: 'https://gyoda-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 5,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '秩父市',
+    key: 'chichibu',
+    code: '112071',
+    pref: '埼玉県',
+    url: 'https://chichibu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 11,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '所沢市',
+    key: 'tokorozawa',
+    code: '112089',
+    pref: '埼玉県',
+    url: 'https://tokorozawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '飯能市',
+    key: 'hanno',
+    code: '112097',
+    pref: '埼玉県',
+    url: 'https://hanno-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '加須市',
+    key: 'kazo',
+    code: '112101',
+    pref: '埼玉県',
+    url: 'https://kazo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 48,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '本庄市',
+    key: 'honjo',
+    code: '112119',
+    pref: '埼玉県',
+    url: 'https://honjo-open-data-map.pages.dev',
+    datasets: 6,
+    catalogTotal: 20,
+    summary: 'SHP地図6件（カタログ全20件）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '東松山市',
+    key: 'higashimatsuyama',
+    code: '112127',
+    pref: '埼玉県',
+    url: 'https://higashimatsuyama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 6,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '春日部市',
+    key: 'kasukabe',
+    code: '112143',
+    pref: '埼玉県',
+    url: 'https://kasukabe-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 44,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '狭山市',
+    key: 'sayama',
+    code: '112151',
+    pref: '埼玉県',
+    url: 'https://sayama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 20,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '羽生市',
+    key: 'hanyu',
+    code: '112160',
+    pref: '埼玉県',
+    url: 'https://hanyu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 14,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '鴻巣市',
+    key: 'konosu',
+    code: '112178',
+    pref: '埼玉県',
+    url: 'https://konosu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 22,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '深谷市',
+    key: 'fukaya',
+    code: '112186',
+    pref: '埼玉県',
+    url: 'https://fukaya-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 22,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '上尾市',
+    key: 'ageo',
+    code: '112194',
+    pref: '埼玉県',
+    url: 'https://ageo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 19,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '草加市',
+    key: 'soka',
+    code: '112216',
+    pref: '埼玉県',
+    url: 'https://soka-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '越谷市',
+    key: 'koshigaya',
+    code: '112224',
+    pref: '埼玉県',
+    url: 'https://koshigaya-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 128,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '蕨市',
+    key: 'warabi',
+    code: '112232',
+    pref: '埼玉県',
+    url: 'https://warabi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 8,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '戸田市',
+    key: 'toda',
+    code: '112241',
+    pref: '埼玉県',
+    url: 'https://toda-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 13,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '入間市',
+    key: 'iruma',
+    code: '112259',
+    pref: '埼玉県',
+    url: 'https://iruma-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 42,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '朝霞市',
+    key: 'asaka',
+    code: '112275',
+    pref: '埼玉県',
+    url: 'https://asaka-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '志木市',
+    key: 'shiki',
+    code: '112283',
+    pref: '埼玉県',
+    url: 'https://shiki-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 9,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '和光市',
+    key: 'wako',
+    code: '112291',
+    pref: '埼玉県',
+    url: 'https://wako-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 28,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '新座市',
+    key: 'niiza',
+    code: '112305',
+    pref: '埼玉県',
+    url: 'https://niiza-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 10,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '桶川市',
+    key: 'okegawa',
+    code: '112313',
+    pref: '埼玉県',
+    url: 'https://okegawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '久喜市',
+    key: 'kuki',
+    code: '112321',
+    pref: '埼玉県',
+    url: 'https://kuki-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 40,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '北本市',
+    key: 'kitamoto',
+    code: '112330',
+    pref: '埼玉県',
+    url: 'https://kitamoto-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 9,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '八潮市',
+    key: 'yashio',
+    code: '112348',
+    pref: '埼玉県',
+    url: 'https://yashio-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '富士見市',
+    key: 'fujimi',
+    code: '112356',
+    pref: '埼玉県',
+    url: 'https://fujimi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 13,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '三郷市',
+    key: 'misatoshi',
+    code: '112372',
+    pref: '埼玉県',
+    url: 'https://misatoshi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 25,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '蓮田市',
+    key: 'hasuda',
+    code: '112381',
+    pref: '埼玉県',
+    url: 'https://hasuda-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '坂戸市',
+    key: 'sakado',
+    code: '112399',
+    pref: '埼玉県',
+    url: 'https://sakado-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 31,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '幸手市',
+    key: 'satte',
+    code: '112402',
+    pref: '埼玉県',
+    url: 'https://satte-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '鶴ヶ島市',
+    key: 'tsurugashima',
+    code: '112411',
+    pref: '埼玉県',
+    url: 'https://tsurugashima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 117,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '日高市',
+    key: 'hidaka',
+    code: '112429',
+    pref: '埼玉県',
+    url: 'https://hidaka-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 26,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '吉川市',
+    key: 'yoshikawa',
+    code: '112437',
+    pref: '埼玉県',
+    url: 'https://yoshikawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 21,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: 'ふじみ野市',
+    key: 'fujimino',
+    code: '112453',
+    pref: '埼玉県',
+    url: 'https://fujimino-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 18,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '白岡市',
+    key: 'shiraoka',
+    code: '112461',
+    pref: '埼玉県',
+    url: 'https://shiraoka-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 10,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '伊奈町',
+    key: 'ina',
+    code: '113018',
+    pref: '埼玉県',
+    url: 'https://ina-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 6,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '三芳町',
+    key: 'miyoshi',
+    code: '113247',
+    pref: '埼玉県',
+    url: 'https://miyoshi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '毛呂山町',
+    key: 'moroyama',
+    code: '113263',
+    pref: '埼玉県',
+    url: 'https://moroyama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 13,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '越生町',
+    key: 'ogose',
+    code: '113271',
+    pref: '埼玉県',
+    url: 'https://ogose-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 6,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '滑川町',
+    key: 'namegawa',
+    code: '113417',
+    pref: '埼玉県',
+    url: 'https://namegawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 9,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '嵐山町',
+    key: 'ranzan',
+    code: '113425',
+    pref: '埼玉県',
+    url: 'https://ranzan-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '小川町',
+    key: 'ogawamachi',
+    code: '113433',
+    pref: '埼玉県',
+    url: 'https://ogawamachi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 6,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '川島町',
+    key: 'kawajima',
+    code: '113468',
+    pref: '埼玉県',
+    url: 'https://kawajima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '吉見町',
+    key: 'yoshimi',
+    code: '113476',
+    pref: '埼玉県',
+    url: 'https://yoshimi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 9,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '鳩山町',
+    key: 'hatoyama',
+    code: '113484',
+    pref: '埼玉県',
+    url: 'https://hatoyama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 8,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: 'ときがわ町',
+    key: 'tokigawa',
+    code: '113492',
+    pref: '埼玉県',
+    url: 'https://tokigawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '横瀬町',
+    key: 'yokoze',
+    code: '113611',
+    pref: '埼玉県',
+    url: 'https://yokoze-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 5,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '皆野町',
+    key: 'minano',
+    code: '113620',
+    pref: '埼玉県',
+    url: 'https://minano-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '長瀞町',
+    key: 'nagatoro',
+    code: '113638',
+    pref: '埼玉県',
+    url: 'https://nagatoro-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '小鹿野町',
+    key: 'ogano',
+    code: '113654',
+    pref: '埼玉県',
+    url: 'https://ogano-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 7,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '東秩父村',
+    key: 'higashichichibu',
+    code: '113697',
+    pref: '埼玉県',
+    url: 'https://higashichichibu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 11,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '美里町',
+    key: 'misatosaitama',
+    code: '113816',
+    pref: '埼玉県',
+    url: 'https://misatosaitama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '神川町',
+    key: 'kamikawa',
+    code: '113832',
+    pref: '埼玉県',
+    url: 'https://kamikawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '上里町',
+    key: 'kamisato',
+    code: '113859',
+    pref: '埼玉県',
+    url: 'https://kamisato-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 20,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '寄居町',
+    key: 'yorii',
+    code: '114081',
+    pref: '埼玉県',
+    url: 'https://yorii-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 7,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '宮代町',
+    key: 'miyashiro',
+    code: '114421',
+    pref: '埼玉県',
+    url: 'https://miyashiro-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '杉戸町',
+    key: 'sugito',
+    code: '114642',
+    pref: '埼玉県',
+    url: 'https://sugito-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 6,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '松伏町',
+    key: 'matsubushi',
+    code: '114651',
+    pref: '埼玉県',
+    url: 'https://matsubushi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 11,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '埼玉県オープンデータポータルサイト',
+    catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
+  },
+  {
+    name: '広島県',
+    key: 'hiroshimaken',
+    code: '340006',
+    pref: '広島県',
+    url: 'https://hiroshimaken-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 78,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '広島市',
+    key: 'hiroshimashi',
+    code: '341002',
+    pref: '広島県',
+    url: 'https://hiroshimashi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 39,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '呉市',
+    key: 'kure',
+    code: '342025',
+    pref: '広島県',
+    url: 'https://kure-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 172,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '竹原市',
+    key: 'takehara',
+    code: '342033',
+    pref: '広島県',
+    url: 'https://takehara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '三原市',
+    key: 'mihara',
+    code: '342041',
+    pref: '広島県',
+    url: 'https://mihara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 169,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '尾道市',
+    key: 'onomichi',
+    code: '342050',
+    pref: '広島県',
+    url: 'https://onomichi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '福山市',
+    key: 'fukuyama',
+    code: '342076',
+    pref: '広島県',
+    url: 'https://fukuyama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 23,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '府中市',
+    key: 'fuchuhiroshima',
+    code: '342084',
+    pref: '広島県',
+    url: 'https://fuchuhiroshima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 14,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '三次市',
+    key: 'miyoshihiroshima',
+    code: '342092',
+    pref: '広島県',
+    url: 'https://miyoshihiroshima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '庄原市',
+    key: 'shobara',
+    code: '342106',
+    pref: '広島県',
+    url: 'https://shobara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 15,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '大竹市',
+    key: 'otake',
+    code: '342114',
+    pref: '広島県',
+    url: 'https://otake-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 41,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '東広島市',
+    key: 'higashihiroshima',
+    code: '342122',
+    pref: '広島県',
+    url: 'https://higashihiroshima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 70,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '廿日市市',
+    key: 'hatsukaichi',
+    code: '342131',
+    pref: '広島県',
+    url: 'https://hatsukaichi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 10,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '安芸高田市',
+    key: 'akitakata',
+    code: '342149',
+    pref: '広島県',
+    url: 'https://akitakata-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 9,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '江田島市',
+    key: 'etajima',
+    code: '342157',
+    pref: '広島県',
+    url: 'https://etajima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '府中町',
+    key: 'fuchucho',
+    code: '343021',
+    pref: '広島県',
+    url: 'https://fuchucho-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 11,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '海田町',
+    key: 'kaita',
+    code: '343048',
+    pref: '広島県',
+    url: 'https://kaita-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 14,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '熊野町',
+    key: 'kumanohiroshima',
+    code: '343072',
+    pref: '広島県',
+    url: 'https://kumanohiroshima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 15,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '坂町',
+    key: 'sakahiroshima',
+    code: '343099',
+    pref: '広島県',
+    url: 'https://sakahiroshima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 8,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '安芸太田町',
+    key: 'akiota',
+    code: '343684',
+    pref: '広島県',
+    url: 'https://akiota-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '北広島町',
+    key: 'kitahiroshima',
+    code: '343692',
+    pref: '広島県',
+    url: 'https://kitahiroshima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '大崎上島町',
+    key: 'osakikamijima',
+    code: '344311',
+    pref: '広島県',
+    url: 'https://osakikamijima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '世羅町',
+    key: 'sera',
+    code: '344621',
+    pref: '広島県',
+    url: 'https://sera-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '岩国市',
+    key: 'iwakuni',
+    code: '352080',
+    pref: '山口県',
+    url: 'https://iwakuni-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 48,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '柳井市',
+    key: 'yanai',
+    code: '352128',
+    pref: '山口県',
+    url: 'https://yanai-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 13,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '周防大島町',
+    key: 'suooshima',
+    code: '353051',
+    pref: '山口県',
+    url: 'https://suooshima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 10,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '和木町',
+    key: 'waki',
+    code: '353213',
+    pref: '山口県',
+    url: 'https://waki-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 9,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '上関町',
+    key: 'kaminoseki',
+    code: '353418',
+    pref: '山口県',
+    url: 'https://kaminoseki-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 35,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '田布施町',
+    key: 'tabuse',
+    code: '353434',
+    pref: '山口県',
+    url: 'https://tabuse-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 11,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '平生町',
+    key: 'hirao',
+    code: '353442',
+    pref: '山口県',
+    url: 'https://hirao-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 37,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '浜田市',
+    key: 'hamada',
+    code: '322024',
+    pref: '島根県',
+    url: 'https://hamada-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 7,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '出雲市',
+    key: 'izumo',
+    code: '322032',
+    pref: '島根県',
+    url: 'https://izumo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '益田市',
+    key: 'masuda',
+    code: '322041',
+    pref: '島根県',
+    url: 'https://masuda-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '飯南町',
+    key: 'iinan',
+    code: '323861',
+    pref: '島根県',
+    url: 'https://iinan-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 5,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '川本町',
+    key: 'kawamoto',
+    code: '324418',
+    pref: '島根県',
+    url: 'https://kawamoto-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '美郷町',
+    key: 'misatoshimane',
+    code: '324485',
+    pref: '島根県',
+    url: 'https://misatoshimane-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 7,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '邑南町',
+    key: 'onan',
+    code: '324493',
+    pref: '島根県',
+    url: 'https://onan-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '吉賀町',
+    key: 'yoshika',
+    code: '325058',
+    pref: '島根県',
+    url: 'https://yoshika-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 5,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '広島広域都市圏・広島県オープンデータポータルサイト',
+    catalogUrl: 'https://hiroshima-opendata.dataeye.jp/'
+  },
+  {
+    name: '岡山県',
+    key: 'okayamaken',
+    code: '330001',
+    pref: '岡山県',
+    url: 'https://okayamaken-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 87,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '岡山市',
+    key: 'okayamashi',
+    code: '331007',
+    pref: '岡山県',
+    url: 'https://okayamashi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 104,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '倉敷市',
+    key: 'kurashiki',
+    code: '332020',
+    pref: '岡山県',
+    url: 'https://kurashiki-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 152,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '津山市',
+    key: 'tsuyama',
+    code: '332038',
+    pref: '岡山県',
+    url: 'https://tsuyama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 377,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '玉野市',
+    key: 'tamano',
+    code: '332046',
+    pref: '岡山県',
+    url: 'https://tamano-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '笠岡市',
+    key: 'kasaoka',
+    code: '332054',
+    pref: '岡山県',
+    url: 'https://kasaoka-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 32,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '井原市',
+    key: 'ibara',
+    code: '332071',
+    pref: '岡山県',
+    url: 'https://ibara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 106,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '総社市',
+    key: 'soja',
+    code: '332089',
+    pref: '岡山県',
+    url: 'https://soja-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 36,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '高梁市',
+    key: 'takahashi',
+    code: '332097',
+    pref: '岡山県',
+    url: 'https://takahashi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 27,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '新見市',
+    key: 'niimi',
+    code: '332101',
+    pref: '岡山県',
+    url: 'https://niimi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 34,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '瀬戸内市',
+    key: 'setouchi',
+    code: '332127',
+    pref: '岡山県',
+    url: 'https://setouchi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 5,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '真庭市',
+    key: 'maniwa',
+    code: '332143',
+    pref: '岡山県',
+    url: 'https://maniwa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 5,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '浅口市',
+    key: 'asakuchi',
+    code: '332160',
+    pref: '岡山県',
+    url: 'https://asakuchi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 38,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '早島町',
+    key: 'hayashima',
+    code: '334235',
+    pref: '岡山県',
+    url: 'https://hayashima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 25,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '里庄町',
+    key: 'satosho',
+    code: '334456',
+    pref: '岡山県',
+    url: 'https://satosho-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 28,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '矢掛町',
+    key: 'yakage',
+    code: '334618',
+    pref: '岡山県',
+    url: 'https://yakage-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 27,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '鏡野町',
+    key: 'kagamino',
+    code: '336068',
+    pref: '岡山県',
+    url: 'https://kagamino-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 36,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '勝央町',
+    key: 'shoo',
+    code: '336220',
+    pref: '岡山県',
+    url: 'https://shoo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 32,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '奈義町',
+    key: 'nagi',
+    code: '336238',
+    pref: '岡山県',
+    url: 'https://nagi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 6,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '西粟倉村',
+    key: 'nishiawakura',
+    code: '336432',
+    pref: '岡山県',
+    url: 'https://nishiawakura-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 6,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '久米南町',
+    key: 'kumenan',
+    code: '336637',
+    pref: '岡山県',
+    url: 'https://kumenan-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 9,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '美咲町',
+    key: 'misakiokayama',
+    code: '336661',
+    pref: '岡山県',
+    url: 'https://misakiokayama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '吉備中央町',
+    key: 'kibichuo',
+    code: '336815',
+    pref: '岡山県',
+    url: 'https://kibichuo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 9,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'おかやまオープンデータカタログ',
+    catalogUrl: 'https://okayama-opendata.jp/'
   }
 ];
 
@@ -4233,7 +7794,7 @@ function buildCard(s) {
   meta.className = 'card-meta';
   const badge = document.createElement('span');
   badge.className = 'badge';
-  badge.textContent = 'データセット ' + s.datasets + '件';
+  badge.textContent = 'データセット 全' + s.catalogTotal + '件（地図' + s.datasets + '件）';
   meta.appendChild(badge);
   const pref = document.createElement('span');
   pref.className = 'pref';
@@ -4285,12 +7846,11 @@ function normalize(text) {
 const PAGE_SIZE = 60;
 let currentList = SORTED_SITES;
 let shownCount = PAGE_SIZE;
-const collapsedPrefs = new Set();
+const collapsedPrefs = new Set(PREF_ORDER); // 最初は市町村を都道府県グループの中に隠す
 
 function render(list) {
   currentList = list;
   shownCount = PAGE_SIZE;
-  collapsedPrefs.clear();
   drawCards();
 }
 
@@ -4316,8 +7876,19 @@ function drawCards() {
     toggle.className = 'pref-toggle';
     const collapsed = collapsedPrefs.has(pref);
     toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-    toggle.textContent = (collapsed ? '▸ ' : '▾ ') + pref + '（' + groupAll.length + '件'
-      + (groupShown.length < groupAll.length ? '中' + groupShown.length + '件表示' : '') + '）';
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'pref-name';
+    nameSpan.textContent = pref;
+    toggle.appendChild(nameSpan);
+    const countSpan = document.createElement('span');
+    countSpan.className = 'pref-count';
+    countSpan.textContent = groupAll.length + '自治体'
+      + (groupShown.length < groupAll.length ? '中' + groupShown.length + '件表示' : '');
+    toggle.appendChild(countSpan);
+    const chev = document.createElement('span');
+    chev.className = 'pref-chev';
+    chev.textContent = collapsed ? '▸' : '▾';
+    toggle.appendChild(chev);
     toggle.addEventListener('click', function () {
       if (collapsedPrefs.has(pref)) collapsedPrefs.delete(pref);
       else collapsedPrefs.add(pref);
@@ -4352,39 +7923,14 @@ function drawCards() {
 function applyFilter() {
   const q = normalize(document.getElementById('siteSearch').value);
   const pref = document.getElementById('prefFilter').value;
-  const city = document.getElementById('cityFilter').value;
   const list = SORTED_SITES.filter(function (s) {
     if (pref && s.pref !== pref) return false;
-    if (city && s.key !== city) return false;
     if (!q) return true;
     const haystack = normalize([s.name, s.pref, s.key, s.code, s.summary, s.catalog].join(' '));
     return haystack.indexOf(q) !== -1;
   });
+  collapsedPrefs.clear();
   render(list);
-}
-
-// 都道府県フィルタ ≫ 市町村フィルタ：県を選ぶと、その県の市町村を選べる
-function refreshCityFilter() {
-  const pref = document.getElementById('prefFilter').value;
-  const city = document.getElementById('cityFilter');
-  const prev = city.value;
-  city.textContent = '';
-  const all = document.createElement('option');
-  all.value = '';
-  all.textContent = pref ? 'すべての市町村' : '都道府県を選んでください';
-  city.appendChild(all);
-  city.disabled = !pref;
-  if (pref) {
-    SORTED_SITES.filter(function (s) { return s.pref === pref; }).forEach(function (s) {
-      const opt = document.createElement('option');
-      opt.value = s.key;
-      opt.textContent = s.name;
-      city.appendChild(opt);
-    });
-    if (prev && SORTED_SITES.some(function (s) { return s.pref === pref && s.key === prev; })) {
-      city.value = prev;
-    }
-  }
 }
 
 function initFilter() {
@@ -4399,20 +7945,13 @@ function initFilter() {
     select.appendChild(opt);
   });
   document.getElementById('siteSearch').addEventListener('input', applyFilter);
-  select.addEventListener('change', function () {
-    document.getElementById('cityFilter').value = '';
-    refreshCityFilter();
-    applyFilter();
-  });
-  document.getElementById('cityFilter').addEventListener('change', applyFilter);
+  select.addEventListener('change', applyFilter);
   document.getElementById('filterClear').addEventListener('click', function () {
     document.getElementById('siteSearch').value = '';
     select.value = '';
-    refreshCityFilter();
     applyFilter();
     document.getElementById('siteSearch').focus();
   });
-  refreshCityFilter();
 }
 
 initFilter();
@@ -4421,3 +7960,21 @@ document.getElementById('showMore').addEventListener('click', function () {
   drawCards();
 });
 render(SORTED_SITES);
+
+// 「このサイトについて」：右下の小さいリンクからモーダルを開く
+(function () {
+  var modal = document.getElementById('aboutModal');
+  var btn = document.getElementById('aboutBtn');
+  var close = document.getElementById('aboutClose');
+  if (!modal || !btn) return;
+  function open(e) { if (e) e.preventDefault(); modal.hidden = false; if (close) close.focus(); }
+  function shut() { modal.hidden = true; btn.focus(); }
+  btn.addEventListener('click', open);
+  document.querySelectorAll('a[href="#about"]').forEach(function (a) {
+    if (a !== btn) a.addEventListener('click', open);
+  });
+  if (close) close.addEventListener('click', shut);
+  modal.addEventListener('click', function (e) { if (e.target === modal) shut(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) shut(); });
+  if (location.hash === '#about') open();
+})();

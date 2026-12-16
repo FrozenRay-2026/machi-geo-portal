@@ -1,0 +1,55 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。中央区が公開しているオープンデータを東京都オープンデータカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogAllFq": "organization:t131024",
+  "catalogDatasetUrl": "https://catalog.data.metro.tokyo.lg.jp/dataset/",
+  "catalogFq": "organization:t131024",
+  "center": [
+   35.6706,
+   139.772
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "中央区",
+  "useProxy": true,
+  "zoom": 12
+ },
+ "catalogName": "東京都オープンデータカタログサイト",
+ "catalogUrl": "https://catalog.data.metro.tokyo.lg.jp/",
+ "dataSourceNote": "データは<a href=\"https://catalog.data.metro.tokyo.lg.jp/\" target=\"_blank\" rel=\"noopener\">東京都オープンデータカタログサイト</a>で公開されている中央区のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "中央区",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "地図形式（GeoJSON等）のデータセットはないため、地図一覧は空でカタログページのみ全47件を閲覧・ダウンロードできる。CC BY 4.0。",
+ "readmeIntro": "東京都オープンデータカタログで公開されている中央区のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "東京都オープンデータカタログはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "中央区オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、中央区とは関係がありません。",
+ "unofficialNote": "中央区および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "catalog.data.metro.tokyo.lg.jp",
+  "dataHost": "www.city.chuo.lg.jp",
+  "dataHosts": [
+   "www.city.chuo.lg.jp",
+   "www.opendata.metro.tokyo.lg.jp"
+  ],
+  "userAgent": "chuo-open-data-map"
+ },
+ "zipPath": "chuo-open-data-map.zip"
+}
