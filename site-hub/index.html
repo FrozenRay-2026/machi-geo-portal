@@ -46,10 +46,17 @@
           <option value="">すべて</option>
         </select>
       </label>
+      <label class="filter-field">
+        <span>市町村</span>
+        <select id="cityFilter" disabled>
+          <option value="">都道府県を選んでください</option>
+        </select>
+      </label>
       <button type="button" id="filterClear" class="filter-clear">クリア</button>
       <p id="resultCount" class="result-count" aria-live="polite"></p>
     </div>
-    <div id="cards" class="cards"></div>
+    <div id="cards"></div>
+    <p class="more-wrap"><button id="showMore" type="button" hidden>もっと表示</button></p>
     <p id="noResult" class="no-result" hidden>該当する自治体がありません。検索条件を変えてみてください。</p>
     <noscript><p>一覧の表示にはJavaScriptが必要です。</p></noscript>
   </section>
