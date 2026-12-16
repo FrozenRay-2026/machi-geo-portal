@@ -1,0 +1,48 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。玉名市が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogDatasetUrl": "https://data.bodik.jp/ja/dataset/",
+  "catalogAllFq": "organization:432067",
+  "catalogFq": "organization:432067 AND res_format:GeoJSON",
+  "center": [
+   32.918,
+   130.554
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "交通",
+   "観光・文化",
+   "施設・行政",
+   "まちづくり",
+   "その他"
+  ],
+  "orgName": "玉名市",
+  "useProxy": true,
+  "zoom": 12
+ },
+ "catalogName": "玉名市オープンデータカタログサイト",
+ "catalogUrl": "https://odcs.bodik.jp/432067/",
+ "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/432067/\" target=\"_blank\" rel=\"noopener\">玉名市オープンデータカタログサイト</a>で公開されている玉名市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "玉名市",
+ "osmExtra": "",
+ "readmeData": "GeoJSON保有10データセット全件（指定緊急避難場所、緊急輸送道路、小・中学校校区、\n鉄道駅・鉄道、公園、ランドマーク、市県民税申告受付会場、塗分け用ポリゴン）。\n各データセットともGeoJSONリソースは1つだけ。",
+ "readmeIntro": "玉名市オープンデータカタログ（BODIK）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイトの試作。姫路市オープンデータマップのUIを踏襲。",
+ "readmeProxy": "BODIK（data.bodik.jp）はCORSが開いていないため、カタログAPIとGeoJSONは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。\n\n- `/proxy/api/<action>?...` → `https://data.bodik.jp/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → GeoJSONファイル（`https://data.bodik.jp` 配下のみ許可。他ホストは403）",
+ "searchExamples": "避難、公園、校区",
+ "sizeNote": "件数の多いデータは読み込み前に確認が出ます。",
+ "title": "玉名市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、玉名市とは関係がありません。",
+ "unofficialNote": "玉名市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "data.bodik.jp",
+  "dataHost": "data.bodik.jp",
+  "userAgent": "tamana-open-data-map"
+ },
+ "zipPath": "tamana-open-data-map.zip",
+ "portalUrl": "https://open-data-map-hub.pages.dev"
+}
