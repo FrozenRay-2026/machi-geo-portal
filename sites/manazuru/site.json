@@ -1,0 +1,49 @@
+{
+ "title": "真鶴町オープンデータマップ",
+ "orgName": "真鶴町",
+ "unofficialNote": "真鶴町および関係機関の公式サイトではありません",
+ "searchExamples": "避難、バス停、介護",
+ "catalogUrl": "https://odcs.bodik.jp/143839/",
+ "catalogName": "真鶴町オープンデータカタログサイト",
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。真鶴町が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "sizeNote": "件数の多いデータは読み込み前に確認が出ます。",
+ "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/143839/\" target=\"_blank\" rel=\"noopener\">真鶴町オープンデータカタログサイト</a>で公開されている真鶴町のデータセットを、リアルタイムで参照して表示しています。",
+ "osmExtra": "",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、真鶴町とは関係がありません。",
+ "zipPath": "manazuru-open-data-map.zip",
+ "worker": {
+  "apiHost": "data.bodik.jp",
+  "dataHost": "data.bodik.jp",
+  "userAgent": "manazuru-open-data-map"
+ },
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogDatasetUrl": "https://data.bodik.jp/ja/dataset/",
+  "useProxy": true,
+  "orgName": "真鶴町",
+  "catalogFq": "organization:143839 AND res_format:GeoJSON",
+  "catalogAllFq": "organization:143839",
+  "center": [
+   35.156,
+   139.137
+  ],
+  "zoom": 14,
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "交通",
+   "観光・文化",
+   "施設・行政",
+   "まちづくり",
+   "その他"
+  ]
+ },
+ "readmeIntro": "真鶴町オープンデータカタログ（BODIK）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイトの試作。姫路市オープンデータマップのUIを踏襲。",
+ "readmeProxy": "BODIK（data.bodik.jp）はCORSが開いていないため、カタログAPIとGeoJSONは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。\n\n- `/proxy/api/<action>?...` → `https://data.bodik.jp/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → GeoJSONファイル（`https://data.bodik.jp` 配下のみ許可。他ホストは403）",
+ "readmeData": "GeoJSON保有20データセット全件（避難場所・指定避難所・消防署・消火栓・防火水槽・\n病院・介護／医療／子育て施設・バス停・観光スポット・投票区・自治会区域など）。\n各データセットともGeoJSONリソースは1つだけ。\n\n真鶴町のGeoJSONは大半で属性の日本語が文字化けした状態で公開されている。\nデータは公開先そのまま（文字化けしたまま）表示し、属性の差し替えはしない。",
+ "portalUrl": "https://open-data-map-hub.pages.dev"
+}
