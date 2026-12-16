@@ -1,0 +1,25 @@
+/* 潟上市オープンデータマップ  Copyright (C) 2026 chaton.rw
+   SPDX-License-Identifier: GPL-3.0-or-later  (see LICENSE) */
+/* 潟上市オープンデータマップ データセット設定
+   2026-12-16にBODIKカタログAPIとGeoJSONの実測（サイズ・件数・属性・bbox）から自動生成。
+   label: ポップアップ見出しに使う属性
+   category: カテゴリ色分けに使う属性。nullは単色（baseColor）
+   group: 一覧のカテゴリ分類
+   url: カタログ上の実URL。実行時に同一オリジンの中継（proxy/data）経由で取得する。 */
+window.DATASET_CONFIG = {
+ "オープンデータマップ用データセット": {
+  "kind": "facility",
+  "group": "まちづくり",
+  "label": "MOJI",
+  "category": null,
+  "baseColor": "#56B4E9",
+  "resources": [
+   {
+    "id": "24d03c7b-354a-41cf-a36b-2807109d0663",
+    "name": "塗分け用ポリゴンデータ",
+    "size": 80827,
+    "url": "https://data.bodik.jp/dataset/ac8d18bb-53a1-4b5b-a537-8b108f3921ae/resource/24d03c7b-354a-41cf-a36b-2807109d0663/download/052116_akita_katagami.geojson"
+   }
+  ]
+ }
+};
