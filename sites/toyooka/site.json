@@ -1,0 +1,48 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。豊岡市が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogAllFq": "organization:282090",
+  "catalogDatasetUrl": "https://data.bodik.jp/ja/dataset/",
+  "catalogFq": "organization:282090 AND res_format:GeoJSON",
+  "center": [
+   35.53,
+   134.83
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "交通",
+   "観光・文化",
+   "施設・行政",
+   "まちづくり",
+   "その他"
+  ],
+  "orgName": "豊岡市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "豊岡市オープンデータカタログサイト",
+ "catalogUrl": "https://odcs.bodik.jp/282090/",
+ "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/282090/\" target=\"_blank\" rel=\"noopener\">豊岡市オープンデータカタログサイト</a>で公開されている豊岡市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "豊岡市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "GeoJSON保有3データセット全件（学校区・学校一覧（小中学校）、豊岡市行政区、オープンデータマップ用データセット）。",
+ "readmeIntro": "豊岡市オープンデータカタログ（BODIK）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "BODIK（data.bodik.jp）はCORSが開いていないため、カタログAPIとGeoJSONは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。\n\n- `/proxy/api/<action>?...` → `https://data.bodik.jp/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → GeoJSONファイル（`https://data.bodik.jp` 配下のみ許可。他ホストは403）",
+ "searchExamples": "学校区、行政区",
+ "sizeNote": "件数の多いデータは読み込み前に確認が出ます。",
+ "title": "豊岡市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、豊岡市とは関係がありません。",
+ "unofficialNote": "豊岡市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "data.bodik.jp",
+  "dataHost": "data.bodik.jp",
+  "userAgent": "toyooka-open-data-map"
+ },
+ "zipPath": "toyooka-open-data-map.zip"
+}
