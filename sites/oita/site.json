@@ -1,0 +1,49 @@
+{
+ "title": "大分県オープンデータマップ",
+ "orgName": "大分県",
+ "unofficialNote": "大分県および関係機関の公式サイトではありません",
+ "searchExamples": "AED、保育、介護",
+ "catalogUrl": "https://odcs.bodik.jp/440001/",
+ "catalogName": "大分県オープンデータカタログサイト",
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。大分県が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "sizeNote": "件数の多いデータは読み込み前に確認が出ます。",
+ "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/440001/\" target=\"_blank\" rel=\"noopener\">大分県オープンデータカタログサイト</a>で公開されている大分県のデータセットを、リアルタイムで参照して表示しています。",
+ "osmExtra": "",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、大分県とは関係がありません。",
+ "zipPath": "oita-open-data-map.zip",
+ "worker": {
+  "apiHost": "data.bodik.jp",
+  "dataHost": "data.bodik.jp",
+  "userAgent": "oita-open-data-map"
+ },
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogDatasetUrl": "https://data.bodik.jp/ja/dataset/",
+  "useProxy": true,
+  "orgName": "大分県",
+  "catalogFq": "organization:440001 AND res_format:GeoJSON",
+  "catalogAllFq": "organization:440001",
+  "center": [
+   33.24,
+   131.61
+  ],
+  "zoom": 9,
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ]
+ },
+ "readmeIntro": "大分県オープンデータカタログ（BODIK）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイトの試作。姫路市オープンデータマップのUIを踏襲。",
+ "readmeProxy": "BODIK（data.bodik.jp）はCORSが開いていないため、カタログAPIとGeoJSONは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。\n\n- `/proxy/api/<action>?...` → `https://data.bodik.jp/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → GeoJSONファイル（`https://data.bodik.jp` 配下のみ許可。他ホストは403）",
+ "readmeData": "GeoJSON保有26データセット全件（生活系11件＋2021〜2023年更新の自然環境系等15件）。\n各データセットともGeoJSONリソースは最新のものだけを対象とする\n（食品営業許可施設は月別新規ではなく「全件」のみ、藻場・干潟・巨樹巨木は\n最新調査回のみ。里山・棚田や特別保護樹林・樹木のようにテーマが分かれるものは\nテーマごとに最新版を出す）。",
+ "portalUrl": "https://open-data-map-hub.pages.dev"
+}
