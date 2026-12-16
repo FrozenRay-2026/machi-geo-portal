@@ -1,0 +1,49 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。高松市が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogDatasetUrl": "https://opendata.smartcity-takamatsu.jp/ckan/dataset/",
+  "useProxy": true,
+  "orgName": "高松市",
+  "catalogFq": "res_format:GeoJSON",
+  "catalogAllFq": "organization:takamatsu",
+  "center": [
+   34.3428,
+   134.0466
+  ],
+  "zoom": 12,
+  "keepConfigSize": true,
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "文化財・観光・スポーツ",
+   "交通",
+   "健康・福祉",
+   "施設・行政",
+   "その他"
+  ]
+ },
+ "catalogName": "オープンデータたかまつ",
+ "catalogUrl": "https://opendata.smartcity-takamatsu.jp/ckan/",
+ "dataSourceNote": "データは<a href=\"https://opendata.smartcity-takamatsu.jp/ckan/\" target=\"_blank\" rel=\"noopener\">オープンデータたかまつ</a>で公開されている高松市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "高松市",
+ "osmExtra": "",
+ "searchExamples": "避難、AED、公園",
+ "sizeNote": "",
+ "title": "高松市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、高松市とは関係がありません。",
+ "unofficialNote": "高松市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "opendata.smartcity-takamatsu.jp/ckan",
+  "dataHost": "opendata.takamatsu-fact.com",
+  "userAgent": "takamatsu-open-data-map"
+ },
+ "zipPath": "takamatsu-open-data-map.zip",
+ "readmeIntro": "高松市オープンデータカタログ「オープンデータたかまつ」（CKAN）のデータを、\n地図で見てその場でダウンロードできる「公開型GIS＋カタログ一体型」サイトの試作。\n姫路市オープンデータマップのUIを踏襲。",
+ "readmeProxy": "CKANカタログAPI（opendata.smartcity-takamatsu.jp/ckan）はCORSが\n開いていないため、カタログAPIとGeoJSONは同梱の `_worker.js`\n（Cloudflare Pages Functions / Advanced Mode）が同一オリジンで中継する。\nGeoJSON実ファイルは opendata.takamatsu-fact.com（GitHub配信、CORS開放）だが、\n他サイトと方式をそろえて中継経由で取得する。\n\n- `/proxy/api/<action>?...` → `https://opendata.smartcity-takamatsu.jp/ckan/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → GeoJSONファイル（`https://opendata.takamatsu-fact.com` 配下のみ許可。他ホストは403）",
+ "readmeData": "CKANカタログのGeoJSON保有78データセット全件（全てポイント、各1リソース）。\nGitHub（takamatsu-city/opendata）には83件あるが、CKAN未掲載の5件\n（常設土のう作製場所、交流センター、柔道整復師施術所一覧、助産所一覧、\n歯科技工所一覧）は対象外。詳細ボタンはCKANのデータセットページを開く。",
+ "portalUrl": "https://open-data-map-hub.pages.dev"
+}
