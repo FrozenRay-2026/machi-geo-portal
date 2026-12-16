@@ -1,0 +1,48 @@
+{
+ "title": "茅野市オープンデータマップ",
+ "orgName": "茅野市",
+ "unofficialNote": "茅野市および関係機関の公式サイトではなく、公式の防災情報ではありません",
+ "searchExamples": "洪水、土砂災害、避難",
+ "catalogUrl": "https://odcs.bodik.jp/202142/",
+ "catalogName": "茅野市オープンデータカタログサイト",
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。茅野市が公開しているオープンデータ（防災ガイドマップが中心です）をカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "sizeNote": "件数の多いデータは読み込み前に確認が出ます。",
+ "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/202142/\" target=\"_blank\" rel=\"noopener\">茅野市オープンデータカタログサイト</a>で公開されている茅野市のデータセットを、リアルタイムで参照して表示しています。",
+ "osmExtra": "",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、茅野市とは関係がありません。表示されるハザード区域などは公式の防災情報ではありません。避難の判断などには、茅野市や気象庁などの公式情報をご確認ください。",
+ "zipPath": "chino-open-data-map.zip",
+ "worker": {
+  "apiHost": "data.bodik.jp",
+  "dataHost": "data.bodik.jp",
+  "userAgent": "chino-open-data-map"
+ },
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogDatasetUrl": "https://data.bodik.jp/ja/dataset/",
+  "useProxy": true,
+  "orgName": "茅野市",
+  "catalogFq": "organization:202142 AND res_format:GeoJSON",
+  "catalogAllFq": "organization:202142",
+  "center": [
+   36.02,
+   138.24
+  ],
+  "zoom": 12,
+  "sortByConfigOrder": true,
+  "groupOrder": [
+   "洪水・浸水",
+   "土砂災害",
+   "地震・液状化",
+   "避難場所",
+   "行政区域",
+   "その他"
+  ]
+ },
+ "readmeIntro": "茅野市オープンデータカタログ（BODIK）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイトの試作。姫路市・大分県オープンデータマップのUIを踏襲。\n防災ガイドマップが中心だが、公式の防災情報ではない。",
+ "readmeProxy": "BODIK（data.bodik.jp）はCORSが開いていないため、カタログAPIとGeoJSONは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。\n\n- `/proxy/api/<action>?...` → `https://data.bodik.jp/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → GeoJSONファイル（`https://data.bodik.jp` 配下のみ許可。他ホストは403）",
+ "readmeData": "茅野市カタログ（organization:202142、全36件）のうちGeoJSON保有17データセット全件。\n防災ガイドマップ16件（洪水浸水想定区域の深さ区分6件、雨水出水浸水想定区域、\n氾濫流、河岸侵食、土砂災害警戒区域・特別警戒区域5件、液状化危険度分布、\n避難場所）と、オープンデータマップ用データセット（町・字の塗分けポリゴン）1件。\n各データセットともGeoJSONリソースは1つだけ。\n\n雨水出水浸水想定区域は約21MB・59,563件と大きいため、読み込み前に強い警告を出す。\n土砂災害の `kasyoName` と避難場所の `name`/`add` は元データ自体が文字化けして\nいるため、ポップアップには出さない。",
+ "portalUrl": "https://open-data-map-hub.pages.dev"
+}
