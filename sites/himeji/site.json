@@ -1,0 +1,44 @@
+{
+ "title": "姫路市オープンデータマップ",
+ "orgName": "姫路市",
+ "unofficialNote": "姫路市および関係機関の公式サイトではありません",
+ "searchExamples": "避難、AED、公園",
+ "catalogUrl": "https://city.himeji.gkan.jp/gkan/",
+ "catalogName": "姫路市・播磨圏域連携中枢都市圏オープンデータカタログサイト",
+ "aboutLead": "姫路市が公開しているオープンデータを、地図の上で気軽に見られるようにしたサイトです。「どこに何があるか」を地図で確かめながら、使いたいデータはその場で手に入れられます。データはカタログサイトから直接読み込んでいるので、いつでも公開中の内容をご覧いただけます。",
+ "sizeNote": "",
+ "dataSourceNote": "データは<a href=\"https://city.himeji.gkan.jp/gkan/\" target=\"_blank\" rel=\"noopener\">姫路市・播磨圏域連携中枢都市圏オープンデータカタログサイト</a>で公開されている姫路市のデータセットを、直接読み込んで表示しています。",
+ "osmExtra": " © <a href=\"https://carto.com/attributions\" target=\"_blank\" rel=\"noopener\">CARTO</a>",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、姫路市とは関係がありません。",
+ "zipName": null,
+ "zipPath": "from-drive/himeji-deploy.zip",
+ "worker": null,
+ "ga": "G-EC106H4J0G",
+ "headerLinks": "<a id=\"dashboardLink\" href=\"himeji-dashboard.html\">数字で見る姫路市</a>",
+ "app": {
+  "apiBase": "https://city.himeji.gkan.jp/gkan/api/3/action/",
+  "apiPageSize": 200,
+  "catalogDatasetUrl": "https://city.himeji.gkan.jp/gkan/dataset/",
+  "useProxy": false,
+  "orgName": "姫路市",
+  "orgPrefix": "himeji-",
+  "catalogAllFq": "organization:himeji*",
+  "center": [
+   34.8345,
+   134.6935
+  ],
+  "zoom": 13,
+  "bigWarn": 20971520,
+  "hugeWarn": 104857600,
+  "excludeInvalidCoords": false,
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "文化財・観光・スポーツ",
+   "交通",
+   "健康・福祉",
+   "施設・行政",
+   "その他"
+  ]
+ }
+}
