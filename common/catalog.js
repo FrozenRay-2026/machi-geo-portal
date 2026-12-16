@@ -37,13 +37,23 @@ const listEl = document.getElementById('catalogList');
 const countEl = document.getElementById('catalogCount');
 const searchEl = document.getElementById('catalogSearch');
 const formatEl = document.getElementById('catalogFormat');
+const formatListEl = document.getElementById('catalogFormatList');
+const formatLabelEl = document.getElementById('catalogFormatLabel');
 const sortEl = document.getElementById('catalogSort');
+const freshEl = document.getElementById('catalogFresh');
 const viewEl = document.getElementById('catalogView');
 const moreBtn = document.getElementById('catalogMore');
 
 let allDatasets = [];
 let filtered = [];
 let shown = 0;
+let lastHierarchy = null;
+let applyingUrl = false;
+/* 開閉状態は再描画（検索・並び替え等）をまたいで保持する */
+const openSections = new Set();
+const openDatasets = new Set();
+const selectedFormats = new Set();
+const scrollByUrl = new Map();
 
 const esc = (s) => String(s == null? '': s).replace(/[&<>"']/g, (c) => ({
 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -53,12 +63,81 @@ if (!n) return '';
 if (n >= 1024 * 1024) return (n / 1048576).toFixed(1) + ' MB';
 return Math.max(1, Math.round(n / 1024)) + ' KB';
 };
+/* 更新日はスラッシュ表記（2026/12/14。伊藤さん指示 2026-12-16） */
 const fmtDate = (s) => {
 if (!s) return '';
 const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);
-return m? `${m[1]}-${m[2]}-${m[3]}`: '';
+return m? `${m[1]}/${m[2]}/${m[3]}`: '';
 };
-const formatOf = (r) => String(r.format || '').trim().toUpperCase().replace(/^\./, '') || 'その他';
+/* 更新の新しさ表示（伊藤さん決定 2026-12-16）:
+   色の点＝1週間以内:赤／1ヶ月以内:橙／1年以内:緑／それ以前:灰。
+   1ヶ月以内は「新着」バッジも付ける。判定はリソースの更新日時
+   （last_modified、無ければ created）。データセット・シリーズ・分野は
+   配下リソースの最新更新で判定する（リソースに日時が無ければ
+   データセットの metadata_modified で代用） */
+const DAY_MS = 86400000;
+const parseTime = (v) => { const t = Date.parse(v || ''); return isNaN(t) ? 0 : t; };
+const resourceTime = (r) => parseTime(r.last_modified || r.created);
+const datasetLatestTime = (ds) => {
+  let t = 0;
+  for (const r of ds.resources || []) t = Math.max(t, resourceTime(r));
+  return t || parseTime(ds.metadata_modified);
+};
+const FRESH_LABEL = { week: '1週間以内に更新', month: '1ヶ月以内に更新', year: '1年以内に更新', old: '1年以上前に更新' };
+const freshTier = (t) => {
+  if (!t) return null;
+  const age = (Date.now() - t) / DAY_MS;
+  if (age <= 7) return 'week';
+  if (age <= 30) return 'month';
+  if (age <= 365) return 'year';
+  return 'old';
+};
+/* 色の点＋（1ヶ月以内なら）新着バッジ。title/ariaに更新日を出す */
+const freshMarkHtml = (t, dateStr) => {
+  const tier = freshTier(t);
+  if (!tier) return '';
+  const label = `更新: ${dateStr || ''}（${FRESH_LABEL[tier]}）`;
+  const badge = (tier === 'week' || tier === 'month')
+    ? `<span class="badge ds-new" title="${esc(label)}">新着</span>` : '';
+  /* 点＋新着バッジは名称のすぐ右に置く（伊藤さん指示 2026-12-16） */
+  return `<span class="fresh-mark"><span class="fresh-dot fresh-${tier}" role="img" aria-label="${esc(label)}" title="${esc(label)}"></span>${badge}</span>`;
+};
+const freshMarkOfDataset = (ds) => {
+  let t = 0; let dateStr = '';
+  for (const r of ds.resources || []) {
+    const rt = resourceTime(r);
+    if (rt > t) { t = rt; dateStr = fmtDate(r.last_modified || r.created); }
+  }
+  if (!t) { t = parseTime(ds.metadata_modified); dateStr = fmtDate(ds.metadata_modified); }
+  return freshMarkHtml(t, dateStr);
+};
+const freshMarkOfDatasets = (list) => {
+  let best = null; let bt = 0;
+  for (const ds of list) {
+    const t = datasetLatestTime(ds);
+    if (t > bt) { bt = t; best = ds; }
+  }
+  return best ? freshMarkOfDataset(best) : '';
+};
+/* 更新時期の絞り込み（選択肢→日数） */
+const FRESH_PERIODS = { month: 30, year: 365, '3year': 365 * 3 };
+const freshDays = () => (freshEl ? FRESH_PERIODS[freshEl.value] || 0 : 0);
+
+/* 形式名。カタログ側で format が空欄のリソース（GeoJSON等）があるため、
+   空欄のときはURL・ファイル名の拡張子から補う（「その他」に落とさない） */
+const KNOWN_EXTS = new Set(['PDF', 'CSV', 'TSV', 'XLS', 'XLSX', 'XLSM', 'DOC', 'DOCX',
+'PPT', 'PPTX', 'ZIP', 'GEOJSON', 'JSON', 'XML', 'KML', 'KMZ', 'SHP', 'DBF', 'PRJ',
+'SHX', 'TXT', 'HTML', 'HTM', 'JPG', 'JPEG', 'PNG', 'GIF', 'WEBP', 'SVG', 'MP4',
+'DXF', 'RDF', 'GTFS', 'GML', 'ODS', 'ODT', 'WEBM', 'MOV', 'MP3', 'WAV', 'OGG', 'M4A']);
+const formatOf = (r) => {
+const f = String(r.format || '').trim().toUpperCase().replace(/^\./, '');
+if (f && f !== 'その他') return f;
+for (const s of [r.url, r.name]) {
+const m = String(s || '').split(/[?#]/)[0].match(/\.([A-Za-z0-9]{2,7})$/);
+if (m && KNOWN_EXTS.has(m[1].toUpperCase())) return m[1].toUpperCase();
+}
+return 'その他';
+};
 /* 公開先URLは http/https のみリンクする（javascript: 等を弾く） */
 const safeUrl = (u) => {
 try {
@@ -68,6 +147,95 @@ return (url.protocol === 'https:' || url.protocol === 'http:')? url.toString(): 
 return '';
 }
 };
+
+/* 自治体キー：統合版は /<key>/catalog.html のパス、個別版はhostname先頭 */
+const SITE_KEY = (() => {
+const seg = location.pathname.split('/').filter(Boolean);
+if (seg.length >= 2 && seg[seg.length - 1] === 'catalog.html') {
+try { return decodeURIComponent(seg[seg.length - 2]); } catch (e) { return seg[seg.length - 2]; }
+}
+return location.hostname.split('.')[0].replace(/-open-data-map$/, '');
+})();
+/* GAイベント（検索語は送らない） */
+const gaEvent = (name, params) => {
+if (typeof window.gtag === 'function') {
+window.gtag('event', name, Object.assign({ municipality: SITE_KEY }, params || {}));
+}
+};
+const datasetKey = (ds) => ds.name || ds.id || '';
+const fileCountOf = (list) => list.reduce((n, ds) => n + (ds.resources || []).length, 0);
+
+/* 検索状態のURL同期。パラメータ: q / format(カンマ区切り複数) / fresh / sort / view / open(カンマ区切り複数)。
+   既定値（sort=modified、view=hierarchy）は省略する */
+function currentUrl() {
+const p = new URLSearchParams();
+const q = searchEl.value.trim();
+if (q) p.set('q', q);
+if (selectedFormats.size) p.set('format', [...selectedFormats].join(','));
+if (freshEl && freshEl.value) p.set('fresh', freshEl.value);
+if (sortEl.value && sortEl.value !== 'modified') p.set('sort', sortEl.value);
+if (viewEl && viewEl.value && viewEl.value !== 'hierarchy') p.set('view', viewEl.value);
+if (openDatasets.size) p.set('open', [...openDatasets].join(','));
+const qs = p.toString();
+return location.pathname + (qs ? '?' + qs : '') + location.hash;
+}
+function syncUrl(mode) {
+if (applyingUrl) return;
+const url = currentUrl();
+if (url === location.pathname + location.search + location.hash) return;
+scrollByUrl.set(location.href, window.scrollY);
+try { history[mode === 'push' ? 'pushState' : 'replaceState']({ catalog: true }, '', url); } catch (e) { /* file://等では同期しない */ }
+}
+function readUrlState() {
+const p = new URLSearchParams(location.search);
+searchEl.value = p.get('q') || '';
+selectedFormats.clear();
+for (const f of (p.get('format') || '').split(',')) {
+if (f.trim()) selectedFormats.add(f.trim().toUpperCase());
+}
+if (freshEl) freshEl.value = FRESH_PERIODS[p.get('fresh')] ? p.get('fresh') : '';
+/* 旧値 resources は廃止。来ても既定の新しい順に落とす */
+sortEl.value = ['modified-asc', 'title', 'title-desc'].includes(p.get('sort')) ? p.get('sort') : 'modified';
+if (viewEl) viewEl.value = p.get('view') === 'flat' ? 'flat' : 'hierarchy';
+openDatasets.clear();
+for (const n of (p.get('open') || '').split(',')) if (n) openDatasets.add(n);
+syncFormatUi();
+}
+function syncFormatUi() {
+if (formatListEl) {
+for (const cb of formatListEl.querySelectorAll('input[type="checkbox"]')) {
+cb.checked = selectedFormats.has(cb.value);
+}
+}
+if (formatLabelEl) {
+formatLabelEl.textContent = selectedFormats.size
+? `${selectedFormats.size}件選択中` : '';
+}
+if (formatListEl) {
+const clear = formatListEl.querySelector('.format-clear');
+if (clear) clear.disabled = !selectedFormats.size;
+}
+}
+
+/* 検索の表記ゆれ正規化：全角半角（NFKC）・ひらがな→カタカナ・漢数字→算用数字。
+   検索語と対象の双方に適用する */
+const KANJI_DIGIT = { '零': 0, '〇': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
+const KANJI_UNIT = { '十': 10, '百': 100, '千': 1000 };
+const KANJI_BIG = { '万': 10000, '億': 100000000 };
+function kanjiToArabic(str) {
+return str.replace(/[零〇一二三四五六七八九十百千万億]+/g, (run) => {
+if (!/[十百千万億]/.test(run)) return [...run].map((c) => KANJI_DIGIT[c]).join('');
+let total = 0; let section = 0; let num = null;
+for (const c of run) {
+if (c in KANJI_DIGIT) num = KANJI_DIGIT[c];
+else if (c in KANJI_UNIT) { section += (num == null ? 1 : num) * KANJI_UNIT[c]; num = null; }
+else { section += num || 0; total += (section || 1) * KANJI_BIG[c]; section = 0; num = null; }
+}
+return String(total + section + (num || 0));
+});
+}
+const normalizeSearch = (str) => kanjiToArabic(String(str || '').normalize('NFKC').toLowerCase())
+.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 
 /* ================= 分野（最大グループ・共通ルール） ================= */
 
@@ -107,7 +275,7 @@ const FIELD_KEYWORDS = {
 '交通': ['交通', 'バス', '給油', '鉄道', '駅', '道路', '駐車', '駐輪', 'GTFS', '自動車', '輸送', '港湾', '船舶', '入港', '航路', '自転車', 'レンタサイクル', 'パークアンドライド', '通行量', '路線', '交差点', '運転'],
 '観光・文化': ['観光', '文化財', '文化', 'スポーツ', '公園', 'イベント', '写真', '図書館', '美術', '歴史', '祭', 'ホール', 'グラウンド', 'テニス', '体育館', '野球', '陸上', 'プール', '道の駅', '民俗', 'ランドマーク', '名所', '温泉', '芸術', '史跡', '伝統', '神社', '仏閣', '出土', '石橋', '古文書'],
 '自然・環境': ['環境', '自然', '気象', '大気', '水質', 'ごみ', '資源回収', 'リサイクル', '廃棄物', 'フロン', '河川', '森林', '温暖化', 'エネルギー', '公害', '騒音', '家電', '分別', '収集', '鳥獣', '野生', '海岸', '植物', '動物', '特殊地形'],
-'まちづくり・土地': ['都市計画', '土地', '地価', '住宅', '空家', '空き家', '建築', '建設', '宅地', '盛土', '区画', '住居', '住所', '町丁目', '区域', '境界', 'PLATEAU', '下水道', '水道', 'インフラ', '橋梁', 'ため池', 'まちづくり', '景観', '地籍', '登記', '都市'],
+'まちづくり・土地': ['都市計画', '土地', '地価', '住宅', '空家', '空き家', '建築', '建設', '宅地', '盛土', '区画', '住居', '住所', '町丁目', '区域', '境界', 'PLATEAU', '下水道', '水道', 'インフラ', '橋梁', 'ため池', 'まちづくり', '景観', '地籍', '登記', '都市', 'ポリゴン', '行政区', '小地域', '地区界', '町界', '字界', '用途地域', '塗分け', '塗り分け', '地図', 'GIS'],
 '産業・経済': ['産業', '経済', '商業', '小売', '店舗', '工業', '農業', '漁業', '林業', '事業所', '企業', '労働', '賃金', '雇用', '物価', '金融', '商店', '石材', '貨物', 'センサス', '鉱工業', '市場', '食肉', '購買', 'レシート', '勤労', '就業', '求人', '畜産', '水産', '農地', '耕作', '観光統計', '木材', '建設業', '業者', '入札'],
 '人口・統計': ['人口', '世帯', '統計', '推計', '指標', '年鑑', '国勢', '出生', '死亡', '転入', '転出', '年齢別', '住民基本台帳', '調査'],
 '施設・行政': ['施設', '行政', '選挙', '議会', '予算', '決算', '財政', '会計', '税', '職員', '組織', '公共', '投票', 'ポスター', '無線', 'LAN', 'Wi-Fi', 'WiFi', 'トイレ', '集会所', '市役所', '支所', '出張所', 'オープンデータ', '協議会', '市民活動', '男女共同参画', 'コミュニティ', '交流', 'センター', '会館', '申告', '手続', '届出', '証明', 'アクセス状況', '世論調査', '総合計画', '便利帳', '持続的発展'],
@@ -145,12 +313,17 @@ if (f && f!== 'その他') scores[f] = (scores[f] || 0) + 2;
 }
 return scores;
 }
+/* 地図データ（GeoJSON等）を持つか。形式が空欄でも拡張子で判定する */
+const MAP_FORMATS = new Set(['GEOJSON', 'KML', 'KMZ', 'SHP', 'SHAPE', 'GML']);
+const hasMapData = (ds) => (ds.resources || []).some((r) => MAP_FORMATS.has(formatOf(r)));
 function fieldOf(ds) {
 const o = overrideOf(ds);
 if (o && o.field) return o.field;
 const sc = fieldScores(ds);
 let best = 'その他'; let bv = 0;
 for (const f of FIELD_ORDER.slice(0, -1)) if (sc[f] > bv) { bv = sc[f]; best = f;}
+// 地図データは無信号でも「その他」に落とさず、まちづくり・土地へ
+if (best === 'その他' && hasMapData(ds)) return 'まちづくり・土地';
 return best; // 根拠が弱くても最も近い分野へ。無信号のときだけ「その他」
 }
 /* シリーズ単位の分野（メンバー全員のスコア合計で決め、割れないようにする） */
@@ -164,6 +337,7 @@ for (const f in sc) tot[f] = (tot[f] || 0) + sc[f];
 }
 let best = 'その他'; let bv = 0;
 for (const f of FIELD_ORDER.slice(0, -1)) if ((tot[f] || 0) > bv) { bv = tot[f]; best = f;}
+if (best === 'その他' && members.some(hasMapData)) return 'まちづくり・土地';
 return best;
 }
 
@@ -382,12 +556,13 @@ function buildHierarchy(datasets) {
     .map((x) => ({
       field: x.field,
       count: x.nodes.reduce((n, node) => n + node.datasets.length, 0),
+      files: x.nodes.reduce((n, node) => n + fileCountOf(node.datasets), 0),
       items: x.nodes.length,
       nodes: sortNodes(x.nodes),
     }));
   const seriesCount = nodes.filter((n) => n.series).length;
   const itemCount = nodes.length;
-  return { fields, total: usable.length, seriesCount, itemCount };
+  return { fields, total: usable.length, seriesCount, itemCount, files: fileCountOf(usable) };
 }
 
 /* ノードの並び順（並び替え指定に従う） */
@@ -395,11 +570,13 @@ function sortNodes(nodes) {
   const arr = [...nodes];
   const latest = (node) => node.datasets.reduce(
     (m, ds) => Math.max(m, Date.parse(ds.metadata_modified || '') || 0), 0);
-  if (sortEl && sortEl.value === 'title') {
+  const v = sortEl ? sortEl.value : 'modified';
+  if (v === 'title') {
     arr.sort((a, b) => nodeTitle(a).localeCompare(nodeTitle(b), 'ja'));
-  } else if (sortEl && sortEl.value === 'resources') {
-    const rc = (node) => node.datasets.reduce((n, ds) => n + (ds.resources || []).length, 0);
-    arr.sort((a, b) => rc(b) - rc(a));
+  } else if (v === 'title-desc') {
+    arr.sort((a, b) => nodeTitle(b).localeCompare(nodeTitle(a), 'ja'));
+  } else if (v === 'modified-asc') {
+    arr.sort((a, b) => latest(a) - latest(b));
   } else {
     arr.sort((a, b) => latest(b) - latest(a));
   }
@@ -409,55 +586,92 @@ function sortNodes(nodes) {
 /* ================= 表示 ================= */
 
 /* プレビュー可能な形式。別ページ（preview.html）で開く。
-   無理な形式（XLS/XLSX/ZIP等）はプレビューボタン自体を出さない */
+   方針（伊藤さん決定 2026-12-16）：直接表示できる形式のみ。
+   展開・変換・抽出などの解析が必要な形式（ZIP・Excel・DOCX/PPTX・
+   GTFS・ODS/ODT等）はプレビュー対象とせず、ボタン自体を出さない。
+   ただしリソース行・リソース名のクリックは全形式ともプレビュー画面を
+   開く（ダウンロードは開始しない）。プレビュー不可形式の画面では
+   メタデータ＋案内＋ダウンロードボタンを表示する */
 const PREVIEW_KINDS = {
   PDF: 'pdf', CSV: 'csv', TSV: 'csv',
   JPEG: 'image', JPG: 'image', PNG: 'image', GIF: 'image', WEBP: 'image', SVG: 'image',
-  GEOJSON: 'json', JSON: 'json',
-  TXT: 'text', KML: 'text', GML: 'text', XML: 'text',
+  GEOJSON: 'geojson', JSON: 'json', KML: 'kml',
+  TXT: 'text', GML: 'text', XML: 'text',
   HTML: 'html', HTM: 'html',
+  MP4: 'video', WEBM: 'video', MOV: 'video',
+  MP3: 'audio', WAV: 'audio', OGG: 'audio', M4A: 'audio',
 };
 const previewKindOf = (r) => {
   const byFormat = PREVIEW_KINDS[formatOf(r)];
   if (byFormat) return byFormat;
   const m = String(r.url || '').split(/[?#]/)[0]
-    .match(/\.(pdf|csv|tsv|jpe?g|png|gif|webp|svg|geojson|json|txt|kml|gml|xml|html?)$/i);
+    .match(/\.(pdf|csv|tsv|jpe?g|png|gif|webp|svg|geojson|json|txt|kml|gml|xml|html?|mp4|webm|mov|mp3|wav|ogg|m4a)$/i);
   return m ? PREVIEW_KINDS[m[1].toUpperCase().replace('JPG', 'JPEG')] || null : null;
 };
 
-function resourceRow(r, datasetTitle) {
+function resourceRow(r, datasetTitle, ds) {
   const url = safeUrl(r.url);
   const name = r.name || r.description || url || '（名称なし）';
   const meta = [fmtSize(r.size), fmtDate(r.last_modified || r.created)]
     .filter(Boolean).join('｜');
-  const head = url
-    ? `<a class="res-name" href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`
-    : `<span class="res-name">${esc(name)}</span>`;
   const desc = r.description && r.description !== name
     ? `<span class="res-desc">${esc(r.description)}</span>` : '';
   let buttons = '';
+  let previewUrl = '';
+  const kind = url ? previewKindOf(r) : null;
   if (url) {
     // 中継対象ホストは中継経由で添付ファイルとして保存させる
     let downloadUrl = url;
     if (SITE.useProxy) {
       try {
         if ((SITE.dataHosts || []).includes(new URL(url).hostname)) {
-          downloadUrl = '/proxy/data?download=1&url=' + encodeURIComponent(url);
+          downloadUrl = 'proxy/data?download=1&url=' + encodeURIComponent(url);
         }
       } catch (e) { /* 直接リンクのまま */ }
     }
-    const kind = previewKindOf(r);
-    if (kind) {
-      const q = new URLSearchParams({ url, kind, name, dataset: datasetTitle || '' });
-      buttons += `<a class="res-btn res-preview" href="preview.html?${esc(q.toString())}" target="_blank" rel="noopener">プレビュー</a>`;
+    /* プレビュー画面のメタデータ表示用に、リソース／データセットの
+       メタデータをURLパラメータで渡す（説明文は上限付き。プレビュー側で
+       カタログAPIを再取得できれば全文に差し替える）。
+       プレビュー不可形式は kind を付けずに開き、画面側でメタデータ＋
+       「この形式はプレビューできません」案内＋ダウンロードを表示する */
+    const q = new URLSearchParams({ url, name, dataset: datasetTitle || '' });
+    if (kind) q.set('kind', kind);
+    const put = (k, v) => { if (v !== '' && v != null) q.set(k, String(v)); };
+    put('format', formatOf(r));
+    put('size', r.size || '');
+    put('updated', r.last_modified || r.created || '');
+    put('rid', r.id || '');
+    if (r.description && r.description !== name) {
+      put('rdesc', String(r.description).slice(0, 500));
     }
-    buttons += `<a class="res-btn res-download" href="${esc(downloadUrl)}" download>ダウンロード</a>`;
+    if (ds) {
+      put('dsname', ds.name || '');
+      put('license', ds.license_title || '');
+      put('license_url', safeUrl(ds.license_url));
+      put('dsupdated', ds.metadata_modified || '');
+      if (ds.notes) put('desc', String(ds.notes).slice(0, 1000));
+    }
+    previewUrl = 'preview.html?' + q.toString();
+    if (kind) {
+      buttons += `<a class="res-btn res-preview" href="${esc(previewUrl)}" target="_blank" rel="noopener" data-format="${esc(formatOf(r))}" data-kind="${esc(kind)}">プレビュー</a>`;
+    }
+    buttons += `<a class="res-btn res-download" href="${esc(downloadUrl)}" download data-format="${esc(formatOf(r))}">ダウンロード</a>`;
   }
-  return `<li class="res-item">
+  /* リソース名クリックは公開先ファイルではなくプレビュー画面を開く
+     （伊藤さん指示 2026-12-16：ダウンロードは望んでいない） */
+  const head = url
+    ? `<a class="res-name" href="${esc(previewUrl)}" target="_blank" rel="noopener" title="${esc(name)}" data-format="${esc(formatOf(r))}" data-kind="${esc(kind || '')}">${esc(name)}</a>`
+    : `<span class="res-name" title="${esc(name)}">${esc(name)}</span>`;
+  const rowAttrs = url
+    ? ` data-preview="${esc(previewUrl)}" data-format="${esc(formatOf(r))}" data-kind="${esc(kind || '')}" title="クリックでプレビュー画面を開きます"`
+    : '';
+  /* 表示順：容量、更新日（スラッシュ表記）、プレビュー、ダウンロード
+     （伊藤さん指示 2026-12-16。スマホ2行表示でも同じ順序） */
+  return `<li class="res-item"${rowAttrs}>
     <span class="badge">${esc(formatOf(r))}</span>
-    <span class="res-info">${head}${desc}</span>
-    <span class="res-buttons">${buttons}</span>
+    <span class="res-info"><span class="res-name-wrap">${head}${freshMarkHtml(resourceTime(r), fmtDate(r.last_modified || r.created))}</span>${desc}</span>
     <span class="res-meta">${esc(meta)}</span>
+    <span class="res-buttons">${buttons}</span>
   </li>`;
 }
 
@@ -495,14 +709,14 @@ function resourceBaseKey(r) {
     .replace(/[\s　_\-・/／]+/g, '')
     .toLowerCase();
 }
-function renderResources(container, resources, datasetTitle) {
+function renderResources(container, resources, datasetTitle, dsKey, ds) {
   const resList = (list) => (parent) => {
     const ul = document.createElement('ul');
     ul.className = 'res-list';
     parent.appendChild(ul);
     renderLazy(ul, list, (r) => {
       const li = document.createElement('template');
-      li.innerHTML = resourceRow(r, datasetTitle);
+      li.innerHTML = resourceRow(r, datasetTitle, ds);
       return li.content.firstElementChild;
     });
   };
@@ -534,7 +748,8 @@ function renderResources(container, resources, datasetTitle) {
     if (byYear.size >= 2 && noYear.length < sorted.length / 2) {
       const years = [...byYear.entries()].sort((a, b) => a[0].localeCompare(b[0], 'ja', { numeric: true }));
       for (const [y, rs] of years) {
-        container.appendChild(collapsibleSection('catalog-subgroup', y, rs.length + '件', resList(rs)));
+        container.appendChild(collapsibleSection('catalog-subgroup', y, rs.length + '件', resList(rs),
+          (dsKey || datasetTitle) + '/year:' + y));
       }
       if (noYear.length) resList(noYear)(container);
       return;
@@ -543,28 +758,53 @@ function renderResources(container, resources, datasetTitle) {
   resList(sorted)(container);
 }
 
+/* 更新頻度（CKAN extras の frequency / 更新頻度。無ければ出さない） */
+function frequencyOf(ds) {
+  if (ds.frequency) return String(ds.frequency).trim();
+  for (const e of ds.extras || []) {
+    if (e.key === 'frequency' || e.key === '更新頻度') return String(e.value || '').trim();
+  }
+  return '';
+}
 function datasetCard(ds) {
   const resources = ds.resources || [];
   const formats = [...new Set(resources.map(formatOf))];
+  const key = datasetKey(ds);
+  const latestRes = (resources || []).reduce((a, r) =>
+    (resourceTime(r) > resourceTime(a || {}) ? r : a), null);
+  const updatedDate = (latestRes && resourceTime(latestRes))
+    ? fmtDate(latestRes.last_modified || latestRes.created)
+    : fmtDate(ds.metadata_modified);
   const meta = [
-    fmtDate(ds.metadata_modified) ? '更新 ' + fmtDate(ds.metadata_modified) : '',
+    updatedDate ? '更新 ' + updatedDate : '',
     'ファイル ' + resources.length + '件',
-    ds.license_title || '',
   ].filter(Boolean).join('｜');
   const notes = ds.notes ? `<p class="ds-notes">${esc(ds.notes)}</p>` : '';
+  /* ライセンス・更新頻度は詳細内に。メタデータに無いものは出さない */
+  const licUrl = safeUrl(ds.license_url);
+  const lic = ds.license_title
+    ? 'ライセンス：' + (licUrl
+      ? `<a href="${esc(licUrl)}" target="_blank" rel="noopener">${esc(ds.license_title)}</a>`
+      : esc(ds.license_title))
+    : '';
+  const freq = frequencyOf(ds) ? '更新頻度：' + esc(frequencyOf(ds)) : '';
+  const detailMeta = [lic, freq].filter(Boolean).join('｜');
   const official = CATALOG_DATASET_URL && ds.name
     ? `<p class="ds-official"><a href="${esc(CATALOG_DATASET_URL + encodeURIComponent(ds.name))}" target="_blank" rel="noopener">公式カタログで詳細を見る</a></p>`
     : '';
   const card = document.createElement('article');
   card.className = 'catalog-card';
+  card.dataset.key = key;
   card.innerHTML = `
     <button type="button" class="ds-head" aria-expanded="false">
       <span class="ds-title-text">${esc(ds.title || ds.name || '（名称なし）')}</span>
+      ${freshMarkOfDataset(ds)}
       <span class="ds-formats">${formats.map((f) => `<span class="badge">${esc(f)}</span>`).join('')}</span>
       <span class="ds-toggle" aria-hidden="true">▸</span>
     </button>
     <p class="ds-meta">${esc(meta)}</p>
     <div class="ds-body" hidden>
+      ${detailMeta ? `<p class="ds-detail-meta">${detailMeta}</p>` : ''}
       ${notes}
       <div class="res-formats"></div>
       ${official}
@@ -572,18 +812,27 @@ function datasetCard(ds) {
   const head = card.querySelector('.ds-head');
   const body = card.querySelector('.ds-body');
   let rendered = false;
-  head.addEventListener('click', () => {
-    const open = body.hidden;
+  const setOpen = (open) => {
     if (open && !rendered) {
       const box = card.querySelector('.res-formats');
-      if (resources.length) renderResources(box, resources, ds.title || ds.name || '');
+      if (resources.length) renderResources(box, resources, ds.title || ds.name || '', key, ds);
       else box.innerHTML = '<p class="ds-notes">ファイルがありません</p>';
       rendered = true;
     }
     body.hidden = !open;
     head.setAttribute('aria-expanded', String(open));
     card.classList.toggle('open', open);
+  };
+  card._setOpen = setOpen;
+  head.addEventListener('click', () => {
+    const open = body.hidden;
+    setOpen(open);
+    if (key) {
+      if (open) openDatasets.add(key); else openDatasets.delete(key);
+      syncUrl('push');
+    }
   });
+  if (key && openDatasets.has(key)) setOpen(true);
   return card;
 }
 
@@ -592,21 +841,26 @@ function sortDatasets(list) {
   const arr = [...list];
   if (sortEl.value === 'title') {
     arr.sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'ja'));
-  } else if (sortEl.value === 'resources') {
-    arr.sort((a, b) => (b.resources || []).length - (a.resources || []).length);
+  } else if (sortEl.value === 'title-desc') {
+    arr.sort((a, b) => String(b.title || '').localeCompare(String(a.title || ''), 'ja'));
+  } else if (sortEl.value === 'modified-asc') {
+    arr.sort((a, b) => String(a.metadata_modified || '').localeCompare(String(b.metadata_modified || '')));
   } else {
     arr.sort((a, b) => String(b.metadata_modified || '').localeCompare(String(a.metadata_modified || '')));
   }
   return arr;
 }
 
-/* 折りたたみセクション（分野・グループ・形式共通）。中身は初回展開時に描画 */
-function collapsibleSection(className, title, countText, renderBody) {
+/* 折りたたみセクション（分野・シリーズ・年共通）。中身は初回展開時に描画。
+   keyで開閉状態を保持し、再描画でも開いたままにする */
+function collapsibleSection(className, title, countText, renderBody, key, markHtml) {
   const section = document.createElement('section');
   section.className = className;
+  if (key) section.dataset.sectionKey = key;
   section.innerHTML = `
     <button type="button" class="sec-head" aria-expanded="false">
       <span class="sec-title">${esc(title)}</span>
+      ${markHtml || ''}
       <span class="sec-count">${esc(countText)}</span>
       <span class="ds-toggle" aria-hidden="true">▸</span>
     </button>
@@ -614,80 +868,203 @@ function collapsibleSection(className, title, countText, renderBody) {
   const head = section.querySelector('.sec-head');
   const body = section.querySelector('.sec-body');
   let rendered = false;
-  head.addEventListener('click', () => {
-    const open = body.hidden;
+  const setOpen = (open) => {
     if (open && !rendered) { renderBody(body); rendered = true; }
     body.hidden = !open;
     head.setAttribute('aria-expanded', String(open));
     section.classList.toggle('open', open);
-  });
+    if (key) { if (open) openSections.add(key); else openSections.delete(key); }
+  };
+  section._setOpen = setOpen;
+  head.addEventListener('click', () => setOpen(body.hidden));
+  if (key && openSections.has(key)) setOpen(true);
   return section;
 }
 
-function renderNodes(container, nodes) {
+function renderNodes(container, nodes, parentKey) {
   renderLazy(container, nodes, (node) => {
     if (node.series) {
       return collapsibleSection(
-        'catalog-series', node.series, node.datasets.length + '件',
-        (body) => renderLazy(body, sortDatasets(node.datasets), datasetCard));
+        'catalog-series', node.series,
+        `${node.datasets.length}件・ファイル${fileCountOf(node.datasets)}件`,
+        (body) => renderLazy(body, sortDatasets(node.datasets), datasetCard),
+        `${parentKey}/series:${node.series}`, freshMarkOfDatasets(node.datasets));
     }
     return datasetCard(node.datasets[0]);
   });
 }
 
 function renderHierarchy() {
-  const { fields, total, seriesCount } = buildHierarchy(allDatasets);
+  lastHierarchy = buildHierarchy(allDatasets);
+  const { fields, total, seriesCount, files } = lastHierarchy;
   listEl.innerHTML = '';
   moreBtn.hidden = true;
   const parts = [`${fields.length}分野`];
   if (seriesCount) parts.push(`シリーズ${seriesCount}組`);
+  parts.push(`ファイル${files}件`);
   countEl.textContent = `全 ${total} 件（${parts.join('、')}）`;
   for (const entry of fields) {
+    const key = 'field:' + entry.field;
     listEl.appendChild(collapsibleSection(
-      'catalog-field', entry.field, entry.count + '件',
-      (body) => renderNodes(body, entry.nodes)));
+      'catalog-field', entry.field, `${entry.count}件・ファイル${entry.files}件`,
+      (body) => renderNodes(body, entry.nodes, key), key,
+      freshMarkOfDatasets(entry.nodes.flatMap((n) => n.datasets))));
   }
 }
 
-function renderMore() {
-  const next = filtered.slice(shown, shown + PAGE_RENDER);
+function renderMore(count) {
+  const next = filtered.slice(shown, shown + (count || PAGE_RENDER));
   for (const ds of next) listEl.appendChild(datasetCard(ds));
   shown += next.length;
   moreBtn.hidden = shown >= filtered.length;
+  const files = fileCountOf(filtered);
   countEl.textContent = filtered.length === allDatasets.length
-    ? `全 ${allDatasets.length} 件（${shown} 件表示中）`
-    : `${filtered.length} 件（全 ${allDatasets.length} 件中、${shown} 件表示中）`;
+    ? `全 ${allDatasets.length} 件（ファイル${files}件、${shown} 件表示中）`
+    : `${filtered.length} 件（全 ${allDatasets.length} 件中、ファイル${files}件、${shown} 件表示中）`;
 }
 
-function applyFilter() {
-  const q = searchEl.value.trim().toLowerCase();
-  const fmt = formatEl.value;
-  // 検索・形式フィルタ中、または一覧表示指定時はフラット表示
-  if (!q && !fmt && (!viewEl || viewEl.value === 'hierarchy')) {
+const findCard = (key) => [...listEl.querySelectorAll('.catalog-card')]
+  .find((c) => c.dataset.key === key) || null;
+const findSection = (key) => [...listEl.querySelectorAll('[data-section-key]')]
+  .find((el) => el.dataset.sectionKey === key) || null;
+
+/* URLで指定された（開いた）データセットまで階層・遅延表示を開いて見せる */
+function revealDataset(key) {
+  const ds = allDatasets.find((d) => datasetKey(d) === key);
+  if (!ds) return false;
+  const flat = searchEl.value.trim() || selectedFormats.size || freshDays()
+    || (viewEl && viewEl.value === 'flat');
+  if (flat && !filtered.includes(ds)) return false; // 絞り込みで除外されている
+  let card = findCard(key);
+  if (!card && lastHierarchy && !searchEl.value.trim() && !selectedFormats.size
+      && !freshDays() && (!viewEl || viewEl.value === 'hierarchy')) {
+    for (const entry of lastHierarchy.fields) {
+      const node = entry.nodes.find((n) => n.datasets.includes(ds));
+      if (!node) continue;
+      const fieldSec = findSection('field:' + entry.field);
+      if (fieldSec && fieldSec.querySelector('.sec-body').hidden) fieldSec._setOpen(true);
+      if (node.series) {
+        const seriesSec = findSection(`field:${entry.field}/series:${node.series}`);
+        if (seriesSec && seriesSec.querySelector('.sec-body').hidden) seriesSec._setOpen(true);
+      }
+      break;
+    }
+    for (let i = 0; i < 500 && !card; i++) {
+      const more = [...listEl.querySelectorAll('.catalog-more')]
+        .find((b) => b.id !== 'catalogMore' && b.isConnected && !b.closest('[hidden]'));
+      if (!more) break;
+      more.click();
+      card = findCard(key);
+    }
+  }
+  while (!card && shown < filtered.length) {
+    renderMore();
+    card = findCard(key);
+  }
+  if (!card) return false;
+  if (card.querySelector('.ds-body').hidden) card._setOpen(true);
+  card.scrollIntoView({ block: 'start' });
+  return true;
+}
+
+function applyFilter(opts) {
+  const y = window.scrollY;
+  const words = normalizeSearch(searchEl.value.trim()).split(/\s+/).filter(Boolean);
+  // 検索・形式フィルタ・更新時期フィルタ中、または一覧表示指定時はフラット表示
+  const fDays = freshDays();
+  if (!words.length && !selectedFormats.size && !fDays && (!viewEl || viewEl.value === 'hierarchy')) {
     renderHierarchy();
-    return;
+  } else {
+    filtered = allDatasets.filter((ds) => {
+      const o = overrideOf(ds);
+      if (o && o.exclude) return false;
+      if (selectedFormats.size
+          && !(ds.resources || []).some((r) => selectedFormats.has(formatOf(r)))) return false;
+      if (fDays) {
+        const t = datasetLatestTime(ds);
+        if (!t || Date.now() - t > fDays * DAY_MS) return false;
+      }
+      if (!words.length) return true;
+      if (!ds._searchHay) {
+        ds._searchHay = normalizeSearch([ds.title, ds.notes,
+          ...(ds.tags || []).map((t) => t.name),
+          ...(ds.resources || []).map((r) => r.name)].join(' '));
+      }
+      return words.every((w) => ds._searchHay.includes(w));
+    });
+    filtered = sortDatasets(filtered);
+    shown = 0;
+    listEl.innerHTML = '';
+    if (!filtered.length) {
+      countEl.textContent = '該当するデータセットがありません';
+      moreBtn.hidden = true;
+    } else {
+      // 開いているデータセットが初期表示範囲に入るまで広げる（開閉が飛ばないように）
+      let initial = PAGE_RENDER;
+      filtered.forEach((ds, i) => {
+        if (openDatasets.has(datasetKey(ds))) initial = Math.max(initial, i + 1);
+      });
+      renderMore(initial);
+    }
   }
-  filtered = allDatasets.filter((ds) => {
-    const o = overrideOf(ds);
-    if (o && o.exclude) return false;
-    if (fmt && !(ds.resources || []).some((r) => formatOf(r) === fmt)) return false;
-    if (!q) return true;
-    const hay = [ds.title, ds.notes, ...(ds.tags || []).map((t) => t.name),
-      ...(ds.resources || []).map((r) => r.name)].join(' ').toLowerCase();
-    return q.split(/\s+/).every((w) => hay.includes(w));
+  // 再描画でスクロール位置が飛ばないように戻す
+  if (!opts || !opts.noScrollRestore) window.scrollTo(0, y);
+}
+
+/* 左バーのデータ形式フィルタ（複数選択チェックボックス＋件数。件数の多い順。
+   姫路市オープンデータカタログの左側フィルタ欄を参考） */
+function buildFormatOptions(fmtCount) {
+  if (!formatListEl) return;
+  formatListEl.innerHTML = '';
+  const clear = document.createElement('button');
+  clear.type = 'button';
+  clear.className = 'format-clear';
+  clear.textContent = '選択を解除';
+  clear.addEventListener('click', () => {
+    if (!selectedFormats.size) return;
+    selectedFormats.clear();
+    syncFormatUi();
+    applyFilter();
+    syncUrl('push');
   });
-  filtered = sortDatasets(filtered);
-  shown = 0;
-  listEl.innerHTML = '';
-  if (!filtered.length) {
-    countEl.textContent = '該当するデータセットがありません';
-    moreBtn.hidden = true;
-    return;
+  formatListEl.appendChild(clear);
+  for (const [f, n] of [...fmtCount.entries()].sort((a, b) => b[1] - a[1])) {
+    const label = document.createElement('label');
+    label.className = 'format-option';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.value = f;
+    cb.checked = selectedFormats.has(f);
+    cb.addEventListener('change', () => {
+      if (cb.checked) selectedFormats.add(f); else selectedFormats.delete(f);
+      syncFormatUi();
+      applyFilter();
+      syncUrl('push');
+    });
+    label.appendChild(cb);
+    const name = document.createElement('span');
+    name.className = 'format-name';
+    name.textContent = f;
+    label.appendChild(name);
+    const count = document.createElement('span');
+    count.className = 'format-count';
+    count.textContent = `${n}件`;
+    label.appendChild(count);
+    formatListEl.appendChild(label);
   }
-  renderMore();
+  // URLで指定された未知の形式は落とす
+  for (const f of [...selectedFormats]) if (!fmtCount.has(f)) selectedFormats.delete(f);
+  syncFormatUi();
 }
 
 async function init() {
+  /* スマホでは左バーを初期は折りたたみ、一覧を圧迫しない（形式選択中は開く） */
+  if (formatEl && window.matchMedia && window.matchMedia('(max-width: 760px)').matches) {
+    formatEl.open = false;
+  }
+  readUrlState();
+  if (formatEl && selectedFormats.size) formatEl.open = true;
+  countEl.textContent = '取得中… 0件';
   try {
     const all = [];
     for (let start = 0; ; start += API_PAGE_SIZE) {
@@ -698,6 +1075,7 @@ async function init() {
       const page = (json.result && json.result.results) || [];
       all.push(...page);
       const count = (json.result && json.result.count) || all.length;
+      countEl.textContent = `取得中… ${all.length}件` + (count > all.length ? `（全${count}件）` : '');
       if (!page.length || all.length >= count) break;
     }
     allDatasets = SITE.orgPrefix
@@ -707,25 +1085,95 @@ async function init() {
     countEl.textContent = 'データセット一覧を取得できませんでした。通信環境を確認して再読み込みしてください。';
     return;
   }
-  // 形式フィルタの選択肢（件数の多い順）
   const fmtCount = new Map();
   for (const ds of allDatasets) {
     for (const f of new Set((ds.resources || []).map(formatOf))) {
       fmtCount.set(f, (fmtCount.get(f) || 0) + 1);
     }
   }
-  for (const [f, n] of [...fmtCount.entries()].sort((a, b) => b[1] - a[1])) {
-    const opt = document.createElement('option');
-    opt.value = f;
-    opt.textContent = `${f}（${n}件）`;
-    formatEl.appendChild(opt);
-  }
-  applyFilter();
+  buildFormatOptions(fmtCount);
+  syncUrl('replace'); // 未知形式などを落としたURLに整える
+  applyFilter({ noScrollRestore: true });
+  const firstOpen = [...openDatasets][0];
+  if (firstOpen) revealDataset(firstOpen);
 }
 
-searchEl.addEventListener('input', applyFilter);
-formatEl.addEventListener('change', applyFilter);
-sortEl.addEventListener('change', applyFilter);
-if (viewEl) viewEl.addEventListener('change', applyFilter);
-moreBtn.addEventListener('click', renderMore);
+let searchUrlTimer = null;
+let searchGaTimer = null;
+searchEl.addEventListener('input', () => {
+  applyFilter();
+  clearTimeout(searchUrlTimer);
+  searchUrlTimer = setTimeout(() => syncUrl('replace'), 300);
+  clearTimeout(searchGaTimer);
+  searchGaTimer = setTimeout(() => {
+    if (searchEl.value.trim()) {
+      gaEvent('catalog_search', {
+        result_count: filtered.length,
+        format_count: selectedFormats.size,
+        fresh: freshEl ? freshEl.value : '',
+        sort: sortEl.value,
+      });
+    }
+  }, 800);
+});
+sortEl.addEventListener('change', () => { applyFilter(); syncUrl('push'); });
+if (freshEl) freshEl.addEventListener('change', () => { applyFilter(); syncUrl('push'); });
+if (viewEl) viewEl.addEventListener('change', () => { applyFilter(); syncUrl('push'); });
+moreBtn.addEventListener('click', () => renderMore());
+
+/* 戻る/進む：URLから状態を復元する */
+window.addEventListener('popstate', () => {
+  applyingUrl = true;
+  readUrlState();
+  applyingUrl = false;
+  applyFilter({ noScrollRestore: true });
+  const firstOpen = [...openDatasets][0];
+  if (firstOpen && !findCard(firstOpen)) revealDataset(firstOpen);
+  else {
+    const y = scrollByUrl.get(location.href);
+    if (y != null) window.scrollTo(0, y);
+  }
+});
+
+/* リソース行クリック＝プレビュー画面を開く（伊藤さん指示 2026-12-16。
+   ダウンロードは開始しない）。リソース名・プレビュー／ダウンロード
+   ボタンはリンク自体の動作に任せ、二重に開かない。
+   GA：ダウンロード／プレビュー（形式・自治体キーのみ） */
+listEl.addEventListener('click', (e) => {
+  const closest = (sel) => (e.target.closest ? e.target.closest(sel) : null);
+  const dl = closest('.res-download');
+  const pv = closest('.res-preview') || closest('a.res-name');
+  if (dl) { gaEvent('download', { format: dl.dataset.format || '' }); return; }
+  if (pv) {
+    gaEvent('preview_open', { format: pv.dataset.format || '', kind: pv.dataset.kind || '' });
+    return;
+  }
+  if (closest('a, button')) return;
+  const row = closest('.res-item[data-preview]');
+  if (!row) return;
+  // 文字選択中のクリックでは開かない
+  const sel = window.getSelection ? String(window.getSelection()) : '';
+  if (sel) return;
+  gaEvent('preview_open', { format: row.dataset.format || '', kind: row.dataset.kind || '' });
+  window.open(row.dataset.preview, '_blank', 'noopener');
+});
+
+/* Esc：開いたデータセット詳細を閉じる（左バーは常設のため対象外） */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const body = e.target.closest ? e.target.closest('.ds-body') : null;
+    if (body) {
+      const card = body.closest('.catalog-card');
+      if (card && card._setOpen) {
+        card._setOpen(false);
+        if (card.dataset.key) {
+          openDatasets.delete(card.dataset.key);
+          syncUrl('push');
+        }
+        card.querySelector('.ds-head').focus();
+      }
+    }
+  }
+});
+
 init();

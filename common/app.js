@@ -23,7 +23,7 @@ const CATALOG_DATASET_URL = SITE.catalogDatasetUrl;
 
 /* GeoJSON実URLを同一オリジンの中継URLに変換する（中継先は_worker.js側で
    許可ドメインに限定）。中継を使わないサイトでは実URLのまま。 */
-const proxyDataUrl = (url) => SITE.useProxy ? '/proxy/data?url=' + encodeURIComponent(url) : url;
+const proxyDataUrl = (url) => SITE.useProxy ? 'proxy/data?url=' + encodeURIComponent(url) : url;
 const PALETTE = ['#E69F00', '#56B4E9', '#009E73', '#0072B2', '#D55E00', '#CC79A7',
   '#7B3294', '#008837', '#A6D854', '#E78AC3', '#8DA0CB', '#FC8D62', '#66C2A5', '#B3B3B3'];
 const BIG_WARN = SITE.bigWarn || 5 * 1024 * 1024;    // このサイズ以上は確認ダイアログ
@@ -38,6 +38,51 @@ const fmtSize = (n) => {
   if (n >= 1024 * 1024) return (n / 1048576).toFixed(1) + ' MB';
   return Math.max(1, Math.round(n / 1024)) + ' KB';
 };
+/* 更新の新しさ表示（伊藤さん決定 2026-12-16。カタログページと共通仕様）:
+   色の点＝1週間以内:赤／1ヶ月以内:橙／1年以内:緑／それ以前:灰。
+   1ヶ月以内は「新着」バッジも付ける。判定はカタログAPIで取得した
+   リソースの更新日時（last_modified、無ければ created）。
+   データセットは表示対象リソースの最新更新で判定し、取れなければ
+   データセットの metadata_modified で代用する */
+const DAY_MS = 86400000;
+const parseTime = (v) => { const t = Date.parse(v || ''); return isNaN(t) ? 0 : t; };
+const resourceTime = (r) => parseTime((r || {}).last_modified || (r || {}).created);
+const FRESH_LABEL = { week: '1週間以内に更新', month: '1ヶ月以内に更新', year: '1年以内に更新', old: '1年以上前に更新' };
+const freshTier = (t) => {
+  if (!t) return null;
+  const age = (Date.now() - t) / DAY_MS;
+  if (age <= 7) return 'week';
+  if (age <= 30) return 'month';
+  if (age <= 365) return 'year';
+  return 'old';
+};
+const freshMarkHtml = (t, dateStr) => {
+  const tier = freshTier(t);
+  if (!tier) return '';
+  const label = `更新: ${dateStr || ''}（${FRESH_LABEL[tier]}）`;
+  const badge = (tier === 'week' || tier === 'month')
+    ? `<span class="badge ds-new" title="${esc(label)}">新着</span>` : '';
+  /* 点＋新着バッジは名称のすぐ右に置く（伊藤さん指示 2026-12-16） */
+  return `<span class="fresh-mark"><span class="fresh-dot fresh-${tier}" role="img" aria-label="${esc(label)}" title="${esc(label)}"></span>${badge}</span>`;
+};
+const freshMarkOfResource = (r) =>
+  freshMarkHtml(resourceTime(r), String((r || {}).last_modified || (r || {}).created || '').slice(0, 10));
+
+/* 自治体キー: 統合版はURLパス先頭（/<key>/）、個別版はhostname先頭から推定する */
+const SITE_KEYS = ['himeji', 'aioi', 'oita', 'minato', 'manazuru', 'chino',
+  'takamatsu', 'wakayama', 'sasebo', 'tamana'];
+function siteKey() {
+  const seg = location.pathname.split('/').filter(Boolean)[0] || '';
+  if (SITE_KEYS.includes(seg)) return seg;
+  return (location.hostname.split('.')[0] || '').split('-')[0];
+}
+/* GAイベント（gtag未読み込み・GAなしサイトでは何もしない） */
+function gaEvent(name, datasetName) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', name, { municipality: siteKey(), dataset_name: datasetName });
+  }
+}
+
 /* 目のマーク（表示／非表示）。インラインSVGで描く */
 const EYE_ON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
@@ -61,18 +106,28 @@ const basePhoto = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/seamlessphot
   { attribution: '地理院タイル（写真）', maxZoom: 18 });
 const baseOsm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   { attribution: '© OpenStreetMap contributors', maxZoom: 19 });
-baseStd.addTo(map);
+const BASEMAPS = { std: baseStd, pale: basePale, photo: basePhoto, osm: baseOsm };
+/* 標準背景は淡色地図（伊藤さん決定 2026-12-16）。共有URLに背景指定（b=）があればそちらを優先 */
+let currentBase = 'pale';
+try {
+  const b = new URLSearchParams(location.hash.replace(/^#/, '')).get('b');
+  if (b && BASEMAPS[b]) currentBase = b;
+} catch (e) { /* ハッシュ不正時は淡色 */ }
+BASEMAPS[currentBase].addTo(map);
 L.control.layers(
   { '地理院タイル（標準）': baseStd, '地理院タイル（淡色）': basePale, '地理院タイル（写真）': basePhoto, 'OpenStreetMap': baseOsm },
   null, { position: 'topright' }).addTo(map);
+map.on('baselayerchange', (e) => {
+  const hit = Object.entries(BASEMAPS).find(([, layer]) => layer === e.layer);
+  if (hit) { currentBase = hit[0]; syncHash(); }
+});
 L.control.scale({ imperial: false }).addTo(map);
 
 const LocateControl = L.Control.extend({
   options: { position: 'topright' },
   onAdd() {
-    const btn = L.DomUtil.create('button', 'leaflet-bar leaflet-control');
+    const btn = L.DomUtil.create('button', 'leaflet-bar leaflet-control locate-btn');
     btn.textContent = '現在地';
-    btn.style.cssText = 'background:#fff;border:0;padding:8px 10px;cursor:pointer;font-size:13px;min-height:44px;';
     btn.title = '現在地を表示';
     L.DomEvent.on(btn, 'click', (e) => {
       L.DomEvent.stop(e);
@@ -86,7 +141,7 @@ map.on('locationfound', (e) => {
   L.circleMarker(e.latlng, { radius: 7, color: '#1f5fa8', fillColor: '#4a90d9', fillOpacity: 0.9 })
     .addTo(map).bindPopup('現在地').openPopup();
 });
-map.on('locationerror', () => alert('現在地を取得できませんでした'));
+map.on('locationerror', () => showStatus('現在地を取得できませんでした', true, 4000));
 
 /* ---------- 状態 ---------- */
 const datasets = new Map();   // title -> {meta, cfg}
@@ -97,11 +152,11 @@ const keyOf = (title, resId) => title + '::' + resId;
 
 const statusEl = document.getElementById('loadStatus');
 let statusTimer = null;
-function showStatus(msg, autoHide) {
+function showStatus(msg, autoHide, duration) {
   statusEl.hidden = !msg;
   if (msg) statusEl.textContent = msg;
   clearTimeout(statusTimer);
-  if (msg && autoHide) statusTimer = setTimeout(() => { statusEl.hidden = true; }, 2500);
+  if (msg && autoHide) statusTimer = setTimeout(() => { statusEl.hidden = true; }, duration || 2500);
 }
 
 /* ---------- ポップアップ ---------- */
@@ -110,7 +165,7 @@ function popupHtml(props, labelField, hideFields) {
   const titleField = fields.find((f) => props[f]);
   const title = titleField ? props[titleField] : '';
   let html = title ? `<div class="popup-title">${esc(title)}</div>` : '';
-  html += '<table class="popup-table">';
+  html += '<div class="popup-scroll"><table class="popup-table">';
   for (const [k, v] of Object.entries(props)) {
     if (v === null || v === undefined || v === '') continue;
     if (hideFields && hideFields.includes(k)) continue;  // configのpopupHide指定属性は表示しない
@@ -119,7 +174,7 @@ function popupHtml(props, labelField, hideFields) {
       ? `<a href="${esc(val)}" target="_blank" rel="noopener">${esc(val)}</a>` : esc(val);
     html += `<tr><th>${esc(k)}</th><td>${cell}</td></tr>`;
   }
-  return html + '</table>';
+  return html + '</table></div>';
 }
 
 /* ---------- レイヤー構築 ---------- */
@@ -147,8 +202,48 @@ function validGeometry(geo) {
   return validCoord(firstCoord(geo.coordinates));
 }
 
-/* filter: null=全件 / Set=そのカテゴリ値だけ表示。catMapは絞り込み前から引き継いで色を固定する */
-function buildLayer(title, resName, gj, filter, prevCatMap) {
+/* 数値として読める値か（カンマ区切り文字列も可）。読めなければNaN */
+function numValue(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : NaN;
+  if (typeof v !== 'string') return NaN;
+  const t = v.trim().replace(/,/g, '');
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN;
+}
+/* 数値範囲で絞り込める属性を検出する（数値率が高く値に幅があるもの、上限4件） */
+function detectNumFields(gj, catField) {
+  const stats = new Map();
+  const feats = (gj.features || []).slice(0, 2000);
+  for (const f of feats) {
+    for (const [k, v] of Object.entries(f.properties || {})) {
+      if (k === catField || /^(id|code)$|コード|緯度|経度|(^|_)(lat|lng|lon|latitude|longitude)($|_)/i.test(k)) continue;
+      if (v === null || v === undefined || v === '') continue;
+      let st = stats.get(k);
+      if (!st) { st = { total: 0, num: 0, vals: new Set() }; stats.set(k, st); }
+      st.total++;
+      const n = numValue(v);
+      if (isFinite(n)) { st.num++; if (st.vals.size < 3) st.vals.add(n); }
+    }
+  }
+  return [...stats.entries()]
+    .filter(([, st]) => st.total >= 2 && st.num / st.total >= 0.8 && st.vals.size >= 2)
+    .map(([k]) => k).slice(0, 4);
+}
+function passNumFilters(props, numFilters) {
+  if (!numFilters) return true;
+  for (const [field, range] of Object.entries(numFilters)) {
+    if (range.min === null && range.max === null) continue;
+    const n = numValue((props || {})[field]);
+    if (!isFinite(n)) return false;
+    if (range.min !== null && n < range.min) return false;
+    if (range.max !== null && n > range.max) return false;
+  }
+  return true;
+}
+
+/* filter: null=全件 / Set=そのカテゴリ値だけ表示。numFiltersは数値範囲（AND）。
+   paneName指定時は専用Paneに入れて重なり順を制御する。
+   catMapは絞り込み前から引き継いで色を固定する */
+function buildLayer(title, resName, gj, filter, prevCatMap, numFilters, paneName) {
   const cfg = (window.DATASET_CONFIG || {})[title] || {};
   const catField = (cfg.resourceCategory && cfg.resourceCategory[resName]) || cfg.category || null;
   const labelField = cfg.label || null;
@@ -163,8 +258,13 @@ function buildLayer(title, resName, gj, filter, prevCatMap) {
     if (gt && gt.includes('Polygon')) return { color, weight: 1, fillColor: color, fillOpacity: 0.45 };
     return { color, weight: 2 };
   };
+  // スマホでは属性ボックスが大きく表示されすぎないよう画面幅80%・高さ40dvh以下に制限
   const popupFn = (feature, layer) =>
-    layer.bindPopup(popupHtml(feature.properties || {}, labelField, cfg.popupHide), { maxWidth: 340 });
+    layer.bindPopup(popupHtml(feature.properties || {}, labelField, cfg.popupHide),
+      window.innerWidth <= 768
+        ? { maxWidth: Math.floor(window.innerWidth * 0.8),
+            maxHeight: Math.floor(window.innerHeight * 0.4) }
+        : { maxWidth: 340, maxHeight: Math.floor(window.innerHeight * 0.55) });
 
   const group = L.layerGroup();
   const allFeats = gj.features || [];
@@ -178,6 +278,7 @@ function buildLayer(title, resName, gj, filter, prevCatMap) {
   if (filter && catField) {
     feats = feats.filter((f) => filter.has(String((f.properties || {})[catField] ?? 'その他')));
   }
+  if (numFilters) feats = feats.filter((f) => passNumFilters(f.properties, numFilters));
   const isPt = (f) => ['Point', 'MultiPoint'].includes(f.geometry.type);
   const points = feats.filter(isPt);
   const others = feats.filter((f) => !isPt(f));
@@ -185,10 +286,10 @@ function buildLayer(title, resName, gj, filter, prevCatMap) {
   if (others.length) {
     group.addLayer(L.geoJSON(
       { type: 'FeatureCollection', features: others },
-      { style: styleFn, onEachFeature: popupFn }));
+      { style: styleFn, onEachFeature: popupFn, pane: paneName }));
   }
   if (points.length) {
-    const cluster = L.markerClusterGroup({ maxClusterRadius: 50 });
+    const cluster = L.markerClusterGroup({ maxClusterRadius: 50, clusterPane: paneName });
     cluster.addLayer(L.geoJSON(
       { type: 'FeatureCollection', features: points },
       {
@@ -198,7 +299,7 @@ function buildLayer(title, resName, gj, filter, prevCatMap) {
             html: `<span class="dot" style="background:${colorOf(feature.properties)}"></span>`,
             iconSize: [14, 14], iconAnchor: [7, 7]
           });
-          return L.marker(latlng, { icon });
+          return L.marker(latlng, { icon, pane: paneName });
         },
         onEachFeature: popupFn
       }));
@@ -272,11 +373,34 @@ function syncCardStates() {
     btn.title = on ? '非表示にする' : 'レイヤに追加して表示する';
   });
 }
+/* 重なり順: activeの並び順（下→上）をPaneのzIndexに反映する */
+let paneSeq = 0;
+function applyLayerOrder() {
+  let i = 0;
+  for (const cur of active.values()) {
+    const pane = cur.pane && map.getPane(cur.pane);
+    if (pane) pane.style.zIndex = String(410 + i * 2);
+    i++;
+  }
+}
+/* レイヤ欄の上下ボタン: dir=+1で前面へ、-1で背面へ。URLのl=順序にも反映される */
+function moveLayer(key, dir) {
+  const entries = [...active.entries()];
+  const idx = entries.findIndex(([k]) => k === key);
+  const to = idx + dir;
+  if (idx < 0 || to < 0 || to >= entries.length) return;
+  [entries[idx], entries[to]] = [entries[to], entries[idx]];
+  active.clear();
+  for (const [k, v] of entries) active.set(k, v);
+  applyLayerOrder();
+  renderLayers(); renderChips(); syncHash();
+}
 function setLayerVisible(key, visible) {
   const cur = active.get(key);
   if (!cur || cur.visible === visible) return;
   cur.visible = visible;
-  if (visible) cur.group.addTo(map); else map.removeLayer(cur.group);
+  if (visible) { cur.group.addTo(map); applyLayerOrder(); gaEvent('layer_show', cur.title); }
+  else map.removeLayer(cur.group);
   syncCardStates();
   renderLayers(); renderChips(); syncHash();
 }
@@ -309,9 +433,15 @@ async function toggleLayer(title, resName, opts, toggleBtn) {
       }
       dataCache.set(key, gj);
     }
-    const { group, catMap, catField, shown, total, excluded } = buildLayer(title, resName, gj, null, null);
+    const pane = 'layerPane' + (++paneSeq);
+    if (!map.getPane(pane)) map.createPane(pane);
+    const { group, catMap, catField, shown, total, excluded } = buildLayer(title, resName, gj, null, null, null, pane);
     group.addTo(map);
-    active.set(key, { group, title, resName, catMap, catField, gj, filter: null, opacity: 1, shown, total, excluded, visible: true });
+    active.set(key, { group, title, resName, catMap, catField, gj, filter: null,
+      numFilters: {}, numFields: detectNumFields(gj, catField), pane,
+      opacity: 1, shown, total, excluded, visible: true });
+    applyLayerOrder();
+    gaEvent('layer_show', title);
     showStatus('');
   } catch (err) {
     showStatus('');
@@ -340,6 +470,21 @@ function setOpacity(key, value) {
   applyOpacity(cur);
 }
 
+/* 絞り込み（区分＋数値範囲、AND）を反映してレイヤーを作り直す */
+function rebuildLayer(cur) {
+  if (cur.visible) map.removeLayer(cur.group);
+  const built = buildLayer(cur.title, cur.resName, cur.gj, cur.filter, cur.catMap, cur.numFilters, cur.pane);
+  cur.group = built.group;
+  cur.shown = built.shown;
+  if (cur.visible) cur.group.addTo(map);
+  applyOpacity(cur);
+  applyLayerOrder();
+  renderLayers();
+}
+function hasNumFilter(cur) {
+  return Object.values(cur.numFilters || {}).some((r) => r.min !== null || r.max !== null);
+}
+
 /* 属性絞り込み: レイヤの値をクリックでその区分だけ表示（複数選択可、全解除で全件） */
 function toggleCatFilter(key, value) {
   const cur = active.get(key);
@@ -347,13 +492,18 @@ function toggleCatFilter(key, value) {
   const filter = cur.filter ? new Set(cur.filter) : new Set();
   if (filter.has(value)) filter.delete(value); else filter.add(value);
   cur.filter = filter.size ? filter : null;
-  if (cur.visible) map.removeLayer(cur.group);
-  const built = buildLayer(cur.title, cur.resName, cur.gj, cur.filter, cur.catMap);
-  cur.group = built.group;
-  cur.shown = built.shown;
-  if (cur.visible) cur.group.addTo(map);
-  applyOpacity(cur);
-  renderLayers();
+  rebuildLayer(cur);
+}
+/* 数値範囲の絞り込み（最小／最大、空欄は無制限） */
+function setNumFilter(key, field, bound, raw) {
+  const cur = active.get(key);
+  if (!cur) return;
+  const range = cur.numFilters[field] || { min: null, max: null };
+  const n = raw === '' ? null : Number(raw);
+  range[bound] = (n === null || isFinite(n)) ? n : null;
+  if (range.min === null && range.max === null) delete cur.numFilters[field];
+  else cur.numFilters[field] = range;
+  rebuildLayer(cur);
 }
 
 /* レイヤーを完全に削除する（レイヤ・チップから消え、カードのハイライトも外れる） */
@@ -377,6 +527,15 @@ function renderChips() {
     const chip = document.createElement('span');
     chip.className = 'chip';
     const label = cur.title === cur.resName ? cur.title : `${cur.title}／${cur.resName}`;
+    const swatch = document.createElement('span');
+    swatch.className = 'chip-swatch';
+    swatch.setAttribute('aria-hidden', 'true');
+    const chipColors = cur.catMap && cur.catMap.size ? [...cur.catMap.values()].slice(0, 4)
+      : [((window.DATASET_CONFIG || {})[cur.title] || {}).baseColor || '#0072B2'];
+    swatch.style.background = chipColors.length > 1
+      ? `linear-gradient(90deg, ${chipColors.map((c, i) =>
+          `${c} ${i * 100 / chipColors.length}%, ${c} ${(i + 1) * 100 / chipColors.length}%`).join(', ')})`
+      : chipColors[0];
     const nameBtn = document.createElement('button');
     nameBtn.type = 'button';
     nameBtn.className = 'chip-name';
@@ -393,7 +552,7 @@ function renderChips() {
     xBtn.title = 'このレイヤーを削除';
     xBtn.setAttribute('aria-label', `${label}を削除`);
     xBtn.addEventListener('click', () => removeLayerByKey(key));
-    chip.append(nameBtn, xBtn);
+    chip.append(swatch, nameBtn, xBtn);
     chipBar.appendChild(chip);
   }
   const allOff = document.createElement('button');
@@ -417,13 +576,15 @@ function renderLayers() {
     return;
   }
   layerListEl.innerHTML = '';
-  for (const [key, cur] of active) {
+  // レイヤ欄は前面（上）にあるものから並べる。active自体は下→上の順
+  const ordered = [...active.entries()].reverse();
+  ordered.forEach(([key, cur], pos) => {
     const box = document.createElement('div');
     box.className = 'layer-item' + (cur.visible ? '' : ' layer-hidden');
     const label = cur.title === cur.resName ? cur.title : `${cur.title}／${cur.resName}`;
     const total = cur.total ?? (cur.gj.features || []).length;
     const validTotal = total - (cur.excluded || 0);
-    const countNote = (!cur.visible ? '非表示中／' : '') + (cur.filter
+    const countNote = (!cur.visible ? '非表示中／' : '') + ((cur.filter || hasNumFilter(cur))
       ? `${cur.shown}件を表示中（${SITE.excludeInvalidCoords === false ? '全' : '表示可能'}${validTotal}件）`
       : `${validTotal}件`) +
       (cur.excluded ? `／座標なし・不正${cur.excluded}件は表示対象外` : '');
@@ -436,19 +597,36 @@ function renderLayers() {
           return `<button type="button" class="cat-row${selected ? ' selected' : ''}${dimmed ? ' dimmed' : ''}" data-cat="${esc(name)}" aria-pressed="${!!selected}">
             <span class="swatch dot" style="background:${esc(color)}"></span>${esc(name)}</button>`;
         }).join('') +
-        (cur.filter ? '<button type="button" class="cat-clear">絞り込みを解除（全件表示）</button>' : '');
+        ((cur.filter || hasNumFilter(cur)) ? '<button type="button" class="cat-clear">絞り込みを解除（全件表示）</button>' : '');
     } else {
       const cfg = (window.DATASET_CONFIG || {})[cur.title] || {};
-      cats = `<div class="cat-row"><span class="swatch dot" style="background:${esc(cfg.baseColor || '#0072B2')}"></span>${esc(cur.resName)}</div>`;
+      cats = `<div class="cat-row"><span class="swatch dot" style="background:${esc(cfg.baseColor || '#0072B2')}"></span>${esc(cur.resName)}</div>` +
+        (hasNumFilter(cur) ? '<button type="button" class="cat-clear">絞り込みを解除（全件表示）</button>' : '');
+    }
+    // 数値属性の範囲絞り込み（区分フィルタとAND）
+    let numRows = '';
+    if (cur.numFields && cur.numFields.length) {
+      numRows = cur.numFields.map((field) => {
+        const r = cur.numFilters[field] || { min: null, max: null };
+        return `<div class="num-filter"><span class="num-field">${esc(field)}</span>` +
+          `<input type="number" inputmode="decimal" data-num-field="${esc(field)}" data-bound="min" ` +
+          `placeholder="最小" aria-label="${esc(field)}の最小値" value="${r.min === null ? '' : r.min}">` +
+          `<span aria-hidden="true">〜</span>` +
+          `<input type="number" inputmode="decimal" data-num-field="${esc(field)}" data-bound="max" ` +
+          `placeholder="最大" aria-label="${esc(field)}の最大値" value="${r.max === null ? '' : r.max}"></div>`;
+      }).join('');
     }
     box.innerHTML = `
       <div class="layer-head">
       <button type="button" class="eye-toggle layer-eye"></button>
       <span class="layer-name">${esc(label)}</span>
+      <button type="button" class="layer-move" data-dir="1" title="前面へ移動" aria-label="${esc(label)}を前面へ移動" ${pos === 0 ? 'disabled' : ''}>↑</button>
+      <button type="button" class="layer-move" data-dir="-1" title="背面へ移動" aria-label="${esc(label)}を背面へ移動" ${pos === ordered.length - 1 ? 'disabled' : ''}>↓</button>
       <button type="button" class="layer-remove">削除</button></div>
       <p class="layer-count">${esc(countNote)}</p>
       ${cats}
-      <label style="font-size:12px;color:#666">透過度<input type="range" min="0.1" max="1" step="0.05" value="${cur.opacity}"></label>`;
+      ${numRows}
+      <label class="opacity-label">透過度<input type="range" min="0.1" max="1" step="0.05" value="${cur.opacity}"></label>`;
     const layerEye = box.querySelector('.layer-eye');
     setEyeState(layerEye, cur.visible, label);
     layerEye.addEventListener('click', () => setLayerVisible(key, !cur.visible));
@@ -456,18 +634,22 @@ function renderLayers() {
     box.querySelectorAll('.cat-row[data-cat]').forEach((btn) => {
       btn.addEventListener('click', () => toggleCatFilter(key, btn.dataset.cat));
     });
+    box.querySelectorAll('.layer-move').forEach((btn) => {
+      btn.addEventListener('click', () => moveLayer(key, Number(btn.dataset.dir)));
+    });
+    box.querySelectorAll('input[data-num-field]').forEach((input) => {
+      input.addEventListener('change', () =>
+        setNumFilter(key, input.dataset.numField, input.dataset.bound, input.value.trim()));
+    });
     const clearBtn = box.querySelector('.cat-clear');
     if (clearBtn) clearBtn.addEventListener('click', () => {
       cur.filter = null;
-      if (cur.visible) map.removeLayer(cur.group);
-      const built = buildLayer(cur.title, cur.resName, cur.gj, null, cur.catMap);
-      cur.group = built.group; cur.shown = built.shown;
-      if (cur.visible) cur.group.addTo(map);
-      applyOpacity(cur); renderLayers();
+      cur.numFilters = {};
+      rebuildLayer(cur);
     });
     box.querySelector('input[type="range"]').addEventListener('input', (e) => setOpacity(key, parseFloat(e.target.value)));
     layerListEl.appendChild(box);
-  }
+  });
 }
 
 /* ---------- URL共有（ハッシュ） ---------- */
@@ -476,7 +658,7 @@ function syncHash() {
   const layers = [...active.entries()].filter(([, cur]) => cur.visible)
     .map(([key]) => encodeURIComponent(key)).join(',');
   try {
-    history.replaceState(null, '', `#m=${c.lat.toFixed(5)},${c.lng.toFixed(5)},${z}&l=${layers}`);
+    history.replaceState(null, '', `#m=${c.lat.toFixed(5)},${c.lng.toFixed(5)},${z}&l=${layers}&b=${currentBase}`);
   } catch (e) { /* ローカルファイル（file://）ではURLを書き換えられないため無視 */ }
 }
 map.on('moveend', syncHash);
@@ -497,7 +679,14 @@ function datasetCard(ds) {
   card.className = 'dataset-card';
   card.dataset.title = meta.title;
   const resources = cfg.resources || [];
-  const updated = (meta.metadata_modified || '').slice(0, 10);
+  const latestRes = resources.reduce((a, r) =>
+    (resourceTime(r) > resourceTime(a) ? r : a), null);
+  const updated = (latestRes && resourceTime(latestRes))
+    ? String(latestRes.last_modified || latestRes.created).slice(0, 10)
+    : (meta.metadata_modified || '').slice(0, 10);
+  const freshMark = (latestRes && resourceTime(latestRes))
+    ? freshMarkOfResource(latestRes)
+    : freshMarkHtml(parseTime(meta.metadata_modified), updated);
   const org = (meta.organization && meta.organization.title) || SITE.orgName || '';
   // 名前の左の「表示」ボタン（またはタイトルクリック）でレイヤに追加／表示切替する。
   // 目のマークはレイヤ欄だけに置くため、一覧には付けない。
@@ -508,11 +697,11 @@ function datasetCard(ds) {
     `<button type="button" class="ds-show" ${toggleAttrs(r, resName)} aria-pressed="false" aria-label="${esc(resName)}を表示する" title="レイヤに追加して表示する">表示</button>`;
   let head = '';
   if (resources.length === 1) {
-    head = `<div class="ds-title">${showBtn(resources[0], meta.title)}${toggleBtn(resources[0], meta.title, esc(meta.title))}<span class="badge ds-state" hidden>表示中</span></div>`;
+    head = `<div class="ds-title">${showBtn(resources[0], meta.title)}${toggleBtn(resources[0], meta.title, esc(meta.title))}${freshMark}<span class="badge ds-state" hidden>表示中</span></div>`;
   } else {
-    head = `<div class="ds-title ds-title-multi"><span>${esc(meta.title)}<span class="badge">${resources.length}ファイル</span></span><span class="badge ds-state" hidden>表示中</span></div>
+    head = `<div class="ds-title ds-title-multi"><span>${esc(meta.title)}<span class="badge">${resources.length}ファイル</span></span>${freshMark}<span class="badge ds-state" hidden>表示中</span></div>
       <div class="resource-list">${resources.map(r =>
-        `<div class="resource-item">${showBtn(r, r.name)}${toggleBtn(r, r.name, esc(r.name))}<span class="rsize">${fmtSize(r.size)}</span></div>`
+        `<div class="resource-item">${showBtn(r, r.name)}${toggleBtn(r, r.name, esc(r.name))}${freshMarkOfResource(r)}<span class="rsize">${fmtSize(r.size)}</span></div>`
       ).join('')}</div>`;
   }
   card.innerHTML = `${head}
@@ -572,6 +761,7 @@ function featuresForDownload(gj, cur) {
     if (cur.filter && cur.catField) {
       feats = feats.filter((f) => cur.filter.has(String((f.properties || {})[cur.catField] ?? 'その他')));
     }
+    feats = feats.filter((f) => passNumFilters(f.properties, cur.numFilters));
   }
   return feats;
 }
@@ -616,6 +806,7 @@ async function downloadMapDataset(ds, btn) {
   const fc = { type: 'FeatureCollection', features };
   const filename = title.replace(/[\\/:*?"<>|]/g, '_') + '.geojson';
   saveBlob(new Blob([JSON.stringify(fc)], { type: 'application/geo+json' }), filename);
+  gaEvent('download', title);
   showStatus(`「${title}」をダウンロードしました（${features.length}件）`, true);
 }
 
@@ -635,6 +826,10 @@ async function downloadDataset(ds, btn) {
 }
 
 /* ---------- 検索（グループ横断） ---------- */
+let setSheetStage = null; // ボトムシート側で実体を入れる
+document.getElementById('searchBox').addEventListener('focus', () => {
+  if (setSheetStage && window.matchMedia('(max-width: 768px)').matches) setSheetStage('full');
+});
 document.getElementById('searchBox').addEventListener('input', (e) => {
   const q = e.target.value.trim();
   document.querySelectorAll('.group-block').forEach((group) => {
@@ -673,7 +868,7 @@ function resolveFreshResources(meta, cfg) {
         String(x.last_modified || x.created || '').localeCompare(String(y.last_modified || y.created || ''))).pop();
       const base = (cfg.resources || [])[0] || {};
       // カタログのsizeは実バイト数でない場合があるため使わない。最新版のサイズは不明として0にする
-      return { ...cfg, resources: [{ ...base, id: latest.id, name: latest.name, url: proxyDataUrl(latest.url), size: 0 }] };
+      return { ...cfg, resources: [{ ...base, id: latest.id, name: latest.name, url: proxyDataUrl(latest.url), size: 0, last_modified: latest.last_modified, created: latest.created }] };
     }
   }
   const resources = (cfg.resources || []).map((r) => {
@@ -683,7 +878,7 @@ function resolveFreshResources(meta, cfg) {
     if (!hit) return { ...r, url: proxyDataUrl(r.url) };
     // サイトによってはカタログのsizeが実バイト数でないため、実測した設定値を維持する
     const size = SITE.keepConfigSize ? r.size : (hit.size ?? r.size);
-    return { ...r, id: hit.id || r.id, url: proxyDataUrl(hit.url || r.url), size };
+    return { ...r, id: hit.id || r.id, url: proxyDataUrl(hit.url || r.url), size, last_modified: hit.last_modified, created: hit.created };
   });
   return { ...cfg, resources };
 }
@@ -758,11 +953,38 @@ for (const { btn, panel } of tabBtns) {
 
 /* ---------- このサイトについて ---------- */
 const modal = document.getElementById('aboutModal');
-document.getElementById('aboutBtn').addEventListener('click', () => { modal.hidden = false; });
-document.getElementById('aboutClose').addEventListener('click', () => { modal.hidden = true; });
-modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) modal.hidden = true; });
-modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
+let modalReturnFocus = null;
+function openModal() {
+  modalReturnFocus = document.activeElement;
+  modal.hidden = false;
+  document.getElementById('aboutClose').focus();
+}
+function closeModal() {
+  modal.hidden = true;
+  if (modalReturnFocus && modalReturnFocus.focus) modalReturnFocus.focus();
+  modalReturnFocus = null;
+}
+document.getElementById('aboutBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  openModal();
+});
+// カタログ／プレビューの出典欄リンク（index.html#about）から来たら開く
+if (location.hash === '#about') openModal();
+document.getElementById('aboutClose').addEventListener('click', closeModal);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', (e) => {
+  if (modal.hidden) return;
+  if (e.key === 'Escape') { closeModal(); return; }
+  if (e.key !== 'Tab') return;
+  // フォーカストラップ: モーダル内のフォーカス可能要素で循環させる
+  const focusables = [...modal.querySelectorAll('a[href], button:not([disabled])')]
+    .filter((el) => el.getClientRects().length);
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 
 /* ---------- スマホ: ボトムシートの開閉（全開／半分／収納） ---------- */
 (function () {
@@ -775,7 +997,7 @@ modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = 
   let lastOpen = 'half'; // 収納から戻るときの高さ
 
   function stageHeightPx(s) {
-    if (s === 'stowed') return 64;
+    if (s === 'stowed') return 76;
     if (s === 'full') return window.innerHeight * 0.78;
     return window.innerHeight * 0.30;
   }
@@ -793,6 +1015,12 @@ modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = 
     refreshMapSoon();
   }
   setStage('half');
+  setSheetStage = setStage;
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (map.invalidateSize) map.invalidateSize(); }, 200);
+  });
 
   // ハンドルのタップ: 収納⇔開く（ドラッグ後のクリックは無視）
   let suppressClick = false;

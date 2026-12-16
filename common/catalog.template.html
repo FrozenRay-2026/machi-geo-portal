@@ -5,7 +5,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f5fa8">
 <title>{{orgName}}データカタログ｜{{title}}</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="{{catalogUrl}}">
+<link rel="preconnect" href="https://data.bodik.jp">
+<link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="catalog.css">{{gaTag}}
 </head>
@@ -19,12 +25,23 @@
 </header>
 
 <main class="catalog-main">
-  <p class="catalog-lead">{{orgName}}が公開しているオープンデータの全データセット一覧です。公式カタログ（<a href="{{catalogUrl}}" target="_blank" rel="noopener">{{catalogName}}</a>）をリアルタイムで参照しているので、常に最新の内容が表示されます。分野・シリーズを開いていくとデータセットにたどり着き、データセット名を押すとCSV・PDFなどのファイル一覧が開き、各ファイルは「ダウンロード」でき、プレビュー可能な形式は「プレビュー」で中身を確認できます。キーワードで探すと、階層を解いて該当分だけが表示されます。ファイルは公開先から直接開きます（このサイトでは複製・保存していません）。</p>
+  <p class="catalog-lead">{{orgName}}が公開しているオープンデータの全データセット一覧です。公式カタログ（<a href="{{catalogUrl}}" target="_blank" rel="noopener">{{catalogName}}</a>）をリアルタイムで参照しているので、常に最新の内容が表示されます。</p>
 
+  <div class="catalog-layout">
+  <aside class="catalog-sidebar">
+    <details id="catalogFormat" class="format-filter" open>
+      <summary aria-label="データ形式で絞り込み">データ形式<span id="catalogFormatLabel" class="format-selected"></span></summary>
+      <div id="catalogFormatList" class="format-list" role="group" aria-label="データ形式（複数選択可）"></div>
+    </details>
+  </aside>
+  <div class="catalog-content">
   <div class="catalog-tools">
     <input id="catalogSearch" type="search" placeholder="キーワードで探す（例：{{searchExamples}}）" aria-label="データセット検索">
-    <select id="catalogFormat" aria-label="ファイル形式で絞り込み">
-      <option value="">すべての形式</option>
+    <select id="catalogFresh" aria-label="更新時期で絞り込み">
+      <option value="">更新時期：指定なし</option>
+      <option value="month">1ヶ月以内に更新</option>
+      <option value="year">1年以内に更新</option>
+      <option value="3year">3年以内に更新</option>
     </select>
     <select id="catalogView" aria-label="表示方法">
       <option value="hierarchy">階層表示</option>
@@ -32,14 +49,18 @@
     </select>
     <select id="catalogSort" aria-label="並び順">
       <option value="modified">更新日の新しい順</option>
-      <option value="title">名前順</option>
-      <option value="resources">ファイル数の多い順</option>
+      <option value="modified-asc">更新日の古い順</option>
+      <option value="title">名前の昇順</option>
+      <option value="title-desc">名前の降順</option>
     </select>
   </div>
+  <p class="fresh-legend">更新の新しさ（色の点）：<span class="fresh-dot fresh-week" aria-hidden="true"></span>1週間以内<span class="fresh-dot fresh-month" aria-hidden="true"></span>1ヶ月以内<span class="fresh-dot fresh-year" aria-hidden="true"></span>1年以内<span class="fresh-dot fresh-old" aria-hidden="true"></span>それ以前。「新着」は1ヶ月以内に更新されたものです。</p>
   <p id="catalogCount" class="catalog-count" role="status">データセット一覧を読み込み中…</p>
   <div id="catalogList" class="catalog-list"></div>
   <button id="catalogMore" type="button" class="catalog-more" hidden>もっと見る</button>
   <noscript><p>一覧の表示にはJavaScriptが必要です。公式カタログ（<a href="{{catalogUrl}}">{{catalogName}}</a>）をご覧ください。</p></noscript>
+  </div>
+  </div>
 </main>
 
 <footer>
@@ -48,6 +69,7 @@
   <span>運営：個人（非公式）</span>
   <span class="foot-sep">｜</span>
   <span>連絡先：<a href="mailto:chaton.rw@gmail.com">chaton.rw@gmail.com</a></span>
+  <a class="foot-about" href="index.html#about">このサイトについて</a>
 </footer>
 
 <script>window.SITE_CONFIG = {{siteConfigJson}};</script>

@@ -9,10 +9,6 @@ body {
 header { background: #1f5fa8; color: #fff; padding: 6px 12px 4px; flex: none; }
 .header-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 header h1 { font-size: 26px; margin: 4px 0; letter-spacing: .02em; }
-#aboutBtn {
-  background: #fff; color: #1f5fa8; border: 0; border-radius: 6px;
-  padding: 8px 12px; font-size: 13px; min-height: 44px; cursor: pointer; white-space: nowrap;
-}
 
 .header-links { display: flex; gap: 8px; align-items: center; flex: none; }
 #dashboardLink, #catalogLink, #mapLink {
@@ -65,14 +61,14 @@ header h1 { font-size: 26px; margin: 4px 0; letter-spacing: .02em; }
 .dataset-card .ds-show:disabled { opacity: .5; cursor: wait; }
 /* タイトル＝表示／非表示の切り替えボタン（目のマークはレイヤ欄だけ） */
 .dataset-card .ds-name {
-  flex: 1; min-width: 0;
+  flex: 0 1 auto; min-width: 0;
   cursor: pointer; background: none; border: 0; padding: 4px 0; margin: 0;
   font: inherit; color: inherit; text-align: left; min-height: 36px;
 }
 .dataset-card .ds-name:hover { color: #1f5fa8; text-decoration: underline; }
 .dataset-card .ds-name:disabled { opacity: .5; cursor: wait; }
 .dataset-card.on .ds-name[aria-pressed="true"] { color: #1f5fa8; }
-.badge.ds-state { background: #1f5fa8; color: #fff; font-weight: 700; flex: none; }
+.badge.ds-state { background: #1f5fa8; color: #fff; font-weight: 700; flex: none; margin-left: auto; }
 .badge.ds-state[hidden] { display: none; }
 .dataset-card .ds-meta { font-size: 12px; color: #666; margin: 4px 0 0; }
 .ds-actions { display: flex; gap: 6px; margin: 6px 0 0; }
@@ -96,12 +92,28 @@ header h1 { font-size: 26px; margin: 4px 0; letter-spacing: .02em; }
 .resource-list { margin: 4px 0 2px 8px; display: flex; flex-direction: column; gap: 2px; }
 .resource-item { display: flex; align-items: center; gap: 6px; font-size: 13px; min-height: 36px; }
 .resource-item.on { background: #dce9f7; border-radius: 6px; padding: 0 6px; margin: 0 -6px; }
-.resource-item .rsize { color: #888; font-size: 12px; }
+.resource-item .rsize { color: #888; font-size: 12px; margin-left: auto; flex: none; }
 .resource-item .rsize.big { color: #c25e00; font-weight: 600; }
 .badge {
   display: inline-block; font-size: 11px; background: #eef3fa; color: #1f5fa8;
   border-radius: 4px; padding: 1px 6px; margin-left: 6px;
 }
+/* 更新の新しさ（色の点）: 1週間以内=赤、1ヶ月以内=橙、1年以内=緑、それ以前=灰。
+   1ヶ月以内は「新着」バッジも付ける（カタログページと共通仕様） */
+.fresh-dot {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  flex: none; vertical-align: baseline;
+}
+.fresh-week { background: #d32f2f; }
+.fresh-month { background: #e65100; }
+.fresh-year { background: #2e7d32; }
+.fresh-old { background: #9e9e9e; }
+.badge.ds-new { background: #c25e00; color: #fff; font-weight: 700; flex: none; margin-left: 0; }
+/* 点＋新着バッジは名称のすぐ右（伊藤さん指示 2026-12-16） */
+.fresh-mark { flex: none; display: inline-flex; align-items: center; gap: 4px; }
+.fresh-legend { font-size: 12px; color: #666; margin: 6px 0 0; line-height: 1.8; }
+.fresh-legend .fresh-dot { margin: 0 3px 0 10px; }
+.fresh-legend .fresh-dot:first-child { margin-left: 2px; }
 
 #layerList .layer-item { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
 #layerList .layer-head { display: flex; align-items: center; gap: 4px; }
@@ -133,8 +145,11 @@ header h1 { font-size: 26px; margin: 4px 0; letter-spacing: .02em; }
 footer {
   flex: none; font-size: 12px; color: #555; background: #f0f0ee;
   padding: 5px 12px; border-top: 1px solid #ddd;
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px;
 }
 footer a { color: #1f5fa8; }
+/* 「このサイトについて」: 出典欄の右端に、出典欄と同じ書式のリンクで */
+footer .foot-about { margin-left: auto; white-space: nowrap; }
 .dot-icon { background: transparent; border: 0; }
 .dot-icon .dot {
   display: block; border-radius: 50%; border: 2px solid #fff;
@@ -211,11 +226,10 @@ footer a { color: #1f5fa8; }
 
 /* スマートフォン: 地図を主役に（ヘッダー圧縮＋ボトムシート3段階） */
 @media (max-width: 768px) {
-  /* ヘッダー: タイトル＋このサイトについて／非公式注記＋ダッシュボードの2行に圧縮 */
+  /* ヘッダー: タイトル＋非公式注記＋ダッシュボードの2行に圧縮 */
   header { padding: 4px 10px 3px; display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; }
   .header-main, .header-links { display: contents; }
   header h1 { order: 1; font-size: 17px; margin: 0; line-height: 1.25; flex: 1 1 auto; min-width: 0; }
-  #aboutBtn { order: 2; min-height: 32px; padding: 4px 9px; font-size: 12px; }
   .unofficial { order: 3; flex: 1 1 55%; margin: 1px 0 0; font-size: 10.5px; line-height: 1.35; }
   #dashboardLink, #catalogLink, #mapLink { order: 4; min-height: 28px; padding: 3px 9px; font-size: 12px; }
   /* ボタン類: 文字サイズに見合う高さに（44px級→32〜36px） */
@@ -367,4 +381,172 @@ footer a { color: #1f5fa8; }
 @media (max-width: 768px) {
   #chipBar { left: 48px; right: 52px; top: 10px; }
   .dl-list { max-height: 300px; }
+}
+
+/* --- 地図担当改良: ポップアップ／チップ色見本／重なり順／数値フィルタ --- */
+.locate-btn {
+  background: #fff; color: #222; border: 0; padding: 8px 10px;
+  cursor: pointer; font-size: 13px; min-height: 40px;
+}
+.opacity-label { font-size: 12px; color: #666; }
+.leaflet-popup-content-wrapper { max-width: 85vw; }
+.leaflet-popup-content {
+  max-width: calc(85vw - 24px); max-height: 55dvh; margin: 12px 14px;
+}
+.popup-scroll { max-height: 38dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.popup-table td { word-break: break-word; }
+.leaflet-container a.leaflet-popup-close-button {
+  width: 40px; height: 40px; line-height: 40px; font-size: 22px; top: 0; right: 0;
+}
+/* スマホ：属性ポップアップを画面幅80%・高さ40dvh以下に制限（内部スクロール） */
+@media (max-width: 768px) {
+  .leaflet-popup-content-wrapper { max-width: 80vw; }
+  .leaflet-popup-content {
+    max-width: calc(80vw - 20px); max-height: 40dvh; margin: 10px 12px;
+    font-size: 12px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  }
+  .popup-title { font-size: 13px; margin-bottom: 4px; }
+  .popup-scroll { max-height: calc(40dvh - 44px); }
+}
+.chip-swatch {
+  align-self: center; flex: none; width: 12px; height: 12px; margin-left: 10px;
+  border-radius: 50%; border: 1px solid rgba(0,0,0,.35);
+}
+.chip .chip-name { padding-left: 6px; }
+#layerList .layer-move {
+  flex: none; background: none; border: 1px solid #bbb; border-radius: 6px;
+  font-size: 13px; line-height: 1; width: 30px; min-height: 32px; padding: 0; cursor: pointer;
+}
+#layerList .layer-move:disabled { opacity: .35; cursor: default; }
+.num-filter {
+  display: flex; align-items: center; gap: 4px; margin-top: 5px; font-size: 12px; color: #666;
+}
+.num-filter .num-field {
+  flex: 0 1 auto; max-width: 38%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.num-filter input {
+  flex: 1; min-width: 0; width: 64px; min-height: 32px; padding: 4px 6px;
+  font-size: 13px; border: 1px solid #bbb; border-radius: 6px;
+}
+
+/* フォーカス表示（キーボード操作時） */
+:focus-visible { outline: 3px solid #e67e22; outline-offset: 2px; }
+
+/* ボトムシートハンドルのタップ領域拡大（バー自体はそのまま） */
+@media (max-width: 768px) {
+  #sheetHandle { height: 34px; }
+  #panel.sheet-stowed { height: 76px; }
+  #layerList .layer-move { min-height: 30px; width: 28px; }
+  .num-filter input { min-height: 30px; }
+}
+
+/* 横向き・低い画面: ボトムシートではなく左パネル式に */
+@media (orientation: landscape) and (max-height: 500px) {
+  header { padding: 3px 10px; }
+  header h1 { font-size: 17px; margin: 0; }
+  .unofficial { display: none; }
+  #dashboardLink, #catalogLink, #mapLink { min-height: 30px; padding: 3px 9px; font-size: 12px; }
+  footer { font-size: 10.5px; padding: 2px 10px; }
+  #layout { flex-direction: row; }
+  #panel {
+    order: 1; width: min(320px, 42vw); height: auto !important; max-height: none;
+    border-right: 1px solid #ccc; border-top: 0; border-radius: 0; box-shadow: none;
+    overflow-y: auto; padding: 0 12px 12px;
+  }
+  #mapWrap { order: 2; flex: 1; }
+  #sheetHandle { display: none !important; }
+  #sheetHead { display: contents; }
+  .tabs { position: sticky; top: 0; padding: 8px 0 6px; }
+  .tab-btn { min-height: 36px; padding: 5px 6px; font-size: 13.5px; }
+  #searchBox { min-height: 38px; padding: 7px 10px; }
+  #chipBar { left: 48px; right: 52px; }
+}
+
+/* ダークモード: UI部分のみ（地図タイルはそのまま） */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }
+  body { background: #16181b; color: #e8eaed; }
+  header { background: #174a82; }
+  #dashboardLink, #catalogLink, #mapLink { background: #262a30; color: #9ec7f2; }
+  #panel { background: #1d2024; border-color: #3a3f46; }
+  #sheetHead, .tabs { background: #1d2024; }
+  .sheet-bar { background: #666; }
+  .tab-btn { background: #262a30; border-color: #3a4a5c; color: #9ec7f2; }
+  .tab-btn.active { background: #1f5fa8; color: #fff; }
+  #searchBox, .num-filter input { background: #262a30; color: #e8eaed; border-color: #4a5058; }
+  .dataset-card, #layerList .layer-item, #detail { background: #262a30; border-color: #3a3f46; }
+  .dataset-card.on { background: #22344a; border-color: #4a90d9; }
+  .dataset-card .ds-meta, .dataset-card .ds-org, .resource-item .rsize,
+  .layer-count, .cat-hint, .empty-note, .loading-note, .dl-note, .dl-sub,
+  .opacity-label, .num-filter { color: #a8adb5; }
+  .dataset-card .ds-show { background: transparent; color: #9ec7f2; border-color: #4a90d9; }
+  .dataset-card .ds-show:hover { background: #22344a; }
+  .dataset-card .ds-show.on { background: #1f5fa8; color: #fff; }
+  .resource-item.on { background: #2c425e; }
+  .badge { background: #22344a; color: #9ec7f2; }
+  .badge.ds-state { background: #1f5fa8; color: #fff; }
+  .fresh-week { background: #ff6b6b; }
+  .fresh-month { background: #ffa94d; }
+  .fresh-year { background: #69db7c; }
+  .fresh-old { background: #868e96; }
+  .badge.ds-new { background: #e08a3c; color: #fff; }
+  .fresh-legend { color: #a8adb5; }
+  .ds-btn-detail { background: transparent; color: #9ec7f2; border-color: #4a90d9; }
+  .eye-toggle { color: #8a9099; }
+  .eye-toggle:hover { background: #22344a; }
+  .eye-toggle.on { color: #9ec7f2; }
+  .group-head { background: #22344a; border-color: #3a4a5c; color: #9ec7f2; }
+  .group-count { color: #a8c4e4; }
+  .list-group-head { color: #a8adb5; }
+  #layerList .layer-remove, #layerList .layer-move, .cat-clear,
+  .copy-btn, .detail-close { background: transparent; color: #e8eaed; border-color: #4a5058; }
+  #layerList button.cat-row { color: #e8eaed; }
+  #layerList button.cat-row:hover { background: #2c333c; }
+  #layerList button.cat-row.selected { background: #2c425e; border-color: #4a90d9; }
+  #layerList .layer-item.layer-hidden .layer-name,
+  #layerList .layer-item.layer-hidden .layer-count { color: #777d86; }
+  .chip, .chip-alloff { background: rgba(38,42,48,.96); }
+  .chip { border-color: #4a90d9; }
+  .chip-name { color: #9ec7f2; }
+  .chip-x { color: #a8adb5; }
+  .chip-alloff { color: #c8ccd2; border-color: #4a5058; }
+  #loadStatus { background: rgba(38,42,48,.96); border-color: #4a5058; color: #e8eaed; }
+  footer { background: #1d2024; color: #a8adb5; border-color: #3a3f46; }
+  footer a, #detail a { color: #9ec7f2; }
+  .fmt-chip { background: #262a30; border-color: #4a5058; color: #e8eaed; }
+  .fmt-chip.selected { background: #1f5fa8; border-color: #1f5fa8; color: #fff; }
+  .dl-row { border-color: #3a3f46; }
+  .stale-note { background: #3a3418; border-color: #6b5f24; color: #e8d98a; }
+  .modal-card { background: #22262c; color: #e8eaed; }
+  .modal-card h3 { color: #9ec7f2; border-color: #3a4a5c; }
+  .about-lead { background: #22344a; color: #9ec7f2; }
+  .about-steps > li { background: #262a30; border-color: #3a4a5c; }
+  .about-steps strong { color: #e8eaed; }
+  .ui-chip { background: #262a30; border-color: #3a4a5c; color: #9ec7f2; }
+  .about-tip { background: #3a3418; border-color: #6b5f24; }
+  #aboutClose { border-color: #3a4a5c; }
+  .locate-btn { background: #262a30; color: #e8eaed; }
+  .leaflet-bar a, .leaflet-control-layers {
+    background: #262a30; color: #e8eaed; border-color: #4a5058;
+  }
+  .leaflet-bar a:hover { background: #2c333c; }
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #262a30; color: #e8eaed; }
+  .leaflet-container a.leaflet-popup-close-button { color: #a8adb5; }
+  .popup-table th { color: #a8adb5; }
+  .popup-table th, .popup-table td { border-color: #3a3f46; }
+  .leaflet-control-attribution { background: rgba(29,32,36,.85); color: #a8adb5; }
+  .leaflet-control-attribution a { color: #9ec7f2; }
+  .leaflet-control-scale-line { background: rgba(38,42,48,.8); color: #e8eaed; border-color: #8a9099; }
+}
+
+/* 印刷: 地図だけをページ全面に（出典表記は残す） */
+@media print {
+  @page { margin: 0; }
+  header, footer, #panel, #chipBar, #loadStatus, #aboutModal,
+  .leaflet-control-zoom, .leaflet-control-layers, .locate-btn { display: none !important; }
+  body { display: block; height: auto; }
+  #layout { display: block; }
+  #mapWrap { position: fixed; inset: 0; }
+  #map { position: absolute; inset: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
