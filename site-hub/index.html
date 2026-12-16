@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>まちジオポータル</title>
 <meta name="description" content="自治体のオープンデータカタログのGeoJSONをリアルタイム参照して地図で見て、その場でダウンロードできる公開型GISの入口サイト。個人運営・非公式。">
+<meta name="theme-color" content="#1f5fa8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="stylesheet" href="style.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EGFEFVFK9Y"></script>
@@ -22,7 +27,7 @@
 </header>
 
 <main>
-  <section class="about">
+  <section class="about" id="about">
     <h2>このサイトについて</h2>
     <p>自治体のオープンデータカタログと地図を一体化した「公開型GIS＋カタログ一体型」のマップ集です。各マップはカタログのGeoJSONをリアルタイムに参照するので、常に最新のデータが見られます。地図で見て気になったデータは、その場でGeoJSONとしてダウンロードできます。データは複製・保存していません。</p>
     <p>下のカードから各自治体のマップへどうぞ。</p>
@@ -30,14 +35,29 @@
 
   <section>
     <h2>マップ一覧</h2>
+    <div class="filter-bar">
+      <label class="filter-field">
+        <span>自治体を検索</span>
+        <input type="search" id="siteSearch" placeholder="自治体名・都道府県・キーワード" autocomplete="off">
+      </label>
+      <label class="filter-field">
+        <span>都道府県</span>
+        <select id="prefFilter">
+          <option value="">すべて</option>
+        </select>
+      </label>
+      <button type="button" id="filterClear" class="filter-clear">クリア</button>
+      <p id="resultCount" class="result-count" aria-live="polite"></p>
+    </div>
     <div id="cards" class="cards"></div>
+    <p id="noResult" class="no-result" hidden>該当する自治体がありません。検索条件を変えてみてください。</p>
     <noscript><p>一覧の表示にはJavaScriptが必要です。</p></noscript>
   </section>
 </main>
 
 <footer>
   <p>個人運営・非公式。各自治体とは関係ありません。データのライセンスは各マップの「詳細」ボタンからカタログで確認してください。</p>
-  <p>連絡先：<a href="mailto:chaton.rw@gmail.com">chaton.rw@gmail.com</a></p>
+  <p>連絡先：<a href="mailto:chaton.rw@gmail.com">chaton.rw@gmail.com</a><a class="foot-about" href="#about">このサイトについて</a></p>
 </footer>
 
 <script src="app.js"></script>
