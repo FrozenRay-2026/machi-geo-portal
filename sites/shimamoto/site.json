@@ -1,0 +1,49 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。島本町が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogAllFq": "organization:273015",
+  "catalogDatasetUrl": "https://data.bodik.jp/ja/dataset/",
+  "catalogFq": "organization:273015 AND res_format:GeoJSON",
+  "center": [
+   34.9025,
+   135.6553
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "施設・行政",
+   "まちづくり",
+   "その他"
+  ],
+  "orgName": "島本町",
+  "useProxy": true,
+  "zoom": 14
+ },
+ "catalogName": "島本町オープンデータカタログサイト",
+ "catalogUrl": "https://odcs.bodik.jp/273015/",
+ "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/273015/\" target=\"_blank\" rel=\"noopener\">島本町オープンデータカタログサイト</a>で公開されている島本町のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "島本町",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "GeoJSON保有データセットのうち地図表示可能な1件（男女別人口総数及び世帯総数（平成27年国勢調査））。カタログ全10件。",
+ "readmeIntro": "島本町オープンデータカタログ（BODIK）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "BODIK（data.bodik.jp）はCORSが開いていないため、カタログAPIとGeoJSONは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。\n\n- `/proxy/api/<action>?...` → `https://data.bodik.jp/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → GeoJSONファイル（`https://data.bodik.jp` 配下のみ許可。他ホストは403）",
+ "searchExamples": "人口、国勢調査",
+ "sizeNote": "件数の多いデータは読み込み前に確認が出ます。",
+ "title": "島本町オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、島本町とは関係がありません。",
+ "unofficialNote": "島本町および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "data.bodik.jp",
+  "dataHost": "data.bodik.jp",
+  "userAgent": "shimamoto-open-data-map"
+ },
+ "zipPath": "shimamoto-open-data-map.zip"
+}
