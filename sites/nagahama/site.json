@@ -1,0 +1,49 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。長浜市が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 1000,
+  "catalogAllFq": "organization:252034",
+  "catalogDatasetUrl": "https://data.bodik.jp/ja/dataset/",
+  "catalogFq": "organization:252034",
+  "center": [
+   35.3808,
+   136.2784
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "施設・行政",
+   "まちづくり",
+   "その他"
+  ],
+  "orgName": "長浜市",
+  "useProxy": true,
+  "zoom": 12
+ },
+ "catalogName": "長浜市オープンデータカタログサイト",
+ "catalogUrl": "https://odcs.bodik.jp/252034/",
+ "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/252034/\" target=\"_blank\" rel=\"noopener\">長浜市オープンデータカタログサイト</a>で公開されている長浜市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "長浜市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "地図形式（GeoJSON等）のデータセットはないため、地図一覧は空でカタログページのみ全117件を閲覧・ダウンロードできる。",
+ "readmeIntro": "長浜市オープンデータカタログ（BODIK）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "BODIK（data.bodik.jp）はCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。\n\n- `/proxy/api/<action>?...` → `https://data.bodik.jp/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → データファイル（`https://data.bodik.jp` 配下のみ許可。他ホストは403）",
+ "searchExamples": "避難、施設",
+ "sizeNote": "件数の多いデータは読み込み前に確認が出ます。",
+ "title": "長浜市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、長浜市とは関係がありません。",
+ "unofficialNote": "長浜市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "data.bodik.jp",
+  "dataHost": "data.bodik.jp",
+  "userAgent": "nagahama-open-data-map"
+ },
+ "zipPath": "nagahama-open-data-map.zip"
+}
