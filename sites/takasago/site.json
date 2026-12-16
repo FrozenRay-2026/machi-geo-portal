@@ -1,0 +1,48 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。高砂市が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "https://city.himeji.gkan.jp/gkan/api/3/action/",
+  "apiPageSize": 100,
+  "catalogAllFq": "organization:takasago",
+  "catalogDatasetUrl": "https://city.himeji.gkan.jp/gkan/dataset/",
+  "catalogFq": "organization:takasago",
+  "center": [
+   34.7714,
+   134.7824
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "文化財・観光・スポーツ",
+   "交通",
+   "健康・福祉",
+   "施設・行政",
+   "その他"
+  ],
+  "orgName": "高砂市",
+  "useProxy": false,
+  "zoom": 13
+ },
+ "catalogName": "姫路市・播磨圏域連携中枢都市圏オープンデータカタログサイト",
+ "catalogUrl": "https://city.himeji.gkan.jp/gkan/",
+ "dataSourceNote": "データは<a href=\"https://city.himeji.gkan.jp/gkan/\" target=\"_blank\" rel=\"noopener\">姫路市・播磨圏域連携中枢都市圏オープンデータカタログサイト</a>で公開されている高砂市のデータセットを、直接読み込んで表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "高砂市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "GeoJSON保有12データセット・21リソース全件を地図対象として登録。カタログ全21件。",
+ "readmeIntro": "姫路市・播磨圏域連携中枢都市圏オープンデータカタログの高砂市データを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "カタログAPI・GeoJSONともCORSが開いている（Access-Control-Allow-Origin: * を実測）ため、\n中継なしで直接取得する（useProxy=false）。worker設定は統合版の単一ワーカー登録用に残してある。",
+ "searchExamples": "避難、AED、公園",
+ "sizeNote": "",
+ "title": "高砂市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、高砂市とは関係がありません。",
+ "unofficialNote": "高砂市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "city.himeji.gkan.jp/gkan",
+  "dataHost": "city.himeji.gkan.jp",
+  "userAgent": "takasago-open-data-map"
+ },
+ "zipPath": "takasago-open-data-map.zip"
+}
