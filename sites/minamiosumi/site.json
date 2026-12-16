@@ -1,0 +1,49 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。南大隅町が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 1000,
+  "catalogAllFq": "organization:464911",
+  "catalogDatasetUrl": "https://data.bodik.jp/ja/dataset/",
+  "catalogFq": "organization:464911",
+  "center": [
+   31.2173,
+   130.7686
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "施設・行政",
+   "まちづくり",
+   "その他"
+  ],
+  "orgName": "南大隅町",
+  "useProxy": true,
+  "zoom": 13
+ },
+ "catalogName": "南大隅町オープンデータカタログサイト",
+ "catalogUrl": "https://odcs.bodik.jp/464911/",
+ "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/464911/\" target=\"_blank\" rel=\"noopener\">南大隅町オープンデータカタログサイト</a>で公開されている南大隅町のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "南大隅町",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "地図形式（GeoJSON等）のデータセットはないため、地図一覧は空でカタログページのみ全4件を閲覧・ダウンロードできる。",
+ "readmeIntro": "南大隅町オープンデータカタログ（BODIK）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "BODIK（data.bodik.jp）はCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。\n\n- `/proxy/api/<action>?...` → `https://data.bodik.jp/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → データファイル（`https://data.bodik.jp` 配下のみ許可。他ホストは403）",
+ "searchExamples": "避難、施設",
+ "sizeNote": "件数の多いデータは読み込み前に確認が出ます。",
+ "title": "南大隅町オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、南大隅町とは関係がありません。",
+ "unofficialNote": "南大隅町および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "data.bodik.jp",
+  "dataHost": "data.bodik.jp",
+  "userAgent": "minamiosumi-open-data-map"
+ },
+ "zipPath": "minamiosumi-open-data-map.zip"
+}
