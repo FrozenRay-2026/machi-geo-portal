@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数字で見る姫路市</title>
+<meta name="description" content="姫路市オープンデータカタログの最新CSVを直接読み込んで、人口・年齢構成・校区別人口・転入転出・外国人住民をグラフで表示します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f4ef,#14171c);--panel:light-dark(#ffffff,#1d2128);--ink:light-dark(#1b2230,#e8eaee);--muted:light-dark(#5d6573,#a3aab6);
+  --line:light-dark(#e3e0d8,#2e343e);--grid:light-dark(#ecebe6,#262b33);
+  --c1:light-dark(#1f4e79,#6fa8dc);--c2:light-dark(#c0504d,#e8837f);--c1s:light-dark(#b9cde0,#2f4a63);
+  --up:light-dark(#1f7a4d,#5cc28e);--down:light-dark(#b3261e,#f08a84);--accent:light-dark(#1f4e79,#6fa8dc)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EC106H4J0G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EC106H4J0G');
+</script>
+</head>
+<body>
+
+<style>
+header.top{background:var(--c1);color:#fff;padding:28px 0 0}
+header.top h1{font-family:"Noto Serif JP",serif;font-weight:700;font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 6px}
+header.top p{margin:0 0 18px;opacity:.88;font-size:14px}
+.status{font-size:13px;opacity:.85;margin-bottom:14px;min-height:1.4em}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;min-height:44px;border-radius:8px 8px 0 0;opacity:.78;font-weight:500}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+nav.tabs a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1>数字で見る姫路市</h1>
+    <p>姫路市オープンデータカタログの最新CSVを、開くたびに直接読み込んで表示しています。</p>
+    <div class="status" id="status" aria-live="polite">データを読み込んでいます…</div>
+    <nav class="tabs" aria-label="ページ">
+      <a href="#population" data-tab="population">人口の推移</a>
+      <a href="#age" data-tab="age">年齢構成</a>
+      <a href="#districts" data-tab="districts">校区別</a>
+      <a href="#migration" data-tab="migration">転入・転出</a>
+      <a href="#foreign" data-tab="foreign">外国人住民</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:24px 0 48px}
+section.page{display:flex;flex-direction:column;gap:20px}
+section.page[hidden]{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kpi .l{font-size:13px;color:var(--muted)}
+.kpi .v{font-family:"Noto Serif JP",serif;font-size:30px;font-weight:700;line-height:1.2;margin:4px 0;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:13px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h2{font-size:18px;margin:0 0 4px;line-height:1.4}
+.card .note{font-size:13px;color:var(--muted);margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.chart{position:relative;min-height:260px}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-size:12px;fill:var(--muted);font-family:"Noto Sans JP",sans-serif}
+.chart .lbl{fill:var(--ink)}
+.chart .grid line{stroke:var(--grid)}.chart .grid path,.chart .ax path{display:none}.chart .ax line{stroke:var(--line)}
+.chart .msg{color:var(--muted);font-size:14px;padding:30px 0}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px rgb(0 0 0/.15);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.5;white-space:nowrap;z-index:5;opacity:0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.up{color:var(--up)}.down{color:var(--down)}
+.sources{background:transparent;border:1px dashed var(--line);border-radius:12px;padding:14px 18px;font-size:14px}
+.sources h3{font-size:14px;margin:0 0 8px}
+.sources ul{margin:0;padding-left:1.1em}
+.sources li{margin:4px 0}
+.sources .dl{display:inline-block;margin-left:6px;font-size:13px}
+</style>
+<main class="wrap">
+
+  <section class="page" id="population" aria-label="人口の推移">
+    <div class="kpis">
+      <div class="kpi"><div class="l">住民基本台帳人口（<span data-k="popDate">—</span>）</div><div class="v" data-k="pop">—</div><div class="s">前年同期比 <span data-k="popYoY">—</span></div></div>
+      <div class="kpi"><div class="l">世帯数（同時点）</div><div class="v" data-k="hh">—</div><div class="s">1世帯あたり <span data-k="perHH">—</span> 人</div></div>
+      <div class="kpi"><div class="l">出生数（<span data-k="lastYear">—</span>年）</div><div class="v" data-k="births">—</div><div class="s">死亡数 <span data-k="deaths">—</span> 人</div></div>
+      <div class="kpi"><div class="l">自然増減（<span data-k="lastYear">—</span>年）</div><div class="v" data-k="natural">—</div><div class="s">社会増減 <span data-k="social">—</span> 人</div></div>
+    </div>
+    <div class="card">
+      <h2>住民基本台帳人口の推移（四半期ごと）</h2>
+      <p class="note">校区別住民基本台帳登載人口・世帯の「全市」行。公開されている全時点を表示しています。</p>
+      <div class="chart" id="ch-popTrend"></div>
+    </div>
+    <div class="card">
+      <h2>自然増減と社会増減（暦年）</h2>
+      <p class="note">自然増減＝出生−死亡、社会増減＝転入等−転出等。12か月そろった年のみ。</p>
+      <div class="legend"><span><i style="background:var(--c1)"></i>自然増減</span><span><i style="background:var(--c2)"></i>社会増減</span></div>
+      <div class="chart" id="ch-yearly"></div>
+    </div>
+    <div class="sources" data-sources="population"><h3>このページの出典データ</h3><ul></ul></div>
+  </section>
+
+  <section class="page" id="age" aria-label="年齢構成" hidden>
+    <div class="kpis">
+      <div class="kpi"><div class="l">65歳以上の割合（<span data-k="ageNew">—</span>）</div><div class="v" data-k="s65">—</div><div class="s"><span data-k="ageOld">—</span>は <span data-k="s65o">—</span></div></div>
+      <div class="kpi"><div class="l">75歳以上の割合</div><div class="v" data-k="s75">—</div><div class="s"><span data-k="ageOld">—</span>は <span data-k="s75o">—</span></div></div>
+      <div class="kpi"><div class="l">15歳未満の割合</div><div class="v" data-k="su15">—</div><div class="s"><span data-k="ageOld">—</span>は <span data-k="su15o">—</span></div></div>
+    </div>
+    <div class="card">
+      <h2>人口ピラミッド</h2>
+      <p class="note">各歳別。塗りが最新（<span data-k="ageNew">—</span>）、線が最も古い公開時点（<span data-k="ageOld">—</span>）。100歳以上はまとめています。</p>
+      <div class="legend"><span><i style="background:var(--c1)"></i>男性</span><span><i style="background:var(--c2)"></i>女性</span><span><i style="border:2px solid var(--ink)"></i><span data-k="ageOld">—</span></span></div>
+      <div class="chart" id="ch-pyramid" style="min-height:480px"></div>
+    </div>
+    <div class="sources" data-sources="age"><h3>このページの出典データ</h3><ul></ul></div>
+  </section>
+
+  <section class="page" id="districts" aria-label="校区別" hidden>
+    <div class="kpis">
+      <div class="kpi"><div class="l">人口が増えた校区</div><div class="v"><span data-k="growing">—</span> <small style="font-size:16px">/ <span data-k="nDist">—</span>校区</small></div><div class="s"><span data-k="distFrom">—</span> → <span data-k="distTo">—</span></div></div>
+      <div class="kpi"><div class="l">増加率が最も高い校区</div><div class="v" data-k="topGain">—</div><div class="s up" data-k="topGainPct">—</div></div>
+      <div class="kpi"><div class="l">減少率が最も高い校区</div><div class="v" data-k="topLoss">—</div><div class="s down" data-k="topLossPct">—</div></div>
+    </div>
+    <div class="card">
+      <h2>人口の増減率：上位10校区と下位10校区</h2>
+      <p class="note">住民基本台帳登載人口、<span data-k="distFrom">—</span> → <span data-k="distTo">—</span>。</p>
+      <div class="chart" id="ch-distBars" style="min-height:440px"></div>
+    </div>
+    <div class="card">
+      <h2>全校区の一覧</h2>
+      <p class="note">見出しを押すと並べ替えます。出生数・死亡数は <span data-k="bdPeriod">—</span> の合計。</p>
+      <div style="overflow:auto;max-height:560px">
+        <table class="tbl" id="distTable">
+          <thead><tr>
+            <th data-sort="name">校区</th><th data-sort="pop">人口</th><th data-sort="chg">増減</th><th data-sort="pct">増減率</th><th data-sort="hh">世帯数</th><th data-sort="births">出生</th><th data-sort="deaths">死亡</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="sources" data-sources="districts"><h3>このページの出典データ</h3><ul></ul></div>
+  </section>
+  <style>
+  .tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  .tbl th,.tbl td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  .tbl th:first-child,.tbl td:first-child{text-align:left}
+  .tbl th{position:sticky;top:0;background:var(--panel);cursor:pointer;font-weight:500;user-select:none}
+  .tbl th[aria-sort]::after{content:" ▾";color:var(--muted)}
+  .tbl th[aria-sort=ascending]::after{content:" ▴"}
+  </style>
+
+  <section class="page" id="migration" aria-label="転入・転出" hidden>
+    <div class="kpis">
+      <div class="kpi"><div class="l">転入超過（全体）</div><div class="v" data-k="migAll">—</div><div class="s" data-k="migPeriod">—</div></div>
+      <div class="kpi"><div class="l">うち国外との差</div><div class="v" data-k="migAbr">—</div><div class="s">国外からの転入−国外への転出</div></div>
+      <div class="kpi"><div class="l">国内との差</div><div class="v" data-k="migDom">—</div><div class="s">うち20〜29歳 <span data-k="migYoung">—</span> 人</div></div>
+    </div>
+    <div class="card">
+      <h2>年齢別の転入超過（＋）・転出超過（−）</h2>
+      <p class="note">5歳階級別、<span data-k="migPeriod">—</span>。国内（県内＋県外の都道府県）と国外に分けています。</p>
+      <div class="legend"><span><i style="background:var(--c1)"></i>国内</span><span><i style="background:var(--c2)"></i>国外</span></div>
+      <div class="chart" id="ch-migAge"></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>大都市との転入超過・転出超過</h2>
+        <p class="note">政令指定都市と東京都特別区部。</p>
+        <div class="chart" id="ch-migCity" style="min-height:440px"></div>
+      </div>
+      <div class="card">
+        <h2>県内市町との転入超過・転出超過</h2>
+        <p class="note">差が20人以上の市町。</p>
+        <div class="chart" id="ch-migPref" style="min-height:440px"></div>
+      </div>
+    </div>
+    <div class="sources" data-sources="migration"><h3>このページの出典データ</h3><ul></ul></div>
+  </section>
+
+  <section class="page" id="foreign" aria-label="外国人住民" hidden>
+    <div class="kpis">
+      <div class="kpi"><div class="l">外国人住民（<span data-k="fNewDate">—</span>）</div><div class="v" data-k="fNow">—</div><div class="s"><span data-k="fOldDate">—</span>比 <span data-k="fGrow">—</span></div></div>
+      <div class="kpi"><div class="l">国籍の数</div><div class="v" data-k="fCount">—</div><div class="s">住民が1人以上いる国籍・地域</div></div>
+      <div class="kpi"><div class="l">最も多い国籍</div><div class="v" data-k="fTop">—</div><div class="s" data-k="fTopShare">—</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>外国人住民数の推移</h2>
+        <p class="note">各年4月1日現在、住民基本台帳。</p>
+        <div class="chart" id="ch-fLine"></div>
+      </div>
+      <div class="card">
+        <h2>国籍別の上位10か国</h2>
+        <p class="note"><span data-k="fNewDate">—</span>の人数順。右端は <span data-k="fOldDate">—</span> からの増減です。</p>
+        <div class="legend"><span><i style="background:var(--c1)"></i><span data-k="fNewDate">—</span></span><span><i style="background:var(--c1s)"></i><span data-k="fOldDate">—</span></span></div>
+        <div class="chart" id="ch-fNat" style="min-height:520px"></div>
+      </div>
+    </div>
+    <div class="sources" data-sources="foreign"><h3>このページの出典データ</h3><ul></ul></div>
+  </section>
+
+  <p class="note" style="font-size:12px;color:var(--muted);margin-top:28px">出典：<a href="https://city.himeji.gkan.jp/gkan/">姫路市・播磨圏域連携中枢都市圏オープンデータカタログサイト</a>（姫路市デジタル戦略本部）。データはCC BY 4.0で公開されています。このページはデータを加工してグラフにしたものです。</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const BASE = 'https://city.himeji.gkan.jp/gkan';
+const F = d3.format(','), FS = d3.format('+,'), P1 = d3.format('.1f'), PS = d3.format('+.1f');
+const $ = (s, r = document) => r.querySelector(s);
+const setK = (k, v) => { for (const el of document.querySelectorAll(`[data-k="${k}"]`)) el.textContent = v; };
+const statusEl = $('#status');
+
+// ---------- CSV helpers ----------
+const decode = (buf) => {
+  let t;
+  try { t = new TextDecoder('utf-8', {fatal: true}).decode(buf); } catch { t = new TextDecoder('shift_jis').decode(buf); }
+  return t.replace(/^﻿/, '');
+};
+const parseCSV = (t) => {
+  const rows = []; let row = [], c = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(c); c = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(c); rows.push(row); row = []; c = ''; }
+    else c += ch;
+  }
+  if (c !== '' || row.length) { row.push(c); rows.push(row); }
+  return rows.map(r => r.map(s => s.normalize('NFKC').replace(/\s+/g, ''))).filter(r => r.some(s => s !== ''));
+};
+const num = (s) => { if (s == null) return null; const v = String(s).replace(/,/g, ''); if (v === '' || v === '-') return null; const n = Number(v); return isNaN(n) ? null : n; };
+const col = (header, test) => header.findIndex(h => typeof test === 'string' ? h === test : test(h));
+
+// resource name → date (end of period)
+const dateOf = (name) => {
+  const s = String(name).normalize('NFKC');
+  let best = null;
+  const take = (i, y, m, d) => { if (!best || i >= best.i) best = {i, y, m, d}; };
+  for (const x of s.matchAll(/(\d{4})年(\d{1,2})月(?:(\d{1,2})日)?/g)) take(x.index, +x[1], +x[2], x[3] ? +x[3] : null);
+  for (const x of s.matchAll(/(令和|平成)(\d+|元)年(\d{1,2})月(?:(\d{1,2})日)?/g)) take(x.index, (x[1] === '令和' ? 2018 : 1988) + (x[2] === '元' ? 1 : +x[2]), +x[3], x[4] ? +x[4] : null);
+  if (!best) return null;
+  const {y, m, d} = best;
+  return new Date(Date.UTC(y, m - 1, d ?? new Date(Date.UTC(y, m, 0)).getUTCDate()));
+};
+const fmtDate = (d) => d ? `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日` : '';
+const fmtYM = (d) => d ? `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月` : '';
+
+// ---------- catalog access ----------
+const pkgCache = new Map();
+const pkg = (id) => {
+  if (!pkgCache.has(id)) pkgCache.set(id, fetch(`${BASE}/api/3/action/package_show?id=${encodeURIComponent(id)}`).then(r => { if (!r.ok) throw new Error(id); return r.json(); }).then(j => {
+    const p = j.result;
+    const res = p.resources.filter(r => (r.format || '').toUpperCase() === 'CSV' || /\.csv(\?|$)/i.test(r.url || ''))
+      .map(r => ({name: r.name, url: (r.url || '').replace('/admin/gkan/', '/gkan/'), page: `${BASE}/dataset/${p.name}/resource/${r.id}`, date: dateOf(r.name), created: r.created}))
+      .sort((a, b) => (a.date && b.date) ? a.date - b.date : String(a.created).localeCompare(String(b.created)));
+    return {id: p.name, title: p.title, page: `${BASE}/dataset/${p.name}`, res};
+  }));
+  return pkgCache.get(id);
+};
+const csvCache = new Map();
+let pending = 0, done = 0;
+const tick = () => { statusEl.textContent = pending > done ? `最新のCSVを読み込んでいます… ${done} / ${pending}` : `読み込み完了（${new Date().toLocaleString('ja-JP')}）`; };
+const getCSV = (url) => {
+  if (!csvCache.has(url)) { pending++; tick(); csvCache.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); }).then(b => parseCSV(decode(b))).finally(() => { done++; tick(); })); }
+  return csvCache.get(url);
+};
+const latest = (p) => p.res[p.res.length - 1];
+const oldest = (p) => p.res[0];
+
+// ---------- sources lists ----------
+const used = {};
+const useSrc = (page, p, resList, note) => { (used[page] ||= []).push({p, resList, note}); renderSources(page); };
+const renderSources = (page) => {
+  const ul = $(`[data-sources="${page}"] ul`); if (!ul) return;
+  ul.replaceChildren();
+  for (const {p, resList, note} of used[page]) {
+    const li = document.createElement('li');
+    const a = document.createElement('a'); a.href = p.page; a.textContent = p.title; a.target = '_blank'; a.rel = 'noopener'; li.append(a);
+    if (note) li.append(`（${note}）`);
+    for (const r of resList) {
+      const d = document.createElement('a'); d.className = 'dl'; d.href = r.url; d.textContent = `CSV：${r.name}`; d.rel = 'noopener';
+      li.append(document.createElement('br'), d);
+    }
+    ul.append(li);
+  }
+};
+
+// ---------- chart helpers ----------
+const C1 = 'var(--c1)', C2 = 'var(--c2)', C1S = 'var(--c1s)';
+const setup = (el, h, label) => {
+  el.replaceChildren();
+  const w = el.clientWidth || 600;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h).attr('role', 'img').attr('aria-label', label);
+  const tip = d3.select(el).append('div').attr('class', 'tip');
+  const show = (ev, lines) => {
+    const [x, y] = d3.pointer(ev, el);
+    tip.style('opacity', 1).selectAll('div').data(lines).join('div').text(d => d);
+    const tw = tip.node().offsetWidth;
+    tip.style('left', Math.max(0, Math.min(w - tw, x + 12)) + 'px').style('top', Math.max(0, y - 46) + 'px');
+  };
+  const hide = () => tip.style('opacity', 0);
+  return {svg, w, show, hide};
+};
+const msg = (el, t) => { el.replaceChildren(); const d = document.createElement('div'); d.className = 'msg'; d.textContent = t; el.append(d); };
+const draws = {};   // id -> () => void, redrawn on resize/tab show
+const redraw = () => { for (const [id, fn] of Object.entries(draws)) { const el = document.getElementById(id); if (el && el.offsetParent !== null) fn(el); } };
+const register = (id, fn) => { draws[id] = fn; const el = document.getElementById(id); if (el && el.offsetParent !== null) fn(el); };
+const fail = (id) => (e) => { console.error(e); const el = document.getElementById(id); if (el) msg(el, 'データを読み込めませんでした。時間をおいて再読み込みしてください。'); };
+
+const hbars = (el, rows, label, fmtv, tipLines) => {
+  const bh = 22, m = {t: 4, b: 24}, H = rows.length * bh + m.t + m.b;
+  const {svg, w, show, hide} = setup(el, H, label);
+  const tmp = svg.append('g'); let lw = 0;
+  for (const r of rows) lw = Math.max(lw, tmp.append('text').text(r.k).node().getComputedTextLength());
+  tmp.remove();
+  const l = Math.min(lw + 10, w * 0.38);
+  const x = d3.scaleLinear(d3.extent(rows.flatMap(r => [r.v, 0])), [l + 48, w - 48]).nice();
+  const y = d3.scaleBand(rows.map(r => r.k), [m.t, H - m.b]).padding(0.2);
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(w / 120))).tickSize(-(H - m.t - m.b)).tickFormat(fmtv));
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--muted)');
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', r => x(Math.min(0, r.v))).attr('y', r => y(r.k)).attr('height', y.bandwidth()).attr('width', r => Math.abs(x(r.v) - x(0))).attr('rx', 2)
+    .style('fill', r => r.v >= 0 ? C1 : C2).on('pointermove', (ev, r) => show(ev, tipLines(r))).on('pointerleave', hide);
+  svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'lbl').attr('x', l).attr('y', r => y(r.k) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(r => r.k);
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', r => r.v >= 0 ? x(r.v) + 4 : x(r.v) - 4).attr('text-anchor', r => r.v >= 0 ? 'start' : 'end').attr('y', r => y(r.k) + y.bandwidth() / 2).attr('dy', '0.35em').text(r => fmtv(r.v));
+};
+const groupedBars = (el, rows, keyOf, series, label, tickLabel, tipLines, rot) => {
+  const H = 300, {svg, w, show, hide} = setup(el, H, label);
+  const m = {t: 10, r: 8, b: rot ? 44 : 26, l: 56};
+  const x0 = d3.scaleBand(rows.map(keyOf), [m.l, w - m.r]).padding(0.18);
+  const x1 = d3.scaleBand(series.map(s => s.k), [0, x0.bandwidth()]).padding(0.06);
+  const y = d3.scaleLinear(d3.extent(rows.flatMap(r => [0, ...series.map(s => r[s.k])])), [H - m.b, m.t]).nice();
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(w - m.l - m.r)).tickFormat(d => F(d)));
+  const every = Math.ceil(rows.length / Math.max(4, Math.floor(w / (rot ? 40 : 62))));
+  const ax = svg.append('g').attr('class', 'ax').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x0).tickValues(rows.filter((r, i) => i % every === 0).map(keyOf)).tickFormat(tickLabel));
+  if (rot) ax.selectAll('text').attr('transform', 'rotate(-35)').attr('text-anchor', 'end').attr('dx', '-0.3em').attr('dy', '0.6em');
+  svg.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--muted)');
+  svg.append('g').selectAll('g').data(rows).join('g').attr('transform', r => `translate(${x0(keyOf(r))},0)`)
+    .selectAll('rect').data(r => series.map(s => ({s, v: r[s.k], r}))).join('rect')
+    .attr('x', d => x1(d.s.k)).attr('width', x1.bandwidth()).attr('y', d => y(Math.max(0, d.v))).attr('height', d => Math.abs(y(d.v) - y(0)))
+    .style('fill', d => d.s.c).on('pointermove', (ev, d) => show(ev, tipLines(d.r))).on('pointerleave', hide);
+};
+
+// ---------- 1. population ----------
+const loadDistrictSeries = pkg('koukubetsu-jinkou-setai').then(async p => {
+  const tables = await Promise.all(p.res.map(r => getCSV(r.url).then(rows => ({r, rows}))));
+  const series = tables.map(({r, rows}) => {
+    const h = rows[0], iN = 0, iH = col(h, '世帯数'), iT = col(h, '計');
+    const map = new Map();
+    for (const row of rows.slice(1)) { const n = row[iN]; if (!n) continue; map.set(n, {pop: num(row[iT]), hh: num(row[iH])}); }
+    return {date: r.date, res: r, map};
+  }).filter(s => s.date && s.map.get('全市')).sort((a, b) => a.date - b.date);
+  return {p, series};
+});
+
+loadDistrictSeries.then(({p, series}) => {
+  useSrc('population', p, [latest(p)], `全${p.res.length}時点のCSVを使用`);
+  const last = series[series.length - 1], tot = last.map.get('全市');
+  setK('popDate', fmtDate(last.date)); setK('pop', F(tot.pop)); setK('hh', F(tot.hh)); setK('perHH', (tot.pop / tot.hh).toFixed(2));
+  const yearAgo = series.find(s => s.date.getUTCFullYear() === last.date.getUTCFullYear() - 1 && s.date.getUTCMonth() === last.date.getUTCMonth());
+  if (yearAgo) { const d = tot.pop - yearAgo.map.get('全市').pop; setK('popYoY', `${FS(d)} 人`); }
+  const pts = series.map(s => ({d: s.date, v: s.map.get('全市').pop}));
+  register('ch-popTrend', el => {
+    const H = 280, {svg, w, show, hide} = setup(el, H, '住民基本台帳人口の推移');
+    const m = {t: 16, r: 16, b: 26, l: 66};
+    const x = d3.scaleUtc(d3.extent(pts, r => r.d), [m.l, w - m.r]);
+    const y = d3.scaleLinear([d3.min(pts, r => r.v) * 0.995, d3.max(pts, r => r.v) * 1.003], [H - m.b, m.t]).nice();
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat(d => F(d)));
+    svg.append('g').attr('class', 'ax').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(d3.utcYear.every(w < 500 ? 2 : 1)).tickFormat(d3.utcFormat('%Y')));
+    svg.append('path').datum(pts).attr('fill', 'none').attr('stroke-width', 2.5).style('stroke', C1).attr('d', d3.line(r => x(r.d), r => y(r.v)));
+    svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', r => x(r.d)).attr('cy', r => y(r.v)).attr('r', 4).style('fill', C1)
+      .on('pointermove', (ev, r) => show(ev, [fmtDate(r.d), F(r.v) + ' 人'])).on('pointerleave', hide);
+  });
+}).catch(fail('ch-popTrend'));
+
+pkg('jinkouidou').then(async p => {
+  const r = latest(p); useSrc('population', p, [r]);
+  const rows = await getCSV(r.url); const h = rows[0];
+  const iM = 0, iIn = col(h, x => x.startsWith('転入')), iOut = col(h, x => x.startsWith('転出')), iB = col(h, '出生'), iD = col(h, '死亡');
+  const by = new Map();
+  for (const row of rows.slice(1)) {
+    const m = row[iM].match(/(\d{4})年(\d{1,2})月/); if (!m) continue;
+    const a = by.get(m[1]) || {year: m[1], n: 0, births: 0, deaths: 0, in: 0, out: 0};
+    a.n++; a.births += num(row[iB]) || 0; a.deaths += num(row[iD]) || 0; a.in += num(row[iIn]) || 0; a.out += num(row[iOut]) || 0;
+    by.set(m[1], a);
+  }
+  const years = [...by.values()].filter(a => a.n === 12).map(a => ({...a, natural: a.births - a.deaths, social: a.in - a.out}));
+  const ly = years[years.length - 1];
+  setK('lastYear', ly.year); setK('births', F(ly.births)); setK('deaths', F(ly.deaths)); setK('natural', FS(ly.natural)); setK('social', FS(ly.social));
+  register('ch-yearly', el => groupedBars(el, years, r => r.year, [{k: 'natural', c: C1}, {k: 'social', c: C2}], '暦年の自然増減と社会増減', d => d,
+    r => [r.year + '年', '自然増減 ' + FS(r.natural), '社会増減 ' + FS(r.social), `出生 ${F(r.births)}／死亡 ${F(r.deaths)}`]));
+}).catch(fail('ch-yearly'));
+
+// ---------- 2. age ----------
+pkg('nenreibetsu-jinkou').then(async p => {
+  const rNew = latest(p), rOld = oldest(p);
+  useSrc('age', p, rNew === rOld ? [rNew] : [rNew, rOld]);
+  const load = async (r) => {
+    const rows = await getCSV(r.url); const h = rows[0]; const iM = col(h, '男'), iF = col(h, '女');
+    const out = new Map();
+    for (const row of rows.slice(1)) { const m = row[0].match(/^(\d+)歳/); if (!m) continue; const a = Math.min(100, +m[1]); const o = out.get(a) || {m: 0, f: 0}; o.m += num(row[iM]) || 0; o.f += num(row[iF]) || 0; out.set(a, o); }
+    return out;
+  };
+  const [A, B] = await Promise.all([load(rNew), load(rOld)]);
+  setK('ageNew', fmtYM(rNew.date)); setK('ageOld', fmtYM(rOld.date));
+  const share = (M) => { let t = 0, o65 = 0, o75 = 0, u15 = 0; for (const [a, v] of M) { const n = v.m + v.f; t += n; if (a >= 65) o65 += n; if (a >= 75) o75 += n; if (a < 15) u15 += n; } return {s65: o65 / t * 100, s75: o75 / t * 100, su15: u15 / t * 100}; };
+  const sn = share(A), so = share(B);
+  for (const k of ['s65', 's75', 'su15']) { setK(k, P1(sn[k]) + '%'); setK(k + 'o', P1(so[k]) + '%'); }
+  const rows = d3.range(0, 101).map(a => ({a, m: A.get(a)?.m || 0, f: A.get(a)?.f || 0, m0: B.get(a)?.m || 0, f0: B.get(a)?.f || 0}));
+  register('ch-pyramid', el => {
+    const H = 480, {svg, w, show, hide} = setup(el, H, '人口ピラミッド');
+    const m = {t: 6, b: 24}, mid = w / 2, gap = 30;
+    const mx = d3.max(rows, r => Math.max(r.m, r.f, r.m0, r.f0));
+    const xs = d3.scaleLinear([0, mx], [0, mid - gap / 2 - 6]);
+    const y = d3.scaleBand(rows.map(r => r.a), [H - m.b, m.t]).padding(0.08);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', r => mid - gap / 2 - xs(r.m)).attr('y', r => y(r.a)).attr('width', r => xs(r.m)).attr('height', y.bandwidth()).style('fill', C1);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', mid + gap / 2).attr('y', r => y(r.a)).attr('width', r => xs(r.f)).attr('height', y.bandwidth()).style('fill', C2);
+    const pts = (side) => rows.flatMap(r => { const v = side < 0 ? r.m0 : r.f0; const xx = side < 0 ? mid - gap / 2 - xs(v) : mid + gap / 2 + xs(v); return [[xx, y(r.a) + y.step()], [xx, y(r.a)]]; });
+    for (const s of [-1, 1]) svg.append('path').attr('d', d3.line()(pts(s))).attr('fill', 'none').style('stroke', 'var(--ink)').attr('stroke-width', 1.2);
+    for (const a of [0, 20, 40, 60, 80, 100]) svg.append('text').attr('x', mid).attr('y', y(a) + y.bandwidth()).attr('text-anchor', 'middle').text(a === 100 ? '100+' : a);
+    for (const t of xs.ticks(3).filter(t => t > 0)) for (const s of [-1, 1]) svg.append('text').attr('x', mid + s * (gap / 2 + xs(t))).attr('y', H - 6).attr('text-anchor', 'middle').text(F(t));
+    svg.append('text').attr('x', 4).attr('y', 14).attr('class', 'lbl').text('男性');
+    svg.append('text').attr('x', w - 4).attr('y', 14).attr('text-anchor', 'end').attr('class', 'lbl').text('女性');
+    svg.append('rect').attr('x', 0).attr('y', m.t).attr('width', w).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', ev => { const py = d3.pointer(ev)[1]; const i = Math.max(0, Math.min(100, Math.floor((H - m.b - py) / y.step()))); const r = rows[i];
+        show(ev, [r.a === 100 ? '100歳以上' : r.a + '歳', `男性 ${F(r.m)}（${fmtYM(rOld.date)} ${F(r.m0)}）`, `女性 ${F(r.f)}（${fmtYM(rOld.date)} ${F(r.f0)}）`]); })
+      .on('pointerleave', hide);
+  });
+}).catch(fail('ch-pyramid'));
+
+// ---------- 3. districts ----------
+const lastOf = async (id) => { const p = await pkg(id); const r = latest(p); const rows = await getCSV(r.url); return {p, r, rows}; };
+const tableTotals = (rows) => { const h = rows[0]; const i = col(h, x => x.endsWith('計')); const m = new Map(); for (const row of rows.slice(1)) if (row[0] && num(row[i]) != null) m.set(row[0], num(row[i])); return m; };
+Promise.all([loadDistrictSeries, lastOf('kokusyusei'), lastOf('kokusibo')]).then(([{p, series}, B, D]) => {
+  const first = series[0], last = series[series.length - 1];
+  useSrc('districts', p, [last.res, first.res]);
+  useSrc('districts', B.p, [B.r]); useSrc('districts', D.p, [D.r]);
+  const births = tableTotals(B.rows), deaths = tableTotals(D.rows);
+  setK('distFrom', fmtDate(first.date)); setK('distTo', fmtDate(last.date));
+  setK('bdPeriod', B.r.name.replace(/^.*（|）.*$/g, '').replace('の合計', ''));
+  const rows = [...last.map].filter(([n]) => n !== '全市' && first.map.has(n)).map(([n, v]) => {
+    const a = first.map.get(n).pop; return {name: n, pop: v.pop, hh: v.hh, chg: v.pop - a, pct: (v.pop - a) / a * 100, births: births.get(n), deaths: deaths.get(n), from: a};
+  });
+  const s = [...rows].sort((a, b) => b.pct - a.pct);
+  setK('growing', rows.filter(r => r.chg > 0).length); setK('nDist', rows.length);
+  setK('topGain', s[0].name); setK('topGainPct', PS(s[0].pct) + '%'); setK('topLoss', s[s.length - 1].name); setK('topLossPct', PS(s[s.length - 1].pct) + '%');
+  register('ch-distBars', el => hbars(el, [...s.slice(0, 10), ...s.slice(-10)].map(r => ({k: r.name, v: r.pct, r})), '校区別の人口増減率', d => PS(d) + '%',
+    d => [d.k, `${F(d.r.from)} → ${F(d.r.pop)} 人`, `${FS(d.r.chg)} 人（${PS(d.v)}%）`]));
+  let sort = {k: 'pct', dir: -1};
+  const tb = $('#distTable tbody'), ths = document.querySelectorAll('#distTable th');
+  const fill = () => {
+    const sorted = [...rows].sort((a, b) => sort.k === 'name' ? sort.dir * a.name.localeCompare(b.name, 'ja') : sort.dir * ((a[sort.k] ?? -1e9) - (b[sort.k] ?? -1e9)));
+    tb.replaceChildren(...sorted.map(r => { const tr = document.createElement('tr'); [r.name, F(r.pop), FS(r.chg), PS(r.pct) + '%', F(r.hh), r.births == null ? '—' : F(r.births), r.deaths == null ? '—' : F(r.deaths)].forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i === 2 || i === 3) td.className = r.chg >= 0 ? 'up' : 'down'; tr.append(td); }); return tr; }));
+    for (const th of ths) th.toggleAttribute('aria-sort', th.dataset.sort === sort.k), th.dataset.sort === sort.k && th.setAttribute('aria-sort', sort.dir > 0 ? 'ascending' : 'descending');
+  };
+  for (const th of ths) th.addEventListener('click', () => { const k = th.dataset.sort; sort = {k, dir: sort.k === k ? -sort.dir : (k === 'name' ? 1 : -1)}; fill(); });
+  fill();
+}).catch(fail('ch-distBars'));
+
+// ---------- 4. migration ----------
+Promise.all(['kennaitensyutu5', 'kennaitennyu5', 'kengaitensyutu', 'kengaitennyu5', 'daitositensyutu5', 'daitositennyu5'].map(lastOf)).then(all => {
+  for (const x of all) useSrc('migration', x.p, [x.r]);
+  setK('migPeriod', all[0].r.name.replace(/^.*（|）.*$/g, '').replace('までの合計', ''));
+  const tbl = ({rows}) => {
+    const h = rows[0], iK = col(h, '区分'), iT = col(h, '計');
+    const bands = h.slice(iT + 1).map(b => b.replace(/歳$/, ''));
+    const m = new Map();
+    for (const row of rows.slice(1)) if (row[iK] === '計') m.set(row[0], {total: num(row[iT]) || 0, ages: row.slice(iT + 1).map(v => num(v) || 0)});
+    return {bands, m};
+  };
+  const [kOut, kIn, gOut, gIn, dOut, dIn] = all.map(tbl);
+  // collapse 100+ bands
+  const bands = kOut.bands; const cut = bands.findIndex(b => /^100/.test(b));
+  const fold = (a) => cut < 0 ? a : [...a.slice(0, cut), d3.sum(a.slice(cut))];
+  const labels = cut < 0 ? bands : [...bands.slice(0, cut), '100~'];
+  const allOut = fold(kOut.m.get('全国計').ages), allIn = fold(kIn.m.get('全国計').ages);
+  const abOut = fold(gOut.m.get('国外計')?.ages || allOut.map(() => 0)), abIn = fold(gIn.m.get('国外計')?.ages || allIn.map(() => 0));
+  const ageRows = labels.map((b, i) => ({band: b, dom: (allIn[i] - abIn[i]) - (allOut[i] - abOut[i]), abr: abIn[i] - abOut[i]}));
+  const dom = d3.sum(ageRows, r => r.dom), abr = d3.sum(ageRows, r => r.abr);
+  const young = d3.sum(ageRows.filter(r => /^2[05]~/.test(r.band)), r => r.dom);
+  setK('migAll', FS(dom + abr)); setK('migAbr', FS(abr)); setK('migDom', FS(dom)); setK('migYoung', FS(young));
+  const lab = b => b.replace('~', '〜');
+  register('ch-migAge', el => groupedBars(el, ageRows, r => r.band, [{k: 'dom', c: C1}, {k: 'abr', c: C2}], '年齢別の転入超過と転出超過', lab,
+    r => [lab(r.band) + '歳', '国内 ' + FS(r.dom), '国外 ' + FS(r.abr)], true));
+  const places = (O, I, skip) => [...O.m].filter(([k]) => !skip.test(k)).map(([k, v]) => { const i = I.m.get(k)?.total || 0; return {k, v: i - v.total, out: v.total, in: i}; }).sort((a, b) => a.v - b.v);
+  const tipP = d => [d.k, `転出 ${F(d.out)}／転入 ${F(d.in)}`, `差 ${FS(d.v)} 人`];
+  register('ch-migCity', el => hbars(el, places(dOut, dIn, /計$/), '大都市との転入超過と転出超過', d => FS(d), tipP));
+  register('ch-migPref', el => hbars(el, places(kOut, kIn, /計$/).filter(r => Math.abs(r.v) >= 20), '県内市町との転入超過と転出超過', d => FS(d), tipP));
+}).catch(e => { fail('ch-migAge')(e); fail('ch-migCity')(e); fail('ch-migPref')(e); });
+
+// ---------- 5. foreign ----------
+pkg('kokusekibetu').then(async p => {
+  const loaded = await Promise.all(p.res.map(r => getCSV(r.url).then(rows => ({r, rows}))));
+  const years = loaded.filter(x => x.r.date).map(({r, rows}) => {
+    const h = rows[0], iV = Math.max(1, col(h, x => /人/.test(x)));
+    const m = new Map(); let total = null;
+    for (const row of rows.slice(1)) { const n = row[0], v = num(row[iV]); if (!n || v == null) continue; if (/^総/.test(n)) total = v; else m.set(n, (m.get(n) || 0) + v); }
+    return {date: r.date, r, m, total: total ?? d3.sum([...m.values()])};
+  }).sort((a, b) => a.date - b.date);
+  const N = years[years.length - 1], O = years[0];
+  useSrc('foreign', p, [N.r], `全${p.res.length}時点のCSVを使用`);
+  setK('fNewDate', fmtDate(N.date)); setK('fOldDate', fmtDate(O.date));
+  setK('fNow', F(N.total)); setK('fGrow', `${FS(N.total - O.total)} 人（${PS((N.total - O.total) / O.total * 100)}%）`);
+  setK('fCount', [...N.m.values()].filter(v => v > 0).length);
+  const top = [...N.m].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, v]) => ({k, v, o: O.m.get(k)}));
+  setK('fTop', top[0].k); setK('fTopShare', `全体の ${P1(top[0].v / N.total * 100)}%（${F(top[0].v)} 人）`);
+  const pts = years.map(y => ({d: y.date, v: y.total}));
+  register('ch-fLine', el => {
+    const H = 300, {svg, w, show, hide} = setup(el, H, '外国人住民数の推移');
+    const m = {t: 24, r: 20, b: 26, l: 60};
+    const x = d3.scalePoint(pts.map(r => r.d.getUTCFullYear()), [m.l, w - m.r]);
+    const y = d3.scaleLinear([0, d3.max(pts, r => r.v) * 1.12], [H - m.b, m.t]).nice();
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat(d => F(d)));
+    svg.append('g').attr('class', 'ax').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat(d => d));
+    svg.append('path').datum(pts).attr('fill', 'none').attr('stroke-width', 2.5).style('stroke', C1).attr('d', d3.line(r => x(r.d.getUTCFullYear()), r => y(r.v)));
+    svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', r => x(r.d.getUTCFullYear())).attr('cy', r => y(r.v)).attr('r', 5).style('fill', C1)
+      .on('pointermove', (ev, r) => show(ev, [fmtDate(r.d), F(r.v) + ' 人'])).on('pointerleave', hide);
+    const L = pts[pts.length - 1];
+    svg.append('text').attr('class', 'lbl').attr('x', x(L.d.getUTCFullYear())).attr('y', y(L.v) - 12).attr('text-anchor', 'end').style('font-weight', 700).text(F(L.v) + ' 人');
+  });
+  // paired horizontal bars: label row above, two bars, change on right
+  register('ch-fNat', el => {
+    const rowH = 48, m = {t: 4, b: 6}, H = top.length * rowH + m.t + m.b;
+    const {svg, w, show, hide} = setup(el, H, `国籍別の上位10か国、${fmtYM(N.date)}と${fmtYM(O.date)}`);
+    const right = w < 420 ? 96 : 130;
+    const x = d3.scaleLinear([0, d3.max(top, r => Math.max(r.v, r.o || 0))], [0, w - right - 56]);
+    const g = svg.selectAll('g.row').data(top).join('g').attr('class', 'row').attr('transform', (r, i) => `translate(0,${m.t + i * rowH})`);
+    g.append('text').attr('class', 'lbl').attr('x', 0).attr('y', 13).style('font-weight', 500).text((r, i) => `${i + 1}. ${r.k}`);
+    g.append('rect').attr('x', 0).attr('y', 18).attr('height', 14).attr('rx', 2).attr('width', r => Math.max(1, x(r.v))).style('fill', C1);
+    g.append('text').attr('class', 'lbl').attr('x', r => x(r.v) + 6).attr('y', 29).style('font-weight', 700).text(r => F(r.v));
+    g.append('rect').attr('x', 0).attr('y', 34).attr('height', 7).attr('rx', 2).attr('width', r => Math.max(r.o ? 1 : 0, x(r.o || 0))).style('fill', C1S);
+    g.append('text').attr('x', r => x(r.o || 0) + 6).attr('y', 41).style('font-size', '11px').text(r => r.o == null ? 'データなし' : F(r.o));
+    g.append('text').attr('x', w).attr('y', 29).attr('text-anchor', 'end').style('font-weight', 700)
+      .style('fill', r => r.o == null ? 'var(--muted)' : (r.v - r.o >= 0 ? 'var(--up)' : 'var(--down)'))
+      .text(r => r.o == null ? '—' : (r.o > 0 ? `${FS(r.v - r.o)}（${PS((r.v - r.o) / r.o * 100)}%）` : FS(r.v - r.o)))
+      .each(function () { if (w < 420) d3.select(this).text(d => d.o == null ? '—' : FS(d.v - d.o)); });
+    g.append('rect').attr('x', 0).attr('y', 0).attr('width', w).attr('height', rowH).attr('fill', 'transparent')
+      .on('pointermove', (ev, r) => show(ev, [r.k, `${fmtYM(N.date)} ${F(r.v)} 人`, `${fmtYM(O.date)} ${r.o == null ? 'データなし' : F(r.o) + ' 人'}`])).on('pointerleave', hide);
+  });
+}).catch(e => { fail('ch-fLine')(e); fail('ch-fNat')(e); });
+
+// ---------- tabs ----------
+const tabs = document.querySelectorAll('nav.tabs a');
+const showTab = () => {
+  const id = (location.hash || '#population').slice(1);
+  const ok = [...tabs].some(a => a.dataset.tab === id) ? id : 'population';
+  for (const a of tabs) a.toggleAttribute('aria-current', a.dataset.tab === ok), a.dataset.tab === ok && a.setAttribute('aria-current', 'page');
+  for (const s of document.querySelectorAll('section.page')) s.hidden = s.id !== ok;
+  redraw();
+};
+window.addEventListener('hashchange', showTab);
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redraw, 150); });
+window.addEventListener('beforeprint', () => { for (const s of document.querySelectorAll('section.page')) s.hidden = false; redraw(); });
+window.addEventListener('afterprint', showTab);
+showTab();
+}
+</script>
+</body>
+</html>
