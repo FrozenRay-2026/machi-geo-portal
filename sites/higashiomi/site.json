@@ -1,0 +1,49 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。東近江市が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 1000,
+  "catalogAllFq": "organization:252131",
+  "catalogDatasetUrl": "https://data.bodik.jp/ja/dataset/",
+  "catalogFq": "organization:252131",
+  "center": [
+   35.1126,
+   136.2076
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "施設・行政",
+   "まちづくり",
+   "その他"
+  ],
+  "orgName": "東近江市",
+  "useProxy": true,
+  "zoom": 12
+ },
+ "catalogName": "東近江市オープンデータカタログサイト",
+ "catalogUrl": "https://odcs.bodik.jp/252131/",
+ "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/252131/\" target=\"_blank\" rel=\"noopener\">東近江市オープンデータカタログサイト</a>で公開されている東近江市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "東近江市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "地図形式（GeoJSON等）のデータセットはないため、地図一覧は空でカタログページのみ全153件を閲覧・ダウンロードできる。",
+ "readmeIntro": "東近江市オープンデータカタログ（BODIK）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "BODIK（data.bodik.jp）はCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。\n\n- `/proxy/api/<action>?...` → `https://data.bodik.jp/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → データファイル（`https://data.bodik.jp` 配下のみ許可。他ホストは403）",
+ "searchExamples": "避難、施設",
+ "sizeNote": "件数の多いデータは読み込み前に確認が出ます。",
+ "title": "東近江市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、東近江市とは関係がありません。",
+ "unofficialNote": "東近江市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "data.bodik.jp",
+  "dataHost": "data.bodik.jp",
+  "userAgent": "higashiomi-open-data-map"
+ },
+ "zipPath": "higashiomi-open-data-map.zip"
+}
