@@ -1,0 +1,48 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。豊中市が公開しているオープンデータをカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogAllFq": "organization:272035",
+  "catalogDatasetUrl": "https://data.bodik.jp/ja/dataset/",
+  "catalogFq": "organization:272035 AND res_format:GeoJSON",
+  "center": [
+   34.78,
+   135.47
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "交通",
+   "観光・文化",
+   "施設・行政",
+   "まちづくり",
+   "その他"
+  ],
+  "orgName": "豊中市",
+  "useProxy": true,
+  "zoom": 13
+ },
+ "catalogName": "豊中市オープンデータカタログサイト",
+ "catalogUrl": "https://odcs.bodik.jp/272035/",
+ "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/272035/\" target=\"_blank\" rel=\"noopener\">豊中市オープンデータカタログサイト</a>で公開されている豊中市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "豊中市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "GeoJSON保有4データセット全件（自治会エリア（豊中市）、投票区（豊中市）、中学校区（豊中市）、小学校区（豊中市））。",
+ "readmeIntro": "豊中市オープンデータカタログ（BODIK）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "BODIK（data.bodik.jp）はCORSが開いていないため、カタログAPIとGeoJSONは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。\n\n- `/proxy/api/<action>?...` → `https://data.bodik.jp/api/3/action/<action>?...`\n- `/proxy/data?url=<encoded>` → GeoJSONファイル（`https://data.bodik.jp` 配下のみ許可。他ホストは403）",
+ "searchExamples": "自治会、投票区、校区",
+ "sizeNote": "件数の多いデータは読み込み前に確認が出ます。",
+ "title": "豊中市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、豊中市とは関係がありません。",
+ "unofficialNote": "豊中市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "data.bodik.jp",
+  "dataHost": "data.bodik.jp",
+  "userAgent": "toyonaka-open-data-map"
+ },
+ "zipPath": "toyonaka-open-data-map.zip"
+}
