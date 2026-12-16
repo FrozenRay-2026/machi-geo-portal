@@ -29,20 +29,29 @@
 
   <div class="catalog-layout">
   <aside class="catalog-sidebar">
-    <details id="catalogFormat" class="format-filter" open>
+    <details id="catalogFormat" class="format-filter side-filter" open>
       <summary aria-label="データ形式で絞り込み">データ形式<span id="catalogFormatLabel" class="format-selected"></span></summary>
       <div id="catalogFormatList" class="format-list" role="group" aria-label="データ形式（複数選択可）"></div>
+    </details>
+    <details id="catalogFreshWrap" class="side-filter fresh-filter" open>
+      <summary aria-label="更新時期で絞り込み">更新時期<span id="catalogFreshLabel" class="format-selected"></span></summary>
+      <div class="side-filter-body">
+        <select id="catalogFresh" aria-label="更新時期で絞り込み">
+          <option value="">指定なし</option>
+          <option value="month">1ヶ月以内に更新</option>
+          <option value="year">1年以内に更新</option>
+          <option value="3year">3年以内に更新</option>
+        </select>
+      </div>
+    </details>
+    <details id="catalogField" class="side-filter field-filter" open>
+      <summary aria-label="大項目（分野）で絞り込み">大項目<span id="catalogFieldLabel" class="format-selected"></span></summary>
+      <div id="catalogFieldList" class="format-list field-list" role="group" aria-label="大項目（分野、複数選択可）"></div>
     </details>
   </aside>
   <div class="catalog-content">
   <div class="catalog-tools">
     <input id="catalogSearch" type="search" placeholder="キーワードで探す（例：{{searchExamples}}）" aria-label="データセット検索">
-    <select id="catalogFresh" aria-label="更新時期で絞り込み">
-      <option value="">更新時期：指定なし</option>
-      <option value="month">1ヶ月以内に更新</option>
-      <option value="year">1年以内に更新</option>
-      <option value="3year">3年以内に更新</option>
-    </select>
     <select id="catalogView" aria-label="表示方法">
       <option value="hierarchy">階層表示</option>
       <option value="flat">一覧表示</option>
@@ -54,7 +63,7 @@
       <option value="title-desc">名前の降順</option>
     </select>
   </div>
-  <p class="fresh-legend">更新の新しさ（色の点）：<span class="fresh-dot fresh-week" aria-hidden="true"></span>1週間以内<span class="fresh-dot fresh-month" aria-hidden="true"></span>1ヶ月以内<span class="fresh-dot fresh-year" aria-hidden="true"></span>1年以内<span class="fresh-dot fresh-old" aria-hidden="true"></span>それ以前。「新着」は1ヶ月以内に更新されたものです。</p>
+  <p class="fresh-legend">更新の新しさ（色の点）：<span class="fresh-dot fresh-month" aria-hidden="true"></span>1ヶ月以内<span class="fresh-dot fresh-year" aria-hidden="true"></span>1年以内<span class="fresh-dot fresh-3year" aria-hidden="true"></span>3年以内<span class="fresh-dot fresh-old" aria-hidden="true"></span>それ以降。「新着」は1ヶ月以内に更新されたものです。</p>
   <p id="catalogCount" class="catalog-count" role="status">データセット一覧を読み込み中…</p>
   <div id="catalogList" class="catalog-list"></div>
   <button id="catalogMore" type="button" class="catalog-more" hidden>もっと見る</button>

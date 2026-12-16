@@ -13,7 +13,9 @@ SPDX-License-Identifier: GPL-3.0-or-later (see LICENSE) */
   → リソース（最小単位＝同じデータの別形式ファイルの集まり）。子数の上限は設けず、意味のない分割・併合・
   範囲分割はしない
 - 件数対策は検索・並び替え・形式フィルタ・30件ずつの遅延表示。
-  検索・フィルタ中は階層を横断してフラット表示する
+  形式・更新時期・大項目（分野）フィルタ中も階層表示のまま該当しない
+  枝を隠す（伊藤さん指示 2026-12-16）。キーワード検索中と一覧表示
+  指定時のみ階層を横断してフラット表示する
 - シリーズは年度・地区・年代等の系列に加え、GTFS等の規格・共通接尾辞、
   統計年鑑等の刊行物（章・版をまとめる。表記ゆれ・誤記も吸収）、
   世論調査・基礎調査等の調査刊行物（テーマ別・回別をまとめる）を束ねる。
@@ -41,6 +43,11 @@ const formatListEl = document.getElementById('catalogFormatList');
 const formatLabelEl = document.getElementById('catalogFormatLabel');
 const sortEl = document.getElementById('catalogSort');
 const freshEl = document.getElementById('catalogFresh');
+const freshWrapEl = document.getElementById('catalogFreshWrap');
+const freshLabelEl = document.getElementById('catalogFreshLabel');
+const fieldEl = document.getElementById('catalogField');
+const fieldListEl = document.getElementById('catalogFieldList');
+const fieldLabelEl = document.getElementById('catalogFieldLabel');
 const viewEl = document.getElementById('catalogView');
 const moreBtn = document.getElementById('catalogMore');
 
@@ -53,6 +60,7 @@ let applyingUrl = false;
 const openSections = new Set();
 const openDatasets = new Set();
 const selectedFormats = new Set();
+const selectedFields = new Set();
 const scrollByUrl = new Map();
 
 const esc = (s) => String(s == null? '': s).replace(/[&<>"']/g, (c) => ({
@@ -69,12 +77,14 @@ if (!s) return '';
 const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);
 return m? `${m[1]}/${m[2]}/${m[3]}`: '';
 };
-/* 更新の新しさ表示（伊藤さん決定 2026-12-16）:
-   色の点＝1週間以内:赤／1ヶ月以内:橙／1年以内:緑／それ以前:灰。
-   1ヶ月以内は「新着」バッジも付ける。判定はリソースの更新日時
-   （last_modified、無ければ created）。データセット・シリーズ・分野は
-   配下リソースの最新更新で判定する（リソースに日時が無ければ
-   データセットの metadata_modified で代用） */
+/* 更新の新しさ表示（伊藤さん決定 2026-12-16、同日仕様変更）:
+   色の点＝1ヶ月以内:赤／1年以内:黄／3年以内:緑／それ以降:灰。
+   点はグループ（分野）・シリーズの名称のすぐ左にだけ付ける。
+   「新着」バッジは1ヶ月以内更新のとき、最小単位（データセット）と
+   リソースの名称に空白を空けて右に付ける。グループ・シリーズには付けない。
+   判定はリソースの更新日時（last_modified、無ければ created）。
+   グループ・シリーズ・データセットは配下リソースの最新更新で判定する
+   （リソースに日時が無ければデータセットの metadata_modified で代用） */
 const DAY_MS = 86400000;
 const parseTime = (v) => { const t = Date.parse(v || ''); return isNaN(t) ? 0 : t; };
 const resourceTime = (r) => parseTime(r.last_modified || r.created);
@@ -83,41 +93,58 @@ const datasetLatestTime = (ds) => {
   for (const r of ds.resources || []) t = Math.max(t, resourceTime(r));
   return t || parseTime(ds.metadata_modified);
 };
-const FRESH_LABEL = { week: '1週間以内に更新', month: '1ヶ月以内に更新', year: '1年以内に更新', old: '1年以上前に更新' };
+const FRESH_LABEL = { month: '1ヶ月以内に更新', year: '1年以内に更新', '3year': '3年以内に更新', old: '3年以上前に更新' };
 const freshTier = (t) => {
   if (!t) return null;
   const age = (Date.now() - t) / DAY_MS;
-  if (age <= 7) return 'week';
   if (age <= 30) return 'month';
   if (age <= 365) return 'year';
+  if (age <= 365 * 3) return '3year';
   return 'old';
 };
-/* 色の点＋（1ヶ月以内なら）新着バッジ。title/ariaに更新日を出す */
-const freshMarkHtml = (t, dateStr) => {
+const freshLabel = (t, dateStr) => `更新: ${dateStr || ''}（${FRESH_LABEL[freshTier(t)]}）`;
+/* 色の点（グループ・シリーズ用。名称のすぐ左に置く） */
+const freshDotHtml = (t, dateStr) => {
   const tier = freshTier(t);
   if (!tier) return '';
-  const label = `更新: ${dateStr || ''}（${FRESH_LABEL[tier]}）`;
-  const badge = (tier === 'week' || tier === 'month')
-    ? `<span class="badge ds-new" title="${esc(label)}">新着</span>` : '';
-  /* 点＋新着バッジは名称のすぐ右に置く（伊藤さん指示 2026-12-16） */
-  return `<span class="fresh-mark"><span class="fresh-dot fresh-${tier}" role="img" aria-label="${esc(label)}" title="${esc(label)}"></span>${badge}</span>`;
+  const label = freshLabel(t, dateStr);
+  return `<span class="fresh-dot fresh-${tier}" role="img" aria-label="${esc(label)}" title="${esc(label)}"></span>`;
 };
-const freshMarkOfDataset = (ds) => {
+/* 新着バッジ（最小単位・リソース用。1ヶ月以内のみ、名称に空白を空けて右） */
+const freshBadgeHtml = (t, dateStr) => {
+  if (freshTier(t) !== 'month') return '';
+  return `<span class="badge ds-new" title="${esc(freshLabel(t, dateStr))}">新着</span>`;
+};
+const latestOfDataset = (ds) => {
   let t = 0; let dateStr = '';
   for (const r of ds.resources || []) {
     const rt = resourceTime(r);
     if (rt > t) { t = rt; dateStr = fmtDate(r.last_modified || r.created); }
   }
   if (!t) { t = parseTime(ds.metadata_modified); dateStr = fmtDate(ds.metadata_modified); }
-  return freshMarkHtml(t, dateStr);
+  return { t, dateStr };
 };
-const freshMarkOfDatasets = (list) => {
+const freshBadgeOfDataset = (ds) => {
+  const { t, dateStr } = latestOfDataset(ds);
+  return freshBadgeHtml(t, dateStr);
+};
+const freshDotOfDatasets = (list) => {
   let best = null; let bt = 0;
   for (const ds of list) {
     const t = datasetLatestTime(ds);
     if (t > bt) { bt = t; best = ds; }
   }
-  return best ? freshMarkOfDataset(best) : '';
+  if (!best) return '';
+  const { t, dateStr } = latestOfDataset(best);
+  return freshDotHtml(t, dateStr);
+};
+const freshDotOfResources = (list) => {
+  let t = 0; let dateStr = '';
+  for (const r of list || []) {
+    const rt = resourceTime(r);
+    if (rt > t) { t = rt; dateStr = fmtDate(r.last_modified || r.created); }
+  }
+  return freshDotHtml(t, dateStr);
 };
 /* 更新時期の絞り込み（選択肢→日数） */
 const FRESH_PERIODS = { month: 30, year: 365, '3year': 365 * 3 };
@@ -127,10 +154,19 @@ const freshDays = () => (freshEl ? FRESH_PERIODS[freshEl.value] || 0 : 0);
    空欄のときはURL・ファイル名の拡張子から補う（「その他」に落とさない） */
 const KNOWN_EXTS = new Set(['PDF', 'CSV', 'TSV', 'XLS', 'XLSX', 'XLSM', 'DOC', 'DOCX',
 'PPT', 'PPTX', 'ZIP', 'GEOJSON', 'JSON', 'XML', 'KML', 'KMZ', 'SHP', 'DBF', 'PRJ',
-'SHX', 'TXT', 'HTML', 'HTM', 'JPG', 'JPEG', 'PNG', 'GIF', 'WEBP', 'SVG', 'MP4',
+'SHX', 'FGB', 'TXT', 'HTML', 'HTM', 'JPG', 'JPEG', 'PNG', 'GIF', 'WEBP', 'SVG', 'MP4',
 'DXF', 'RDF', 'GTFS', 'GML', 'ODS', 'ODT', 'WEBM', 'MOV', 'MP3', 'WAV', 'OGG', 'M4A']);
 const formatOf = (r) => {
-const f = String(r.format || '').trim().toUpperCase().replace(/^\./, '');
+let f = String(r.format || '').trim().toUpperCase().replace(/^\./, '');
+/* 表記ゆれを正規化する（FlatGeobuf→FGB、Shapefile→SHP） */
+if (f === 'FLATGEOBUF') f = 'FGB';
+if (f === 'SHAPE' || f === 'SHAPEFILE') f = 'SHP';
+/* シェープファイルZIPは形式がZIPと書かれていることがあるため、
+   名前・URLの手がかり（.shp.zip／シェープ等）があればSHPに分類する
+   （左バーの形式フィルタに出し、「その他」やZIPに落とさない） */
+if ((f === 'ZIP' || !f || f === 'その他') &&
+/(\.shp(\.zip)?($|[?#\s])|shapefile|シェープ|(^|[^a-z])shp([^a-z]|$))/i
+.test(`${r.name || ''} ${r.url || ''}`)) return 'SHP';
 if (f && f !== 'その他') return f;
 for (const s of [r.url, r.name]) {
 const m = String(s || '').split(/[?#]/)[0].match(/\.([A-Za-z0-9]{2,7})$/);
@@ -165,7 +201,8 @@ window.gtag('event', name, Object.assign({ municipality: SITE_KEY }, params || {
 const datasetKey = (ds) => ds.name || ds.id || '';
 const fileCountOf = (list) => list.reduce((n, ds) => n + (ds.resources || []).length, 0);
 
-/* 検索状態のURL同期。パラメータ: q / format(カンマ区切り複数) / fresh / sort / view / open(カンマ区切り複数)。
+/* 検索状態のURL同期。パラメータ: q / format(カンマ区切り複数) / fresh /
+   field(カンマ区切り複数) / sort / view / open(カンマ区切り複数)。
    既定値（sort=modified、view=hierarchy）は省略する */
 function currentUrl() {
 const p = new URLSearchParams();
@@ -173,6 +210,7 @@ const q = searchEl.value.trim();
 if (q) p.set('q', q);
 if (selectedFormats.size) p.set('format', [...selectedFormats].join(','));
 if (freshEl && freshEl.value) p.set('fresh', freshEl.value);
+if (selectedFields.size) p.set('field', [...selectedFields].join(','));
 if (sortEl.value && sortEl.value !== 'modified') p.set('sort', sortEl.value);
 if (viewEl && viewEl.value && viewEl.value !== 'hierarchy') p.set('view', viewEl.value);
 if (openDatasets.size) p.set('open', [...openDatasets].join(','));
@@ -194,12 +232,18 @@ for (const f of (p.get('format') || '').split(',')) {
 if (f.trim()) selectedFormats.add(f.trim().toUpperCase());
 }
 if (freshEl) freshEl.value = FRESH_PERIODS[p.get('fresh')] ? p.get('fresh') : '';
+selectedFields.clear();
+for (const f of (p.get('field') || '').split(',')) {
+if (FIELD_ORDER.includes(f.trim())) selectedFields.add(f.trim());
+}
 /* 旧値 resources は廃止。来ても既定の新しい順に落とす */
 sortEl.value = ['modified-asc', 'title', 'title-desc'].includes(p.get('sort')) ? p.get('sort') : 'modified';
 if (viewEl) viewEl.value = p.get('view') === 'flat' ? 'flat' : 'hierarchy';
 openDatasets.clear();
 for (const n of (p.get('open') || '').split(',')) if (n) openDatasets.add(n);
 syncFormatUi();
+syncFieldUi();
+syncFreshUi();
 }
 function syncFormatUi() {
 if (formatListEl) {
@@ -214,6 +258,25 @@ formatLabelEl.textContent = selectedFormats.size
 if (formatListEl) {
 const clear = formatListEl.querySelector('.format-clear');
 if (clear) clear.disabled = !selectedFormats.size;
+}
+}
+function syncFieldUi() {
+if (fieldListEl) {
+for (const cb of fieldListEl.querySelectorAll('input[type="checkbox"]')) {
+cb.checked = selectedFields.has(cb.value);
+}
+const clear = fieldListEl.querySelector('.format-clear');
+if (clear) clear.disabled = !selectedFields.size;
+}
+if (fieldLabelEl) {
+fieldLabelEl.textContent = selectedFields.size
+? `${selectedFields.size}件選択中` : '';
+}
+}
+const FRESH_OPTION_LABEL = { month: '1ヶ月以内', year: '1年以内', '3year': '3年以内' };
+function syncFreshUi() {
+if (freshLabelEl) {
+freshLabelEl.textContent = (freshEl && FRESH_OPTION_LABEL[freshEl.value]) || '';
 }
 }
 
@@ -314,7 +377,7 @@ if (f && f!== 'その他') scores[f] = (scores[f] || 0) + 2;
 return scores;
 }
 /* 地図データ（GeoJSON等）を持つか。形式が空欄でも拡張子で判定する */
-const MAP_FORMATS = new Set(['GEOJSON', 'KML', 'KMZ', 'SHP', 'SHAPE', 'GML']);
+const MAP_FORMATS = new Set(['GEOJSON', 'KML', 'KMZ', 'SHP', 'SHAPE', 'GML', 'FGB']);
 const hasMapData = (ds) => (ds.resources || []).some((r) => MAP_FORMATS.has(formatOf(r)));
 function fieldOf(ds) {
 const o = overrideOf(ds);
@@ -588,24 +651,32 @@ function sortNodes(nodes) {
 /* プレビュー可能な形式。別ページ（preview.html）で開く。
    方針（伊藤さん決定 2026-12-16）：直接表示できる形式のみ。
    展開・変換・抽出などの解析が必要な形式（ZIP・Excel・DOCX/PPTX・
-   GTFS・ODS/ODT等）はプレビュー対象とせず、ボタン自体を出さない。
+   GTFS・ODS/ODT・SHP等）はプレビュー対象とせず、ボタン自体を出さない。
+   FGBは伊藤さん指摘（2026-12-16「fgbはプレビューできますよね」）により
+   プレビュー対象とする（GeoJSONと同じタブ表示）。SHP（ZIP入り含む）も
+   伊藤さん質問（2026-12-16「shpもジップにまとめていれば参照できないですかね」）
+   を受けてプレビュー対象とする（GeoJSONと同じタブ表示）。
    ただしリソース行・リソース名のクリックは全形式ともプレビュー画面を
    開く（ダウンロードは開始しない）。プレビュー不可形式の画面では
    メタデータ＋案内＋ダウンロードボタンを表示する */
 const PREVIEW_KINDS = {
   PDF: 'pdf', CSV: 'csv', TSV: 'csv',
   JPEG: 'image', JPG: 'image', PNG: 'image', GIF: 'image', WEBP: 'image', SVG: 'image',
-  GEOJSON: 'geojson', JSON: 'json', KML: 'kml',
+  GEOJSON: 'geojson', JSON: 'json', KML: 'kml', FGB: 'fgb', SHP: 'shp',
   TXT: 'text', GML: 'text', XML: 'text',
   HTML: 'html', HTM: 'html',
   MP4: 'video', WEBM: 'video', MOV: 'video',
   MP3: 'audio', WAV: 'audio', OGG: 'audio', M4A: 'audio',
 };
 const previewKindOf = (r) => {
+  /* FGB・SHP（ZIP入り含む）はプレビュー対象（kind=fgb/shp。
+     formatOfでFlatGeobuf→FGB、Shapefile・シェープファイルZIP→SHPに
+     正規化済み）。単体.shpもURL拡張子で拾う */
   const byFormat = PREVIEW_KINDS[formatOf(r)];
   if (byFormat) return byFormat;
+  if (/\.shp(\.zip)?$/i.test(String(r.url || '').split(/[?#]/)[0])) return 'shp';
   const m = String(r.url || '').split(/[?#]/)[0]
-    .match(/\.(pdf|csv|tsv|jpe?g|png|gif|webp|svg|geojson|json|txt|kml|gml|xml|html?|mp4|webm|mov|mp3|wav|ogg|m4a)$/i);
+    .match(/\.(pdf|csv|tsv|jpe?g|png|gif|webp|svg|geojson|json|txt|kml|gml|xml|html?|mp4|webm|mov|mp3|wav|ogg|m4a|fgb)$/i);
   return m ? PREVIEW_KINDS[m[1].toUpperCase().replace('JPG', 'JPEG')] || null : null;
 };
 
@@ -669,7 +740,7 @@ function resourceRow(r, datasetTitle, ds) {
      （伊藤さん指示 2026-12-16。スマホ2行表示でも同じ順序） */
   return `<li class="res-item"${rowAttrs}>
     <span class="badge">${esc(formatOf(r))}</span>
-    <span class="res-info"><span class="res-name-wrap">${head}${freshMarkHtml(resourceTime(r), fmtDate(r.last_modified || r.created))}</span>${desc}</span>
+    <span class="res-info"><span class="res-name-wrap">${head}${freshBadgeHtml(resourceTime(r), fmtDate(r.last_modified || r.created))}</span>${desc}</span>
     <span class="res-meta">${esc(meta)}</span>
     <span class="res-buttons">${buttons}</span>
   </li>`;
@@ -705,7 +776,7 @@ function resourceBaseKey(r) {
   }
   return name
     .replace(/\.[A-Za-z0-9]{2,5}$/, '')
-    .replace(/[（(\[【]\s*(csv|tsv|pdf|xls|xlsx|geojson|json|xml|zip|shp|kml|txt|html?)\s*[）)\]】]/gi, '')
+    .replace(/[（(\[【]\s*(csv|tsv|pdf|xls|xlsx|geojson|json|xml|zip|shp|fgb|kml|txt|html?)\s*[）)\]】]/gi, '')
     .replace(/[\s　_\-・/／]+/g, '')
     .toLowerCase();
 }
@@ -749,7 +820,7 @@ function renderResources(container, resources, datasetTitle, dsKey, ds) {
       const years = [...byYear.entries()].sort((a, b) => a[0].localeCompare(b[0], 'ja', { numeric: true }));
       for (const [y, rs] of years) {
         container.appendChild(collapsibleSection('catalog-subgroup', y, rs.length + '件', resList(rs),
-          (dsKey || datasetTitle) + '/year:' + y));
+          (dsKey || datasetTitle) + '/year:' + y, freshDotOfResources(rs)));
       }
       if (noYear.length) resList(noYear)(container);
       return;
@@ -798,7 +869,7 @@ function datasetCard(ds) {
   card.innerHTML = `
     <button type="button" class="ds-head" aria-expanded="false">
       <span class="ds-title-text">${esc(ds.title || ds.name || '（名称なし）')}</span>
-      ${freshMarkOfDataset(ds)}
+      ${freshBadgeOfDataset(ds)}
       <span class="ds-formats">${formats.map((f) => `<span class="badge">${esc(f)}</span>`).join('')}</span>
       <span class="ds-toggle" aria-hidden="true">▸</span>
     </button>
@@ -859,8 +930,7 @@ function collapsibleSection(className, title, countText, renderBody, key, markHt
   if (key) section.dataset.sectionKey = key;
   section.innerHTML = `
     <button type="button" class="sec-head" aria-expanded="false">
-      <span class="sec-title">${esc(title)}</span>
-      ${markHtml || ''}
+      ${markHtml || ''}<span class="sec-title">${esc(title)}</span>
       <span class="sec-count">${esc(countText)}</span>
       <span class="ds-toggle" aria-hidden="true">▸</span>
     </button>
@@ -888,27 +958,55 @@ function renderNodes(container, nodes, parentKey) {
         'catalog-series', node.series,
         `${node.datasets.length}件・ファイル${fileCountOf(node.datasets)}件`,
         (body) => renderLazy(body, sortDatasets(node.datasets), datasetCard),
-        `${parentKey}/series:${node.series}`, freshMarkOfDatasets(node.datasets));
+        `${parentKey}/series:${node.series}`, freshDotOfDatasets(node.datasets));
     }
     return datasetCard(node.datasets[0]);
   });
 }
 
-function renderHierarchy() {
-  lastHierarchy = buildHierarchy(allDatasets);
-  const { fields, total, seriesCount, files } = lastHierarchy;
+/* 階層表示。keep（絞り込み後のデータセット集合）が渡された場合は
+   該当しない枝（分野・シリーズ・データセット）を隠し、件数表示も
+   絞り込み後の件数に合わせる。形式・更新時期・大項目フィルタ中も
+   フラット表示に切り替えない（伊藤さん指示 2026-12-16） */
+function renderHierarchy(hierarchy, keep) {
+  lastHierarchy = hierarchy || buildHierarchy(allDatasets);
+  const total = lastHierarchy.total;
+  const fields = lastHierarchy.fields
+    .map((entry) => {
+      const nodes = entry.nodes
+        .map((node) => (keep
+          ? { ...node, datasets: node.datasets.filter((ds) => keep.has(ds)) }
+          : node))
+        .filter((node) => node.datasets.length);
+      const datasets = nodes.flatMap((n) => n.datasets);
+      return {
+        field: entry.field, nodes,
+        count: datasets.length, files: fileCountOf(datasets),
+      };
+    })
+    .filter((entry) => entry.nodes.length);
+  const shownCount = fields.reduce((n, e) => n + e.count, 0);
+  const seriesCount = fields.reduce(
+    (n, e) => n + e.nodes.filter((node) => node.series).length, 0);
+  const files = fields.reduce((n, e) => n + e.files, 0);
   listEl.innerHTML = '';
   moreBtn.hidden = true;
+  if (!shownCount) {
+    countEl.textContent = '該当するデータセットがありません';
+    return;
+  }
   const parts = [`${fields.length}分野`];
   if (seriesCount) parts.push(`シリーズ${seriesCount}組`);
   parts.push(`ファイル${files}件`);
-  countEl.textContent = `全 ${total} 件（${parts.join('、')}）`;
+  countEl.textContent = shownCount === total
+    ? `全 ${total} 件（${parts.join('、')}）`
+    : `${shownCount} 件（全 ${total} 件中、${parts.join('、')}）`;
   for (const entry of fields) {
     const key = 'field:' + entry.field;
     listEl.appendChild(collapsibleSection(
       'catalog-field', entry.field, `${entry.count}件・ファイル${entry.files}件`,
       (body) => renderNodes(body, entry.nodes, key), key,
-      freshMarkOfDatasets(entry.nodes.flatMap((n) => n.datasets))));
+      freshDotOfDatasets(entry.nodes.flatMap((n) => n.datasets))));
   }
 }
 
@@ -932,12 +1030,12 @@ const findSection = (key) => [...listEl.querySelectorAll('[data-section-key]')]
 function revealDataset(key) {
   const ds = allDatasets.find((d) => datasetKey(d) === key);
   if (!ds) return false;
-  const flat = searchEl.value.trim() || selectedFormats.size || freshDays()
-    || (viewEl && viewEl.value === 'flat');
-  if (flat && !filtered.includes(ds)) return false; // 絞り込みで除外されている
+  /* フラット表示はキーワード検索中と一覧表示指定時のみ。
+     形式・更新時期・大項目フィルタ中は階層表示のまま */
+  const flat = searchEl.value.trim() || (viewEl && viewEl.value === 'flat');
+  if (!filtered.includes(ds)) return false; // 絞り込みで除外されている
   let card = findCard(key);
-  if (!card && lastHierarchy && !searchEl.value.trim() && !selectedFormats.size
-      && !freshDays() && (!viewEl || viewEl.value === 'hierarchy')) {
+  if (!card && lastHierarchy && !flat) {
     for (const entry of lastHierarchy.fields) {
       const node = entry.nodes.find((n) => n.datasets.includes(ds));
       if (!node) continue;
@@ -970,29 +1068,41 @@ function revealDataset(key) {
 function applyFilter(opts) {
   const y = window.scrollY;
   const words = normalizeSearch(searchEl.value.trim()).split(/\s+/).filter(Boolean);
-  // 検索・形式フィルタ・更新時期フィルタ中、または一覧表示指定時はフラット表示
   const fDays = freshDays();
-  if (!words.length && !selectedFormats.size && !fDays && (!viewEl || viewEl.value === 'hierarchy')) {
-    renderHierarchy();
+  /* 大項目（分野）の判定は階層のノード単位（シリーズは束ねた分野）に合わせる */
+  const hierarchy = buildHierarchy(allDatasets);
+  const fieldOfDataset = new Map();
+  for (const entry of hierarchy.fields) {
+    for (const node of entry.nodes) {
+      for (const ds of node.datasets) fieldOfDataset.set(ds, entry.field);
+    }
+  }
+  const matched = allDatasets.filter((ds) => {
+    const o = overrideOf(ds);
+    if (o && o.exclude) return false;
+    if (selectedFormats.size
+        && !(ds.resources || []).some((r) => selectedFormats.has(formatOf(r)))) return false;
+    if (fDays) {
+      const t = datasetLatestTime(ds);
+      if (!t || Date.now() - t > fDays * DAY_MS) return false;
+    }
+    if (selectedFields.size && !selectedFields.has(fieldOfDataset.get(ds))) return false;
+    if (!words.length) return true;
+    if (!ds._searchHay) {
+      ds._searchHay = normalizeSearch([ds.title, ds.notes,
+        ...(ds.tags || []).map((t) => t.name),
+        ...(ds.resources || []).map((r) => r.name)].join(' '));
+    }
+    return words.every((w) => ds._searchHay.includes(w));
+  });
+  /* 形式・更新時期・大項目フィルタでは階層表示のまま該当しない枝を隠す。
+     フラット表示はキーワード検索中と一覧表示指定時のみ（従来どおり） */
+  if (!words.length && (!viewEl || viewEl.value === 'hierarchy')) {
+    filtered = matched;
+    shown = 0;
+    renderHierarchy(hierarchy, new Set(matched));
   } else {
-    filtered = allDatasets.filter((ds) => {
-      const o = overrideOf(ds);
-      if (o && o.exclude) return false;
-      if (selectedFormats.size
-          && !(ds.resources || []).some((r) => selectedFormats.has(formatOf(r)))) return false;
-      if (fDays) {
-        const t = datasetLatestTime(ds);
-        if (!t || Date.now() - t > fDays * DAY_MS) return false;
-      }
-      if (!words.length) return true;
-      if (!ds._searchHay) {
-        ds._searchHay = normalizeSearch([ds.title, ds.notes,
-          ...(ds.tags || []).map((t) => t.name),
-          ...(ds.resources || []).map((r) => r.name)].join(' '));
-      }
-      return words.every((w) => ds._searchHay.includes(w));
-    });
-    filtered = sortDatasets(filtered);
+    filtered = sortDatasets(matched);
     shown = 0;
     listEl.innerHTML = '';
     if (!filtered.length) {
@@ -1057,13 +1167,65 @@ function buildFormatOptions(fmtCount) {
   syncFormatUi();
 }
 
+/* 左バーの大項目（分野）フィルタ（複数選択チェックボックス＋件数。
+   統一11分類の表示順。件数は全データセット中の分野別件数） */
+function buildFieldOptions(fieldCount) {
+  if (!fieldListEl) return;
+  fieldListEl.innerHTML = '';
+  const clear = document.createElement('button');
+  clear.type = 'button';
+  clear.className = 'format-clear';
+  clear.textContent = '選択を解除';
+  clear.addEventListener('click', () => {
+    if (!selectedFields.size) return;
+    selectedFields.clear();
+    syncFieldUi();
+    applyFilter();
+    syncUrl('push');
+  });
+  fieldListEl.appendChild(clear);
+  for (const f of FIELD_ORDER) {
+    const n = fieldCount.get(f) || 0;
+    if (!n) continue;
+    const label = document.createElement('label');
+    label.className = 'format-option';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.value = f;
+    cb.checked = selectedFields.has(f);
+    cb.addEventListener('change', () => {
+      if (cb.checked) selectedFields.add(f); else selectedFields.delete(f);
+      syncFieldUi();
+      applyFilter();
+      syncUrl('push');
+    });
+    label.appendChild(cb);
+    const name = document.createElement('span');
+    name.className = 'format-name';
+    name.textContent = f;
+    label.appendChild(name);
+    const count = document.createElement('span');
+    count.className = 'format-count';
+    count.textContent = `${n}件`;
+    label.appendChild(count);
+    fieldListEl.appendChild(label);
+  }
+  // その自治体に無い分野の選択は落とす
+  for (const f of [...selectedFields]) if (!fieldCount.get(f)) selectedFields.delete(f);
+  syncFieldUi();
+}
+
 async function init() {
-  /* スマホでは左バーを初期は折りたたみ、一覧を圧迫しない（形式選択中は開く） */
-  if (formatEl && window.matchMedia && window.matchMedia('(max-width: 760px)').matches) {
-    formatEl.open = false;
+  /* スマホでは左バーを初期は折りたたみ、一覧を圧迫しない（選択中は開く） */
+  if (window.matchMedia && window.matchMedia('(max-width: 760px)').matches) {
+    if (formatEl) formatEl.open = false;
+    if (freshWrapEl) freshWrapEl.open = false;
+    if (fieldEl) fieldEl.open = false;
   }
   readUrlState();
   if (formatEl && selectedFormats.size) formatEl.open = true;
+  if (freshWrapEl && freshEl && freshEl.value) freshWrapEl.open = true;
+  if (fieldEl && selectedFields.size) fieldEl.open = true;
   countEl.textContent = '取得中… 0件';
   try {
     const all = [];
@@ -1092,6 +1254,9 @@ async function init() {
     }
   }
   buildFormatOptions(fmtCount);
+  const fieldCount = new Map(
+    buildHierarchy(allDatasets).fields.map((e) => [e.field, e.count]));
+  buildFieldOptions(fieldCount);
   syncUrl('replace'); // 未知形式などを落としたURLに整える
   applyFilter({ noScrollRestore: true });
   const firstOpen = [...openDatasets][0];
@@ -1110,6 +1275,7 @@ searchEl.addEventListener('input', () => {
       gaEvent('catalog_search', {
         result_count: filtered.length,
         format_count: selectedFormats.size,
+        field_count: selectedFields.size,
         fresh: freshEl ? freshEl.value : '',
         sort: sortEl.value,
       });
@@ -1117,7 +1283,7 @@ searchEl.addEventListener('input', () => {
   }, 800);
 });
 sortEl.addEventListener('change', () => { applyFilter(); syncUrl('push'); });
-if (freshEl) freshEl.addEventListener('change', () => { applyFilter(); syncUrl('push'); });
+if (freshEl) freshEl.addEventListener('change', () => { syncFreshUi(); applyFilter(); syncUrl('push'); });
 if (viewEl) viewEl.addEventListener('change', () => { applyFilter(); syncUrl('push'); });
 moreBtn.addEventListener('click', () => renderMore());
 

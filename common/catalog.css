@@ -14,8 +14,8 @@
   --cat-group-bg: #f4f7fb; --cat-group-border: #d7e2ee; --cat-sub-border: #c4d2e0;
   --cat-format-bg: #fbfaf7; --cat-format-border: #e3ddcf;
   --cat-new-bg: #c25e00; --cat-shadow: rgba(0, 0, 0, .18);
-  --cat-fresh-week: #d32f2f; --cat-fresh-month: #e65100;
-  --cat-fresh-year: #2e7d32; --cat-fresh-old: #9e9e9e;
+  --cat-fresh-month: #d32f2f; --cat-fresh-year: #f9a825;
+  --cat-fresh-3year: #2e7d32; --cat-fresh-old: #9e9e9e;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -30,8 +30,8 @@
     --cat-group-bg: #1c2735; --cat-group-border: #2f435c; --cat-sub-border: #3a4d63;
     --cat-format-bg: #26231c; --cat-format-border: #4a4433;
     --cat-new-bg: #e08a3c; --cat-shadow: rgba(0, 0, 0, .55);
-    --cat-fresh-week: #ff6b6b; --cat-fresh-month: #ffa94d;
-    --cat-fresh-year: #69db7c; --cat-fresh-old: #868e96;
+    --cat-fresh-month: #ff6b6b; --cat-fresh-year: #ffd43b;
+    --cat-fresh-3year: #69db7c; --cat-fresh-old: #868e96;
   }
 }
 body.catalog-page { height: auto; min-height: 100dvh; background: var(--cat-bg); color: var(--cat-text); }
@@ -59,6 +59,7 @@ body.catalog-page summary:focus-visible {
 }
 .catalog-sidebar {
   position: sticky; top: 12px;
+  max-height: calc(100dvh - 24px); overflow: auto;
   background: var(--cat-surface); border: 1px solid var(--cat-border);
   border-radius: 8px; padding: 10px 12px;
 }
@@ -75,18 +76,24 @@ body.catalog-page summary:focus-visible {
   padding: 8px; font-size: 14px; border: 1px solid var(--cat-input-border); border-radius: 6px;
   min-height: 40px; background: var(--cat-surface); color: var(--cat-text);
 }
-/* 左バーのデータ形式フィルタ（複数選択。形式名＋件数） */
-.format-filter summary {
+/* 左バーのフィルタ（データ形式→更新時期→大項目の順。伊藤さん指示 2026-12-16） */
+.side-filter { padding: 4px 0; }
+.side-filter + .side-filter { border-top: 1px solid var(--cat-border-soft); margin-top: 4px; }
+.side-filter summary {
   display: flex; align-items: center; gap: 6px; cursor: pointer;
   font-size: 14px; font-weight: 700; min-height: 32px; list-style: none;
   color: var(--cat-text);
 }
-.format-filter summary::-webkit-details-marker { display: none; }
-.format-filter summary::after { content: '▾'; margin-left: auto; color: var(--cat-accent); font-size: 12px; }
-.format-filter:not([open]) summary::after { content: '▸'; }
+.side-filter summary::-webkit-details-marker { display: none; }
+.side-filter summary::after { content: '▾'; margin-left: auto; color: var(--cat-accent); font-size: 12px; }
+.side-filter:not([open]) summary::after { content: '▸'; }
 .format-selected { font-size: 12px; font-weight: 600; color: var(--cat-accent); }
-.format-list {
-  max-height: calc(100dvh - 160px); overflow: auto; padding-top: 4px;
+.format-list { padding-top: 4px; }
+.side-filter-body { padding: 4px 0 6px; }
+.fresh-filter select {
+  width: 100%; padding: 8px; font-size: 14px; min-height: 40px;
+  border: 1px solid var(--cat-input-border); border-radius: 6px;
+  background: var(--cat-surface); color: var(--cat-text);
 }
 .format-option {
   display: flex; align-items: center; gap: 8px; padding: 5px 6px;
@@ -117,23 +124,21 @@ body.catalog-page summary:focus-visible {
 .catalog-card .ds-head:hover .ds-title-text { color: var(--cat-accent); text-decoration: underline; }
 .catalog-card .ds-formats { flex: none; margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
 .catalog-card .ds-formats .badge { margin-left: 0; }
-body.catalog-page .ds-new { flex: none; margin-left: 0; background: var(--cat-new-bg); color: #fff; font-weight: 700; }
-/* 更新の新しさ（色の点）: 1週間以内=赤、1ヶ月以内=橙、1年以内=緑、それ以前=灰 */
+/* 新着バッジは最小単位・リソースの名称に空白を空けて右（伊藤さん指示 2026-12-16） */
+body.catalog-page .ds-new { flex: none; margin-left: .5em; background: var(--cat-new-bg); color: #fff; font-weight: 700; }
+/* 更新の新しさ（色の点）: 1ヶ月以内=赤、1年以内=黄、3年以内=緑、それ以降=灰。
+   点はグループ（分野）・シリーズの名称のすぐ左にだけ付ける */
 .fresh-dot {
   display: inline-block; width: 9px; height: 9px; border-radius: 50%;
-  flex: none; vertical-align: baseline; margin-right: 4px;
+  flex: none; vertical-align: baseline;
 }
-.fresh-week { background: var(--cat-fresh-week); }
 .fresh-month { background: var(--cat-fresh-month); }
 .fresh-year { background: var(--cat-fresh-year); }
+.fresh-3year { background: var(--cat-fresh-3year); }
 .fresh-old { background: var(--cat-fresh-old); }
 .fresh-legend { font-size: 12px; color: var(--cat-muted); margin: 8px 0 0; line-height: 1.8; }
 .fresh-legend .fresh-dot { margin: 0 3px 0 10px; }
 .fresh-legend .fresh-dot:first-child { margin-left: 2px; }
-/* 点＋新着バッジは名称のすぐ右（伊藤さん指示 2026-12-16） */
-.fresh-mark { flex: none; display: inline-flex; align-items: center; gap: 4px; }
-.fresh-mark .fresh-dot { margin-right: 0; }
-.fresh-mark .ds-new { margin-left: 0; }
 .catalog-card .ds-toggle { flex: none; color: var(--cat-accent); font-size: 14px; transition: transform .15s; }
 .catalog-card.open .ds-toggle { transform: rotate(90deg); }
 .catalog-card .ds-meta { font-size: 12px; color: var(--cat-muted); margin: 2px 0 0; }
@@ -228,8 +233,8 @@ a.res-name { color: var(--cat-accent); }
 @media (max-width: 760px) {
   /* スマホ：左バーは上部に回し、折りたたみ（初期は閉）で一覧を圧迫しない */
   .catalog-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .catalog-sidebar { position: static; padding: 6px 12px; }
-  .format-list { max-height: 40dvh; }
+  .catalog-sidebar { position: static; max-height: none; overflow: visible; padding: 6px 12px; }
+  .format-list { max-height: 40dvh; overflow: auto; }
 }
 @media (max-width: 600px) {
   header h1 { font-size: 20px; }

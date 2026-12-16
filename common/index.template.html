@@ -35,7 +35,7 @@
     </div>
     <section id="tabDatasets" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnDatasets">
       <input id="searchBox" type="search" placeholder="キーワードで探す（例：{{searchExamples}}）" aria-label="データセット検索">
-      <p class="fresh-legend">更新の新しさ（色の点）：<span class="fresh-dot fresh-week" aria-hidden="true"></span>1週間以内<span class="fresh-dot fresh-month" aria-hidden="true"></span>1ヶ月以内<span class="fresh-dot fresh-year" aria-hidden="true"></span>1年以内<span class="fresh-dot fresh-old" aria-hidden="true"></span>それ以前。「新着」は1ヶ月以内に更新されたものです。</p>
+      <p class="fresh-legend">更新の新しさ（色の点）：<span class="fresh-dot fresh-month" aria-hidden="true"></span>1ヶ月以内<span class="fresh-dot fresh-year" aria-hidden="true"></span>1年以内<span class="fresh-dot fresh-3year" aria-hidden="true"></span>3年以内<span class="fresh-dot fresh-old" aria-hidden="true"></span>それ以降。「新着」は1ヶ月以内に更新されたものです。</p>
       <div id="datasetList" class="dataset-list">
         <p class="loading-note">データセット一覧を読み込み中…</p>
       </div>
@@ -103,7 +103,7 @@
         <li>{{dataSourceNote}}</li>
         <li>データのライセンスなどの利用条件は、各データの <span class="ui-chip">詳細</span> からカタログサイトでご確認ください。</li>
         <li>背景地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（国土地理院）、<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>（© OpenStreetMap contributors{{osmExtra}}）</li>
-        <li>使用ライブラリ：<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>（BSD 2-Clause）、<a href="https://github.com/Leaflet/Leaflet.markercluster" target="_blank" rel="noopener">Leaflet.markercluster</a>（MIT License）</li>
+        <li>使用ライブラリ：<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>（BSD 2-Clause）、<a href="https://github.com/Leaflet/Leaflet.markercluster" target="_blank" rel="noopener">Leaflet.markercluster</a>（MIT License）、<a href="https://github.com/flatgeobuf/flatgeobuf" target="_blank" rel="noopener">FlatGeobuf</a>（BSD 2-Clause）、<a href="https://github.com/Stuk/jszip" target="_blank" rel="noopener">JSZip</a>（MIT License）、<a href="https://github.com/mbostock/shapefile" target="_blank" rel="noopener">shapefile</a>（BSD 3-Clause）、<a href="https://github.com/proj4js/proj4js" target="_blank" rel="noopener">proj4js</a>（MIT License）</li>
       </ul>
 
       <h3>このサイトのライセンス</h3>

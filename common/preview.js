@@ -4,16 +4,21 @@ SPDX-License-Identifier: GPL-3.0-or-later (see LICENSE) */
 /* カタログページのリソース行・リソース名・「プレビュー」ボタンから
    別ページで開く（行クリックでダウンロードは開始しない）。
    方針（伊藤さん決定 2026-12-16）：直接表示できる形式のみが対象。
-   kind: pdf / html / image / csv / geojson / kml / json / text / video / audio。
+   kind: pdf / html / image / csv / geojson / kml / fgb / shp / json / text / video / audio。
    展開・変換・抽出などの解析が必要な形式（ZIP・Excel・DOCX/PPTX・
-   GTFS・ODS/ODT等）はプレビュー対象としない。kindなしで開かれた場合は
+   GTFS・ODS/ODT等）はプレビュー対象としない。FGBは伊藤さん指摘
+   （2026-12-16「fgbはプレビューできますよね」）、SHP（ZIP入り含む）は
+   伊藤さん質問（同日「shpもジップにまとめていれば参照できないですかね」）
+   によりプレビュー対象とし、GeoJSONと同じタブ表示にする。
+   CSVは座標列・座標系を自動判別（手動設定可）して地図表示もできる。
+   kindなしで開かれた場合は
    メタデータ＋「この形式はプレビューできません」案内＋ダウンロード
    ボタンを表示する。
    PDF・HTML・画像・動画・音声は公開先URL（中継可能なホストは中継経由で
    X-Frame-Options を外す）を埋め込み表示。CSV・テキスト等は先頭部分だけ
    取得して表・テキスト表示する（CSVの続きはRangeで継ぎ足し）。
-   GeoJSON・KMLはタブ表示（地図［背景切替可・初期は淡色］／先頭地物の属性／
-   文字列／表／メタデータ）。地図の地物はホバー（PC）／タップ（スマホ）で
+   GeoJSON・KML・FGBはタブ表示（地図［背景切替可・初期は淡色］／先頭地物の属性／
+   文字列／表／メタデータ）。FGBの文字列タブは変換後GeoJSONの文字列表示。地図の地物はホバー（PC）／タップ（スマホ）で
    属性を表示し、スマホではボックスを画面幅80%・高さ40dvh以下に制限する。
    どれも複製・保存はしない。
    URLパラメータ: url（公開先URL）、kind、name（ファイル名）、dataset（データセット名）、
@@ -120,6 +125,7 @@ const fmtDateTime = (v) => {
 const KIND_LABELS = {
   pdf: 'PDF', csv: 'CSV', image: '画像', geojson: 'GeoJSON', kml: 'KML',
   json: 'JSON', text: 'テキスト', html: 'HTML', video: '動画', audio: '音声',
+  fgb: 'FGB（FlatGeobuf）', shp: 'SHP（シェープファイル）',
 };
 function metaTableHtml() {
   const rows = [];
@@ -490,8 +496,378 @@ function parseCsv(text) {
   return rows;
 }
 
+/* ---------- CSV座標の自動判別・地図表示（伊藤さん指示 2026-12-16） ----------
+   座標付きCSVを、列名と値の範囲から自動判別し、必要に応じて地図表示する。
+   判別結果は画面に表示し、列・座標系・系／ゾーンは手動でも設定できる。
+   対応座標系：緯度経度（WGS84/JGD2011）／平面直角座標系（1〜19系）／
+   UTM（51〜56帯）／Webメルカトル。変換はproj4jsを遅延読み込みする */
+const PROJ4_CDN = 'https://unpkg.com/proj4@2.11.0/dist/proj4.js';
+/* 平面直角座標系の原点（緯度, 経度）1〜19系 */
+const PLANE_ZONE_ORIGINS = [
+  null,
+  [33, 129.5], [33, 131], [36, 132 + 10 / 60], [33, 133.5],
+  [36, 134 + 20 / 60], [36, 136], [36, 137 + 10 / 60], [36, 138.5],
+  [36, 139 + 50 / 60], [40, 140 + 50 / 60], [44, 140.25], [44, 142.25],
+  [44, 144.25], [26, 142], [26, 127.5], [26, 124], [26, 131],
+  [20, 136], [26, 154],
+];
+const CRS_LABELS = {
+  wgs84: '緯度経度（WGS84）',
+  plane: '平面直角座標系',
+  utm: 'UTM',
+  webmercator: 'Webメルカトル',
+};
+/* 座標値のパース：全角数字・カンマ・度分秒表記（35°41′22″等）に対応 */
+function parseCoordValue(s) {
+  if (s == null) return NaN;
+  let t = String(s).trim()
+    .replace(/[０-９．－]/g, (c) => '0123456789.-'['０１２３４５６７８９．－'.indexOf(c)])
+    .replace(/,/g, '');
+  const dms = t.match(/^(-?\d+(?:\.\d+)?)[°度]\s*(?:(\d+(?:\.\d+)?)[′'分]\s*)?(?:(\d+(?:\.\d+)?)[″"秒]\s*)?$/);
+  if (dms) {
+    const sign = dms[1].startsWith('-') ? -1 : 1;
+    return sign * (Math.abs(Number(dms[1])) +
+      (Number(dms[2]) || 0) / 60 + (Number(dms[3]) || 0) / 3600);
+  }
+  if (!/^-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(t)) return NaN;
+  return Number(t);
+}
+function coordColStats(rows, idx) {
+  const vals = [];
+  let total = 0;
+  for (let i = 1; i < rows.length && vals.length < 300; i++) {
+    const cell = rows[i] && rows[i][idx];
+    if (cell == null || String(cell).trim() === '') continue;
+    total++;
+    const v = parseCoordValue(cell);
+    if (Number.isFinite(v)) vals.push(v);
+  }
+  if (!vals.length) return null;
+  const sorted = [...vals].sort((a, b) => a - b);
+  return {
+    count: vals.length, ratio: total ? vals.length / total : 0,
+    min: sorted[0], max: sorted[sorted.length - 1],
+    median: sorted[Math.floor(sorted.length / 2)],
+  };
+}
+const normalizeHeader = (s) => String(s || '').trim().toLowerCase()
+  .replace(/[\s　_\-()（）\[\]【】]/g, '');
+const V_HEADER_NAMES = ['緯度', '北緯', 'lat', 'latitude', '縦座標'];
+const H_HEADER_NAMES = ['経度', '東経', 'lon', 'lng', 'long', 'longitude', '横座標'];
+/* サイト中心座標から平面直角の系・UTM帯を推定（手動変更可） */
+function guessPlaneZone() {
+  const c = SITE.center;
+  if (!Array.isArray(c)) return 9;
+  let best = 9; let bestD = Infinity;
+  for (let z = 1; z <= 19; z++) {
+    const [la, lo] = PLANE_ZONE_ORIGINS[z];
+    const d = (la - c[0]) ** 2 + ((lo - c[1]) * Math.cos(c[0] * Math.PI / 180)) ** 2;
+    if (d < bestD) { bestD = d; best = z; }
+  }
+  return best;
+}
+function guessUtmZone() {
+  const c = SITE.center;
+  if (!Array.isArray(c)) return 54;
+  return Math.min(56, Math.max(51, Math.floor((c[1] + 180) / 6) + 1));
+}
+/* 値の範囲から座標系を推定。戻り値 {crs, zone, swapped} か null */
+function inferCrs(vStats, hStats) {
+  const v = vStats.median; const h = hStats.median;
+  const inLat = (x) => x >= -90 && x <= 90;
+  const inLon = (x) => x >= -180 && x <= 180;
+  if (inLat(v) && inLon(h) && Math.abs(v) > 1 && Math.abs(h) > 1) {
+    // 日本付近なら緯度経度で確定。それ以外でも範囲内なら緯度経度とみなす
+    return { crs: 'wgs84', zone: null, swapped: false };
+  }
+  if (inLat(h) && inLon(v) && Math.abs(v) > 90) {
+    return { crs: 'wgs84', zone: null, swapped: true };
+  }
+  // UTM：横=東距(10万〜90万)・縦=北距(100万〜950万)。X/Y表記で
+  // X=東・Y=北の順に並んでいる場合は入れ替える
+  if (h >= 100000 && h <= 900000 && v >= 1000000 && v <= 9500000) {
+    return { crs: 'utm', zone: guessUtmZone(), swapped: false };
+  }
+  if (v >= 100000 && v <= 900000 && h >= 1000000 && h <= 9500000) {
+    return { crs: 'utm', zone: guessUtmZone(), swapped: true };
+  }
+  if (Math.abs(h) > 1000000 || Math.abs(v) > 1000000) {
+    // Webメルカトル：日本付近は東距が約1,300万〜1,600万、北距が約300万〜500万。
+    // X=東・Y=北の順なら入れ替える
+    const swapped = Math.abs(v) > 9000000 && Math.abs(h) <= 9000000;
+    return { crs: 'webmercator', zone: null, swapped };
+  }
+  if (Math.abs(v) <= 350000 && Math.abs(h) <= 350000 &&
+      (Math.abs(v) > 1000 || Math.abs(h) > 1000)) {
+    return { crs: 'plane', zone: guessPlaneZone(), swapped: false };
+  }
+  return null;
+}
+/* 座標列の自動判別。列名（緯度/経度/lat/lon/X/Y等）を優先し、
+   無ければ値の範囲（日本付近の緯度・経度らしい列の組）から探す。
+   戻り値 {vCol, hCol, crs, zone, byName} か null */
+function detectCoordColumns(rows) {
+  if (!rows || rows.length < 2) return null;
+  const header = rows[0] || [];
+  const colCount = rows.reduce((m, r) => Math.max(m, r.length), 0);
+  const stats = [];
+  for (let i = 0; i < colCount; i++) stats.push(coordColStats(rows, i));
+  const usable = (i) => stats[i] && stats[i].ratio >= 0.8 && stats[i].count >= 1;
+  const findByName = (names, exclude) => {
+    for (const name of names) {
+      for (let i = 0; i < colCount; i++) {
+        if (i === exclude || !usable(i)) continue;
+        const h = normalizeHeader(header[i]);
+        if (h === name) return i;
+      }
+    }
+    // 部分一致（「施設緯度」「経度（度）」等。X/Yの単独文字は誤検出が多いので除く）
+    for (const name of names) {
+      if (name.length < 2) continue;
+      for (let i = 0; i < colCount; i++) {
+        if (i === exclude || !usable(i)) continue;
+        if (normalizeHeader(header[i]).includes(name)) return i;
+      }
+    }
+    return -1;
+  };
+  let vCol = findByName(V_HEADER_NAMES, -1);
+  let hCol = findByName(H_HEADER_NAMES, vCol);
+  if (vCol < 0 || hCol < 0) {
+    // X/Y表記：平面直角座標系はX=北・Y=東、UTM・Webメルカトル・緯度経度は
+    // X=東（経度）・Y=北（緯度）。値の範囲で推定した座標系に合わせて割り当てる
+    const xCol = findByName(['x座標', 'x'], -1);
+    const yCol = findByName(['y座標', 'y'], xCol);
+    if (xCol >= 0 && yCol >= 0) {
+      const infXY = inferCrs(stats[xCol], stats[yCol]); // X=縦と仮定
+      const infYX = inferCrs(stats[yCol], stats[xCol]); // Y=縦と仮定
+      if (infXY && infXY.crs === 'plane') {
+        return { vCol: xCol, hCol: yCol, crs: 'plane', zone: infXY.zone, byName: true };
+      }
+      if (infYX) {
+        if (infYX.swapped) {
+          return { vCol: xCol, hCol: yCol, crs: infYX.crs, zone: infYX.zone, byName: true };
+        }
+        return { vCol: yCol, hCol: xCol, crs: infYX.crs, zone: infYX.zone, byName: true };
+      }
+      if (infXY) {
+        return { vCol: xCol, hCol: yCol, crs: infXY.crs, zone: infXY.zone, byName: true };
+      }
+      // 値から推定できない場合は平面直角の慣例（X=北・Y=東）で手動確認に回す
+      return { vCol: xCol, hCol: yCol, crs: 'plane', zone: guessPlaneZone(), byName: true };
+    }
+  }
+  if (vCol >= 0 && hCol >= 0) {
+    const inf = inferCrs(stats[vCol], stats[hCol]);
+    if (inf) {
+      if (inf.swapped) [vCol, hCol] = [hCol, vCol];
+      return { vCol, hCol, crs: inf.crs, zone: inf.zone, byName: true };
+    }
+    // 列名は座標らしいが値が範囲外：緯度経度として手動確認に回す
+    return { vCol, hCol, crs: 'wgs84', zone: null, byName: true };
+  }
+  // 値の範囲から探す（緯度らしい列×経度らしい列、日本付近を優先）
+  for (let i = 0; i < colCount; i++) {
+    if (!usable(i)) continue;
+    const v = stats[i].median;
+    if (!(v >= 20 && v <= 46)) continue;
+    for (let j = 0; j < colCount; j++) {
+      if (j === i || !usable(j)) continue;
+      const h = stats[j].median;
+      if (h >= 122 && h <= 154) {
+        return { vCol: i, hCol: j, crs: 'wgs84', zone: null, byName: false };
+      }
+    }
+  }
+  return null;
+}
+/* 座標変換：縦v・横h → [緯度, 経度]。proj4libはテストでモック差し替え可能 */
+function convertCoord(v, h, crs, zone, proj4lib) {
+  if (!Number.isFinite(v) || !Number.isFinite(h)) return null;
+  if (crs === 'wgs84') {
+    return (v >= -90 && v <= 90 && h >= -180 && h <= 180) ? [v, h] : null;
+  }
+  if (crs === 'webmercator') {
+    const R = 6378137;
+    const lon = (h / R) * 180 / Math.PI;
+    const lat = (2 * Math.atan(Math.exp(v / R)) - Math.PI / 2) * 180 / Math.PI;
+    return (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) ? [lat, lon] : null;
+  }
+  const proj4 = proj4lib || window.proj4;
+  if (!proj4) return null;
+  let def;
+  if (crs === 'plane') {
+    const origin = PLANE_ZONE_ORIGINS[zone] || PLANE_ZONE_ORIGINS[9];
+    def = `+proj=tmerc +lat_0=${origin[0]} +lon_0=${origin[1]} +k=0.9999 ` +
+      '+x_0=0 +y_0=0 +ellps=GRS80 +units=m +no_defs';
+  } else if (crs === 'utm') {
+    def = `+proj=utm +zone=${zone || 54} +ellps=WGS84 +units=m +no_defs`;
+  } else return null;
+  try {
+    const [lon, lat] = proj4(def).inverse([h, v]);
+    return (Number.isFinite(lat) && Number.isFinite(lon) &&
+      Math.abs(lat) <= 90 && Math.abs(lon) <= 180) ? [lat, lon] : null;
+  } catch (e) {
+    return null;
+  }
+}
+/* CSV行→地図表示用ポイント [{lat, lon, props}]（上限1000件） */
+function csvCoordPoints(rows, coord, proj4lib) {
+  const header = rows[0] || [];
+  const points = [];
+  let skipped = 0;
+  for (let i = 1; i < rows.length; i++) {
+    const v = parseCoordValue(rows[i] && rows[i][coord.vCol]);
+    const h = parseCoordValue(rows[i] && rows[i][coord.hCol]);
+    const ll = convertCoord(v, h, coord.crs, coord.zone, proj4lib);
+    if (!ll) { skipped++; continue; }
+    const props = {};
+    header.forEach((name, j) => {
+      const key = String(name || '').trim() || ('列' + (j + 1));
+      if (rows[i] && rows[i][j] !== '' && rows[i][j] != null) props[key] = rows[i][j];
+    });
+    points.push({ lat: ll[0], lon: ll[1], props });
+    if (points.length >= MAP_FEATURE_LIMIT) break;
+  }
+  return { points, skipped, totalRows: Math.max(0, rows.length - 1) };
+}
+
 /* CSV表示：文字コード切替（UTF-8/Shift_JIS）＋続きのRange継ぎ足し。
-   state: {bytes:Uint8Array, truncated, total, encoding, shown} */
+   state: {bytes:Uint8Array, truncated, total, encoding, shown, coord} */
+/* CSV座標パネル：自動判別結果の表示＋列・座標系・系／ゾーンの手動設定＋地図表示 */
+function mountCsvCoordPanel(container, rows, state) {
+  const header = rows[0] || [];
+  const colCount = rows.reduce((m, r) => Math.max(m, r.length), 0);
+  if (!state.coord) {
+    const detected = detectCoordColumns(rows);
+    state.coord = detected
+      ? { ...detected, detected: true, mapShown: false }
+      : { vCol: 0, hCol: Math.min(1, colCount - 1), crs: 'wgs84', zone: null,
+          detected: false, mapShown: false };
+  }
+  const coord = state.coord;
+  const colLabel = (i) => {
+    const name = String(header[i] || '').trim();
+    return name ? `${i + 1}列目：${name}` : `${i + 1}列目`;
+  };
+  const colOptions = (selected) => Array.from({ length: colCount }, (_, i) =>
+    `<option value="${i}"${i === selected ? ' selected' : ''}>${esc(colLabel(i))}</option>`).join('');
+  const crsOptions = Object.entries(CRS_LABELS).map(([key, label]) =>
+    `<option value="${key}"${key === coord.crs ? ' selected' : ''}>${label}</option>`).join('');
+  const zoneOptions = () => {
+    if (coord.crs === 'plane') {
+      return Array.from({ length: 19 }, (_, i) => i + 1).map((z) =>
+        `<option value="${z}"${z === (coord.zone || guessPlaneZone()) ? ' selected' : ''}>${z}系</option>`).join('');
+    }
+    if (coord.crs === 'utm') {
+      return [51, 52, 53, 54, 55, 56].map((z) =>
+        `<option value="${z}"${z === (coord.zone || guessUtmZone()) ? ' selected' : ''}>${z}帯</option>`).join('');
+    }
+    return '';
+  };
+  const detectedText = coord.detected
+    ? `座標を自動判別しました：縦（緯度／X）＝${colLabel(coord.vCol)}、` +
+      `横（経度／Y）＝${colLabel(coord.hCol)}、座標系＝${CRS_LABELS[coord.crs]}` +
+      (coord.zone ? `（${coord.zone}${coord.crs === 'plane' ? '系' : '帯'}）` : '') +
+      '。違う場合は下で変更できます。'
+    : '座標列は自動判別できませんでした。座標がある場合は列と座標系を設定してください。';
+  container.innerHTML = `
+    <details class="preview-coord"${coord.detected ? ' open' : ''}>
+      <summary>座標・地図表示</summary>
+      <p class="preview-msg">${esc(detectedText)}</p>
+      <div class="preview-toolbar preview-coord-tools">
+        <label>縦（緯度／X）<select id="coordVCol">${colOptions(coord.vCol)}</select></label>
+        <label>横（経度／Y）<select id="coordHCol">${colOptions(coord.hCol)}</select></label>
+        <label>座標系<select id="coordCrs">${crsOptions}</select></label>
+        <label id="coordZoneWrap" ${zoneOptions() ? '' : 'hidden'}>系／ゾーン<select id="coordZone">${zoneOptions()}</select></label>
+        <button type="button" class="preview-tool-btn" id="coordMapBtn" aria-pressed="${coord.mapShown}">${coord.mapShown ? '地図を閉じる' : '地図表示'}</button>
+      </div>
+      <div id="coordMapWrap" ${coord.mapShown ? '' : 'hidden'}>
+        <div class="preview-map" id="coordMap"></div>
+        <p class="preview-msg" id="coordMapInfo"></p>
+      </div>
+    </details>`;
+  const vSel = container.querySelector('#coordVCol');
+  const hSel = container.querySelector('#coordHCol');
+  const crsSel = container.querySelector('#coordCrs');
+  const zoneWrap = container.querySelector('#coordZoneWrap');
+  const zoneSel = container.querySelector('#coordZone');
+  const mapBtn = container.querySelector('#coordMapBtn');
+  const mapWrap = container.querySelector('#coordMapWrap');
+  const mapInfo = container.querySelector('#coordMapInfo');
+  let csvMap = null;
+  async function drawMap() {
+    mapInfo.textContent = '地図を読み込み中…';
+    try {
+      const needProj4 = coord.crs === 'plane' || coord.crs === 'utm';
+      const [L] = await Promise.all([
+        loadLeaflet(),
+        needProj4 ? loadScript(PROJ4_CDN, () => !!window.proj4) : Promise.resolve(),
+      ]);
+      const { points, skipped, totalRows } = csvCoordPoints(rows, coord);
+      if (!points.length) {
+        mapInfo.textContent = '座標として読み取れる行がありません。列と座標系の設定を確認してください。';
+        return;
+      }
+      if (csvMap && csvMap.remove) csvMap.remove();
+      const mapEl = container.querySelector('#coordMap');
+      mapEl.innerHTML = '';
+      csvMap = makeMap(L, mapEl);
+      const group = L.featureGroup ? L.featureGroup().addTo(csvMap) : null;
+      const latlngs = [];
+      for (const p of points) {
+        const marker = L.circleMarker([p.lat, p.lon], {
+          radius: 6, color: '#1f5fa8', weight: 2,
+          fillColor: '#4a90d9', fillOpacity: 0.7,
+        });
+        bindAttr(marker, p.props);
+        if (group) marker.addTo(group); else marker.addTo(csvMap);
+        latlngs.push([p.lat, p.lon]);
+      }
+      if (group && group.getBounds && group.getBounds().isValid()) {
+        csvMap.fitBounds(group.getBounds().pad(0.1));
+      } else if (L.latLngBounds) {
+        csvMap.fitBounds(L.latLngBounds(latlngs).pad(0.1));
+      }
+      mapInfo.textContent = `${points.length.toLocaleString()}件を地図表示中` +
+        (totalRows > points.length + skipped
+          ? `（取得できた${totalRows.toLocaleString()}行のうち先頭${MAP_FEATURE_LIMIT.toLocaleString()}件まで）` : '') +
+        (skipped ? `。座標が読み取れない行 ${skipped.toLocaleString()}件は除きました` : '') +
+        (state.truncated ? '。ファイルの先頭部分のみ取得しています（続きを取得すると増えます）' : '');
+      gaEvent('csv_map_show', { crs: coord.crs });
+    } catch (e) {
+      mapInfo.textContent = '地図を表示できませんでした。通信環境を確認するか、列と座標系の設定を見直してください。';
+    }
+  }
+  const onSettingChange = () => {
+    coord.vCol = Number(vSel.value);
+    coord.hCol = Number(hSel.value);
+    coord.crs = crsSel.value;
+    const zones = zoneOptions();
+    zoneWrap.hidden = !zones;
+    if (zones) {
+      zoneSel.innerHTML = zones;
+      coord.zone = Number(zoneSel.value);
+    } else {
+      coord.zone = null;
+    }
+    if (coord.mapShown) drawMap();
+  };
+  [vSel, hSel, crsSel].forEach((sel) => sel.addEventListener('change', onSettingChange));
+  zoneSel.addEventListener('change', () => {
+    coord.zone = Number(zoneSel.value);
+    if (coord.mapShown) drawMap();
+  });
+  mapBtn.addEventListener('click', () => {
+    coord.mapShown = !coord.mapShown;
+    mapWrap.hidden = !coord.mapShown;
+    mapBtn.textContent = coord.mapShown ? '地図を閉じる' : '地図表示';
+    mapBtn.setAttribute('aria-pressed', String(coord.mapShown));
+    if (coord.mapShown) drawMap();
+  });
+  if (coord.mapShown) drawMap();
+}
+
 function renderCsv(state) {
   const { text: rawText, enc } = decodeWith(state.bytes.buffer, state.encoding);
   let text = rawText;
@@ -507,6 +883,7 @@ function renderCsv(state) {
         aria-pressed="${enc === 'shift_jis'}">Shift_JIS</button>
       <span>${state.total ? '全体 ' + esc(fmtSize(state.total)) : ''}</span>
     </div>
+    <div id="previewCsvCoord"></div>
     <div id="previewCsvTable"></div>
     ${state.truncated
       ? '<button type="button" class="catalog-more" id="previewCsvContinue">続きを取得</button>'
@@ -517,6 +894,7 @@ function renderCsv(state) {
       renderCsv(state);
     });
   });
+  mountCsvCoordPanel(bodyEl.querySelector('#previewCsvCoord'), rows, state);
   mountTable(bodyEl.querySelector('#previewCsvTable'), rows, {
     initialShown: state.shown || 0,
     onShown: (n) => { state.shown = n; },
@@ -843,6 +1221,289 @@ const stripHtml = (s) => {
   return doc.body ? doc.body.textContent : s;
 };
 
+/* FGB（FlatGeobuf）：マップ表示（common/app.js）と同じ変換処理を共通利用する。
+   変換ライブラリは必要な時だけCDNから遅延読み込みする */
+const FGB_CDN = 'https://unpkg.com/flatgeobuf@3.37.1/dist/flatgeobuf-geojson.min.js';
+/* FGB→GeoJSON。libはテストでモック差し替え可能（既定は遅延読み込みした
+   window.flatgeobuf。UMD版は flatgeobuf.deserialize が実体で、
+   flatgeobuf.geojson.deserialize の形も受け付ける） */
+async function fgbToGeoJson(buf, lib) {
+  const flatgeobuf = lib || window.flatgeobuf;
+  const deserialize = flatgeobuf &&
+    ((flatgeobuf.geojson && flatgeobuf.geojson.deserialize) || flatgeobuf.deserialize);
+  if (!deserialize) throw new Error('FlatGeobuf変換ライブラリが読み込まれていません');
+  let header = null;
+  let result;
+  try {
+    result = deserialize(new Uint8Array(buf), (h) => { header = h; });
+  } catch (e) {
+    throw new Error('FGB（FlatGeobuf）形式として読み込めませんでした');
+  }
+  let features;
+  if (result && result.type === 'FeatureCollection') {
+    features = result.features || [];
+  } else if (result && typeof result[Symbol.asyncIterator] === 'function') {
+    features = [];
+    for await (const feat of result) features.push(feat);
+  } else if (result && typeof result.then === 'function') {
+    const fc = await result;
+    features = (fc && fc.features) || [];
+  } else {
+    throw new Error('FGB（FlatGeobuf）形式として読み込めませんでした');
+  }
+  // CRSが経緯度以外（平面直角等）なら表示できない旨を明示する
+  const crsCode = header && header.crs && header.crs.code;
+  if (crsCode && ![4326, 4612, 6668, 4979].includes(Number(crsCode))) {
+    throw new Error('経緯度座標系ではないため表示できません（EPSG:' + crsCode + '）');
+  }
+  return { type: 'FeatureCollection', features };
+}
+
+async function loadFgb() {
+  const loader = startLoading();
+  try {
+    const [L, , slice] = await Promise.all([
+      loadLeaflet().catch(() => null),
+      loadScript(FGB_CDN, () => !!window.flatgeobuf),
+      fetchSlice(fileUrl, 0, MAP_LIMIT, (rec, tot) => loader.progress(rec, tot)),
+    ]);
+    const totalBytes = slice.total || slice.buf.byteLength;
+    setMetaSize(totalBytes);
+    if (slice.truncated) {
+      // 8MB超：変換表示はせず、案内のみ（文字列タブが既定）
+      loader.done();
+      mountGeoTabs({
+        info: `ファイルが大きいため（全体 ${fmtSize(totalBytes)}）地図表示はできません`,
+        propsList: [],
+        rawText: 'ファイルが大きいため、FGB（FlatGeobuf）の変換表示はできません。' +
+          '「ダウンロード」からご覧ください。',
+        prettyText: null,
+        totalBytes, truncated: false, tooLarge: true, renderMap: () => null,
+      });
+      return;
+    }
+    const data = await fgbToGeoJson(slice.buf);
+    const features = data.features || [];
+    if (!features.length) throw new Error('no features');
+    const shown = features.slice(0, MAP_FEATURE_LIMIT);
+    // 文字列タブは変換後GeoJSONの文字列表示
+    const geoJsonText = JSON.stringify(data);
+    loader.done();
+    mountGeoTabs({
+      info: `地物 ${features.length.toLocaleString()}件` +
+        (features.length > shown.length ? `（地図は先頭${shown.length.toLocaleString()}件のみ表示）` : ''),
+      propsList: features.map((f) => f.properties || {}),
+      rawText: geoJsonText,
+      prettyText: geoJsonText.length <= 1024 * 1024
+        ? JSON.stringify(data, null, 2) : null,
+      totalBytes, truncated: false, tooLarge: false,
+      renderMap: (el) => {
+        if (!L) return null;
+        const map = makeMap(L, el);
+        const layer = L.geoJSON(
+          { type: 'FeatureCollection', features: shown },
+          {
+            pointToLayer: (feature, latlng) => L.circleMarker(latlng, {
+              radius: 6, color: '#1f5fa8', weight: 2,
+              fillColor: '#4a90d9', fillOpacity: 0.7,
+            }),
+            onEachFeature: (feature, lyr) => bindAttr(lyr, feature.properties || {}),
+          }).addTo(map);
+        const bounds = layer.getBounds();
+        if (bounds.isValid()) map.fitBounds(bounds.pad(0.1));
+        return map;
+      },
+    });
+  } catch (e) {
+    loader.done();
+    showFallback(loadFgb);
+  }
+}
+
+/* SHP（シェープファイル。ZIP入り／単体.shp）：マップ表示（common/app.js）と
+   同じ変換処理を共通利用する。伊藤さん質問 2026-12-16
+   「shpもジップにまとめていれば参照できないですかね」を受けて
+   プレビュー対象とし、GeoJSON/FGBと同じタブ表示にする */
+const JSZIP_CDN = 'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js';
+const SHAPEFILE_CDN = 'https://unpkg.com/shapefile@0.6.6/dist/shapefile.js';
+function encodingFromCpg(text) {
+  const t = String(text || '').trim().toLowerCase().replace(/[\s_-]/g, '');
+  if (!t) return null;
+  if (t === 'utf8' || t === '65001') return 'utf-8';
+  if (['shiftjis', 'sjis', 'cp932', 'ms932', 'windows31j', '932'].includes(t)) return 'shift_jis';
+  if (t === 'eucjp' || t === '20932') return 'euc-jp';
+  if (t === 'iso2022jp' || t === '50220' || t === '50221') return 'iso-2022-jp';
+  return null;
+}
+function looksMojibake(features) {
+  let total = 0; let weird = 0;
+  for (const feat of features.slice(0, 200)) {
+    for (const v of Object.values(feat.properties || {})) {
+      if (typeof v !== 'string') continue;
+      for (const ch of v) {
+        total++;
+        const code = ch.codePointAt(0);
+        if (code === 0xFFFD || (code >= 0x80 && code <= 0xFF)) weird++;
+      }
+    }
+  }
+  return total > 0 && weird / total > 0.05;
+}
+async function readShapefileFeatures(shpBuf, dbfBuf, encoding, lib) {
+  const source = await lib.open(shpBuf, dbfBuf || null,
+    encoding ? { encoding } : undefined);
+  const features = [];
+  for (;;) {
+    const r = await source.read();
+    if (r.done) break;
+    if (r.value) features.push(r.value);
+  }
+  return features;
+}
+/* SHP→GeoJSON。isZip=true はZIP入り（.shp/.dbf/.prj/.cpgを同名で対にし、
+   複数入っていれば統合して _shp に元ファイル名を付ける）、
+   false は単体.shp（属性なしで図形のみ）。
+   libsはテストでモック差し替え可能 */
+/* ZIP内ファイル名の拡張子判定。日本語ファイル名のZIP（UTF-8フラグなし）は
+   JSZipで文字化けし「…殳hp」のように拡張子の先頭が壊れることがあるため、
+   壊れた形（非ASCII文字＋hp/bf/hx/rj/pg）も拾う */
+function shpEntryExt(name) {
+  const m = String(name || '').match(/\.(shp|dbf|shx|prj|cpg)$/i);
+  if (m) return '.' + m[1].toLowerCase();
+  const m2 = String(name || '').match(/[^\x00-\x7f](hp|bf|hx|rj|pg)$/i);
+  if (m2) {
+    return { hp: '.shp', bf: '.dbf', hx: '.shx', rj: '.prj', pg: '.cpg' }[m2[1].toLowerCase()];
+  }
+  return '';
+}
+function shpEntryBase(name) {
+  const ext = shpEntryExt(name);
+  if (!ext) return String(name || '').toLowerCase();
+  // 通常形は拡張子分、文字化け形は末尾3文字（壊れた1文字＋2文字）分を落とす
+  const drop = /\.(shp|dbf|shx|prj|cpg)$/i.test(name) ? ext.length : 3;
+  return String(name).slice(0, -drop).toLowerCase();
+}
+async function shpToGeoJson(buf, isZip, libs) {
+  const JSZipLib = (libs && libs.JSZip) || window.JSZip;
+  const shapefileLib = (libs && libs.shapefile) || window.shapefile;
+  if (!shapefileLib) throw new Error('シェープファイル変換ライブラリが読み込まれていません');
+  if (!isZip) {
+    const features = await readShapefileFeatures(buf, null, null, shapefileLib);
+    return { type: 'FeatureCollection', features };
+  }
+  if (!JSZipLib) throw new Error('ZIP展開ライブラリが読み込まれていません');
+  let zip;
+  try {
+    zip = await JSZipLib.loadAsync(buf);
+  } catch (e) {
+    throw new Error('ZIP形式として読み込めませんでした');
+  }
+  const entries = Object.values(zip.files || {})
+    .filter((e) => !e.dir && !/(^|\/)__MACOSX\//.test(e.name));
+  const shpEntries = entries.filter((e) => shpEntryExt(e.name) === '.shp');
+  if (!shpEntries.length) {
+    throw new Error('ZIP内にシェープファイル（.shp）が見つかりませんでした');
+  }
+  const sibling = (shpName, ext) => {
+    const base = shpEntryBase(shpName);
+    return entries.find((e) => shpEntryBase(e.name) === base &&
+      shpEntryExt(e.name) === ext) || null;
+  };
+  const features = [];
+  for (const shpEntry of shpEntries) {
+    const prjEntry = sibling(shpEntry.name, '.prj');
+    if (prjEntry) {
+      const prj = await prjEntry.async('string');
+      if (/^\s*PROJCS/i.test(prj) || /Transverse_Mercator|平面直角/i.test(prj)) {
+        throw new Error('経緯度座標系ではないため表示できません（' +
+          shpEntry.name.split('/').pop() + ' は投影座標系です）');
+      }
+    }
+    const shpBuf = await shpEntry.async('arraybuffer');
+    const dbfEntry = sibling(shpEntry.name, '.dbf');
+    const dbfBuf = dbfEntry ? await dbfEntry.async('arraybuffer') : null;
+    let encoding = null;
+    const cpgEntry = sibling(shpEntry.name, '.cpg');
+    if (cpgEntry) encoding = encodingFromCpg(await cpgEntry.async('string'));
+    if (!encoding && dbfBuf && new Uint8Array(dbfBuf)[29] === 0x13) encoding = 'shift_jis';
+    let feats = await readShapefileFeatures(shpBuf, dbfBuf, encoding, shapefileLib);
+    if (!encoding && dbfBuf && looksMojibake(feats)) {
+      const retry = await readShapefileFeatures(shpBuf, dbfBuf, 'shift_jis', shapefileLib);
+      if (!looksMojibake(retry)) feats = retry;
+    }
+    for (const feat of feats) {
+      if (shpEntries.length > 1) {
+        feat.properties = { ...(feat.properties || {}),
+          _shp: shpEntry.name.split('/').pop() };
+      }
+      features.push(feat);
+    }
+  }
+  return { type: 'FeatureCollection', features };
+}
+
+async function loadShp() {
+  const loader = startLoading();
+  try {
+    const [L, , , slice] = await Promise.all([
+      loadLeaflet().catch(() => null),
+      loadScript(SHAPEFILE_CDN, () => !!window.shapefile),
+      loadScript(JSZIP_CDN, () => !!window.JSZip),
+      fetchSlice(fileUrl, 0, MAP_LIMIT, (rec, tot) => loader.progress(rec, tot)),
+    ]);
+    const totalBytes = slice.total || slice.buf.byteLength;
+    setMetaSize(totalBytes);
+    if (slice.truncated) {
+      loader.done();
+      mountGeoTabs({
+        info: `ファイルが大きいため（全体 ${fmtSize(totalBytes)}）地図表示はできません`,
+        propsList: [],
+        rawText: 'ファイルが大きいため、SHP（シェープファイル）の変換表示はできません。' +
+          '「ダウンロード」からご覧ください。',
+        prettyText: null,
+        totalBytes, truncated: false, tooLarge: true, renderMap: () => null,
+      });
+      return;
+    }
+    const head = new Uint8Array(slice.buf.slice(0, 2));
+    const isZip = head[0] === 0x50 && head[1] === 0x4B; // 'PK'
+    const data = await shpToGeoJson(slice.buf, isZip);
+    const features = data.features || [];
+    if (!features.length) throw new Error('no features');
+    const shown = features.slice(0, MAP_FEATURE_LIMIT);
+    const geoJsonText = JSON.stringify(data);
+    loader.done();
+    mountGeoTabs({
+      info: `地物 ${features.length.toLocaleString()}件` +
+        (features.length > shown.length ? `（地図は先頭${shown.length.toLocaleString()}件のみ表示）` : ''),
+      propsList: features.map((f) => f.properties || {}),
+      rawText: geoJsonText,
+      prettyText: geoJsonText.length <= 1024 * 1024
+        ? JSON.stringify(data, null, 2) : null,
+      totalBytes, truncated: false, tooLarge: false,
+      renderMap: (el) => {
+        if (!L) return null;
+        const map = makeMap(L, el);
+        const layer = L.geoJSON(
+          { type: 'FeatureCollection', features: shown },
+          {
+            pointToLayer: (feature, latlng) => L.circleMarker(latlng, {
+              radius: 6, color: '#1f5fa8', weight: 2,
+              fillColor: '#4a90d9', fillOpacity: 0.7,
+            }),
+            onEachFeature: (feature, lyr) => bindAttr(lyr, feature.properties || {}),
+          }).addTo(map);
+        const bounds = layer.getBounds();
+        if (bounds.isValid()) map.fitBounds(bounds.pad(0.1));
+        return map;
+      },
+    });
+  } catch (e) {
+    loader.done();
+    showFallback(loadShp);
+  }
+}
+
 async function loadKml() {
   const loader = startLoading();
   try {
@@ -1146,13 +1807,25 @@ function init() {
   gaEvent('preview_open');
   // 旧カタログがgeojson→json、kml→textで送ってきても地図表示にする
   const ext = (fileName + ' ' + fileUrl).toLowerCase();
-  const isGeo = kind === 'geojson' || kind === 'kml' ||
+  /* FGB・SHP（ZIP入り含む）はプレビュー対象（GeoJSONと同じタブ表示）。
+     kind／formatパラメータ／拡張子のいずれで来ても判定する */
+  const fmtUpper = String(meta.format || '').trim().toUpperCase().replace(/^\./, '');
+  const isFgb = kind === 'fgb' || fmtUpper === 'FGB' || fmtUpper === 'FLATGEOBUF' ||
+    /\.fgb($|[\s?#])/.test(ext);
+  const isShp = kind === 'shp' || ['SHP', 'SHAPE', 'SHAPEFILE'].includes(fmtUpper) ||
+    /\.shp(\.zip)?($|[\s?#])/.test(ext) ||
+    (fmtUpper === 'ZIP' && /(shapefile|シェープ)/i.test(fileName));
+  const isGeo = isShp || isFgb || kind === 'geojson' || kind === 'kml' ||
     (kind === 'json' && /\.geojson($|[\s?#])/.test(ext)) ||
     (kind === 'text' && /\.kml($|[\s?#])/.test(ext));
-  // メタデータ：GeoJSON/KMLはタブ内、それ以外は画面上部の折りたたみ
+  // メタデータ：GeoJSON/KML/FGB/SHPはタブ内、それ以外は画面上部の折りたたみ
   if (isGeo) { if (metaEl) metaEl.hidden = true; } else showMetaSection();
   fetchDatasetMeta();
-  if (kind === 'pdf') {
+  if (isShp) {
+    loadShp();
+  } else if (isFgb) {
+    loadFgb();
+  } else if (kind === 'pdf') {
     // PDFは「公開先で開く」を目立たせる
     openEl.classList.add('primary');
     downloadEl.classList.remove('primary');

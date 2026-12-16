@@ -107,6 +107,11 @@
 .preview-tab-panel[hidden] { display: none; }
 .preview-tab-panel .preview-attr-table { width: 100%; }
 /* リソースのメタデータ（他形式は上部折りたたみ、GeoJSON/KMLはタブ内） */
+/* CSV座標パネル（自動判別＋手動設定＋地図表示） */
+.preview-coord { margin: 4px 0 10px; border: 1px solid #d7e1ec; border-radius: 8px; padding: 2px 10px 8px; }
+.preview-coord summary { font-size: 13px; font-weight: 700; color: #1f5fa8; cursor: pointer; padding: 6px 2px; min-height: 30px; }
+.preview-coord-tools label { display: inline-flex; align-items: center; gap: 4px; }
+.preview-coord-tools select { min-height: 30px; font-size: 12px; max-width: 44vw; }
 .preview-meta { margin: 4px 0 10px; }
 .preview-meta summary {
   font-size: 13px; font-weight: 700; color: #1f5fa8; cursor: pointer;
@@ -200,6 +205,9 @@ audio.preview-media { background: none; }
     background: #1f5fa8; color: #fff; border-color: #1f5fa8;
   }
   .preview-page .preview-meta summary { color: #7db3e8; }
+  .preview-page .preview-coord { border-color: #3a3f45; }
+  .preview-page .preview-coord summary { color: #7db3e8; }
+  .preview-page .preview-coord-tools select { background: #22262a; color: #e8e8e8; border-color: #3a3f45; }
 }
 /* 印刷（プレビュー範囲） */
 @media print {

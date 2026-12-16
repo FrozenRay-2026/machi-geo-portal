@@ -12,6 +12,9 @@
    大きなデータはクラスタリングし、サイズ警告（SITE_CONFIG.bigWarn /
    hugeWarn）を出す。座標なし・座標不正のレコードは表示時に除外し、
    レイヤ欄の件数表示で除外件数が分かるようにする。
+   地図データはGeoJSONに加えFGB（FlatGeobuf）・SHP（シェープファイル、
+   ZIP入り／単体.shp）・座標付きCSV（座標列・座標系を自動判別）も
+   表示できる（変換ライブラリは遅延読み込み）。
    特殊処理はconfigのオプションで有効化する:
    - latestGeoJson: 月次スナップショットの最新リソースへ差し替え（港区）
    - popupHide: ポップアップに出さない属性（茅野市） */
@@ -38,35 +41,63 @@ const fmtSize = (n) => {
   if (n >= 1024 * 1024) return (n / 1048576).toFixed(1) + ' MB';
   return Math.max(1, Math.round(n / 1024)) + ' KB';
 };
-/* 更新の新しさ表示（伊藤さん決定 2026-12-16。カタログページと共通仕様）:
-   色の点＝1週間以内:赤／1ヶ月以内:橙／1年以内:緑／それ以前:灰。
-   1ヶ月以内は「新着」バッジも付ける。判定はカタログAPIで取得した
-   リソースの更新日時（last_modified、無ければ created）。
-   データセットは表示対象リソースの最新更新で判定し、取れなければ
+/* 更新の新しさ表示（伊藤さん決定 2026-12-16、同日仕様変更。
+   カタログページと共通仕様）:
+   色の点＝1ヶ月以内:赤／1年以内:黄／3年以内:緑／それ以降:灰。
+   点はグループ見出しの名称のすぐ左にだけ付ける。
+   「新着」バッジは1ヶ月以内更新のとき、データセット・リソースの
+   名称に空白を空けて右に付ける。グループには付けない。
+   判定はカタログAPIで取得したリソースの更新日時
+   （last_modified、無ければ created）。グループ・データセットは
+   表示対象リソースの最新更新で判定し、取れなければ
    データセットの metadata_modified で代用する */
 const DAY_MS = 86400000;
 const parseTime = (v) => { const t = Date.parse(v || ''); return isNaN(t) ? 0 : t; };
 const resourceTime = (r) => parseTime((r || {}).last_modified || (r || {}).created);
-const FRESH_LABEL = { week: '1週間以内に更新', month: '1ヶ月以内に更新', year: '1年以内に更新', old: '1年以上前に更新' };
+const FRESH_LABEL = { month: '1ヶ月以内に更新', year: '1年以内に更新', '3year': '3年以内に更新', old: '3年以上前に更新' };
 const freshTier = (t) => {
   if (!t) return null;
   const age = (Date.now() - t) / DAY_MS;
-  if (age <= 7) return 'week';
   if (age <= 30) return 'month';
   if (age <= 365) return 'year';
+  if (age <= 365 * 3) return '3year';
   return 'old';
 };
-const freshMarkHtml = (t, dateStr) => {
+const freshLabel = (t, dateStr) => `更新: ${dateStr || ''}（${FRESH_LABEL[freshTier(t)]}）`;
+/* 色の点（グループ見出し用。名称のすぐ左に置く） */
+const freshDotHtml = (t, dateStr) => {
   const tier = freshTier(t);
   if (!tier) return '';
-  const label = `更新: ${dateStr || ''}（${FRESH_LABEL[tier]}）`;
-  const badge = (tier === 'week' || tier === 'month')
-    ? `<span class="badge ds-new" title="${esc(label)}">新着</span>` : '';
-  /* 点＋新着バッジは名称のすぐ右に置く（伊藤さん指示 2026-12-16） */
-  return `<span class="fresh-mark"><span class="fresh-dot fresh-${tier}" role="img" aria-label="${esc(label)}" title="${esc(label)}"></span>${badge}</span>`;
+  const label = freshLabel(t, dateStr);
+  return `<span class="fresh-dot fresh-${tier}" role="img" aria-label="${esc(label)}" title="${esc(label)}"></span>`;
 };
-const freshMarkOfResource = (r) =>
-  freshMarkHtml(resourceTime(r), String((r || {}).last_modified || (r || {}).created || '').slice(0, 10));
+/* 新着バッジ（データセット・リソース用。1ヶ月以内のみ、名称に空白を空けて右） */
+const freshBadgeHtml = (t, dateStr) => {
+  if (freshTier(t) !== 'month') return '';
+  return `<span class="badge ds-new" title="${esc(freshLabel(t, dateStr))}">新着</span>`;
+};
+const freshBadgeOfResource = (r) =>
+  freshBadgeHtml(resourceTime(r), String((r || {}).last_modified || (r || {}).created || '').slice(0, 10));
+/* データセットの最新更新（表示対象リソース優先、無ければ metadata_modified） */
+const latestOfDataset = (ds) => {
+  const resources = (ds.cfg && ds.cfg.resources) || [];
+  const latestRes = resources.reduce((a, r) =>
+    (resourceTime(r) > resourceTime(a) ? r : a), null);
+  if (latestRes && resourceTime(latestRes)) {
+    return { t: resourceTime(latestRes),
+      dateStr: String(latestRes.last_modified || latestRes.created).slice(0, 10) };
+  }
+  return { t: parseTime(ds.meta.metadata_modified),
+    dateStr: (ds.meta.metadata_modified || '').slice(0, 10) };
+};
+const freshDotOfDatasets = (list) => {
+  let best = null;
+  for (const ds of list) {
+    const cur = latestOfDataset(ds);
+    if (cur.t && (!best || cur.t > best.t)) best = cur;
+  }
+  return best ? freshDotHtml(best.t, best.dateStr) : '';
+};
 
 /* 自治体キー: 統合版はURLパス先頭（/<key>/）、個別版はhostname先頭から推定する */
 const SITE_KEYS = ['himeji', 'aioi', 'oita', 'minato', 'manazuru', 'chino',
@@ -308,19 +339,506 @@ function buildLayer(title, resName, gj, filter, prevCatMap, numFilters, paneName
   return { group, catMap, catField, shown: feats.length, total, excluded };
 }
 
-/* GeoJSON取得。UTF-8 BOM付きやShift_JISのファイルがあり得るため、
-   文字コードを判定して読む */
-async function fetchGeoJson(url) {
+/* ---------- 地図データ取得（GeoJSON / FGB / SHP） ----------
+   伊藤さん指示 2026-12-16「FGB、SHPのファイル形式を用意して」。
+   FGB（FlatGeobuf）とSHP（シェープファイル。ZIP入り／単体.shp）も
+   公開先ファイルを直接取得してブラウザでGeoJSONに変換し、既存の
+   レイヤ表示・属性ポップアップ・絞り込み・GeoJSONダウンロードに乗せる。
+   変換ライブラリは必要な時だけCDNから遅延読み込みする（通常表示では
+   読み込まない）。データの複製・保存はしない。
+   形式判定はリソースのformat（カタログAPI由来。configに無くてもよい）と
+   URL拡張子の両方を見る。シェープファイルZIPは format=SHP／.shp.zip／
+   名前にシェープ等の手がかりがあるZIP を対象とする（無関係なZIPは
+   対象にしない）。 */
+const FGB_CDN = 'https://unpkg.com/flatgeobuf@3.37.1/dist/flatgeobuf-geojson.min.js';
+const JSZIP_CDN = 'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js';
+const SHAPEFILE_CDN = 'https://unpkg.com/shapefile@0.6.6/dist/shapefile.js';
+/* CDNスクリプトの遅延読み込み（重複読み込み防止。preview.jsと同じ方式） */
+const scriptCache = {};
+function loadScriptOnce(url, check) {
+  if (check()) return Promise.resolve();
+  if (!scriptCache[url]) {
+    scriptCache[url] = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = url;
+      s.onload = () => (check() ? resolve() : reject(new Error('変換ライブラリを読み込めませんでした')));
+      s.onerror = () => { delete scriptCache[url]; reject(new Error('変換ライブラリを読み込めませんでした（通信環境を確認してください）')); };
+      document.head.appendChild(s);
+    });
+  }
+  return scriptCache[url];
+}
+/* 中継URL（proxy/data?url=…）の内側の実URLを取り出す（拡張子判定用） */
+function unwrapProxyUrl(url) {
+  const s = String(url || '');
+  const m = s.match(/[?&]url=([^&]+)/);
+  if (m && /(^|\/)proxy\/data(\?|$)/.test(s)) {
+    try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+  }
+  return s;
+}
+/* リソースの地図形式判定。戻り値 'fgb' / 'shp' / 'csv' / null（nullはGeoJSON扱い） */
+function detectMapFormat(url, format, name) {
+  const f = String(format || '').trim().toUpperCase().replace(/^\./, '');
+  if (f === 'FGB' || f === 'FLATGEOBUF') return 'fgb';
+  if (f === 'SHP' || f === 'SHAPE' || f === 'SHAPEFILE') return 'shp';
+  if (f === 'CSV' || f === 'TSV') return 'csv';
+  let path = unwrapProxyUrl(url).split(/[?#]/)[0];
+  try { path = decodeURIComponent(path); } catch (e) { /* そのまま */ }
+  path = path.toLowerCase();
+  if (path.endsWith('.fgb')) return 'fgb';
+  if (path.endsWith('.csv') || path.endsWith('.tsv')) return 'csv';
+  if (path.endsWith('.shp') || path.endsWith('.shp.zip')) return 'shp';
+  if (path.endsWith('.zip') &&
+      /(shapefile|シェープ|(^|[^a-z])shp([^a-z]|$))/i.test(`${name || ''} ${path}`)) {
+    return 'shp';
+  }
+  return null;
+}
+/* FGB→GeoJSON。libはテストでモック差し替え可能（既定は遅延読み込みした
+   window.flatgeobuf。UMD版は flatgeobuf.deserialize が実体で、
+   flatgeobuf.geojson.deserialize の形も受け付ける） */
+async function fgbToGeoJson(buf, lib) {
+  const flatgeobuf = lib || window.flatgeobuf;
+  const deserialize = flatgeobuf &&
+    ((flatgeobuf.geojson && flatgeobuf.geojson.deserialize) || flatgeobuf.deserialize);
+  if (!deserialize) throw new Error('FlatGeobuf変換ライブラリが読み込まれていません');
+  let header = null;
+  let result;
+  try {
+    result = deserialize(new Uint8Array(buf), (h) => { header = h; });
+  } catch (e) {
+    throw new Error('FGB（FlatGeobuf）形式として読み込めませんでした');
+  }
+  let features;
+  if (result && result.type === 'FeatureCollection') {
+    features = result.features || [];
+  } else if (result && typeof result[Symbol.asyncIterator] === 'function') {
+    features = [];
+    for await (const feat of result) features.push(feat);
+  } else if (result && typeof result.then === 'function') {
+    const fc = await result;
+    features = (fc && fc.features) || [];
+  } else {
+    throw new Error('FGB（FlatGeobuf）形式として読み込めませんでした');
+  }
+  // CRSが経緯度以外（平面直角等）なら表示できない旨を明示する
+  const crsCode = header && header.crs && header.crs.code;
+  if (crsCode && ![4326, 4612, 6668, 4979].includes(Number(crsCode))) {
+    throw new Error('経緯度座標系ではないため表示できません（EPSG:' + crsCode + '）');
+  }
+  return { type: 'FeatureCollection', features };
+}
+/* .cpg の文字コード名を TextDecoder のラベルへ。読めなければ null */
+function encodingFromCpg(text) {
+  const t = String(text || '').trim().toLowerCase().replace(/[\s_-]/g, '');
+  if (!t) return null;
+  if (t === 'utf8' || t === '65001') return 'utf-8';
+  if (['shiftjis', 'sjis', 'cp932', 'ms932', 'windows31j', '932'].includes(t)) return 'shift_jis';
+  if (t === 'eucjp' || t === '20932') return 'euc-jp';
+  if (t === 'iso2022jp' || t === '50220' || t === '50221') return 'iso-2022-jp';
+  return null;
+}
+/* 属性が文字化けしているか（置換文字やLatin-1範囲の文字が多い）。
+   .cpg が無いShift_JISのDBF（国土数値情報等）を既定で読むとこうなる */
+function looksMojibake(features) {
+  let total = 0; let weird = 0;
+  for (const feat of features.slice(0, 200)) {
+    for (const v of Object.values(feat.properties || {})) {
+      if (typeof v !== 'string') continue;
+      for (const ch of v) {
+        total++;
+        const code = ch.codePointAt(0);
+        if (code === 0xFFFD || (code >= 0x80 && code <= 0xFF)) weird++;
+      }
+    }
+  }
+  return total > 0 && weird / total > 0.05;
+}
+async function readShapefileFeatures(shpBuf, dbfBuf, encoding, lib) {
+  const source = await lib.open(shpBuf, dbfBuf || null,
+    encoding ? { encoding } : undefined);
+  const features = [];
+  for (;;) {
+    const r = await source.read();
+    if (r.done) break;
+    if (r.value) features.push(r.value);
+  }
+  return features;
+}
+/* SHP→GeoJSON。isZip=true はZIP入りシェープファイル（.shp/.dbf/.prj/.cpgを
+   同名で対にする。複数入っていれば統合し _shp に元ファイル名を付ける）、
+   false は単体.shp（属性なしで図形のみ表示）。
+   libsはテストでモック差し替え可能（既定は遅延読み込みした
+   window.JSZip / window.shapefile） */
+/* ZIP内ファイル名の拡張子判定。日本語ファイル名のZIP（UTF-8フラグなし）は
+   JSZipで文字化けし「…殳hp」のように拡張子の先頭が壊れることがあるため、
+   壊れた形（非ASCII文字＋hp/bf/hx/rj/pg）も拾う */
+function shpEntryExt(name) {
+  const m = String(name || '').match(/\.(shp|dbf|shx|prj|cpg)$/i);
+  if (m) return '.' + m[1].toLowerCase();
+  const m2 = String(name || '').match(/[^\x00-\x7f](hp|bf|hx|rj|pg)$/i);
+  if (m2) {
+    return { hp: '.shp', bf: '.dbf', hx: '.shx', rj: '.prj', pg: '.cpg' }[m2[1].toLowerCase()];
+  }
+  return '';
+}
+function shpEntryBase(name) {
+  const ext = shpEntryExt(name);
+  if (!ext) return String(name || '').toLowerCase();
+  // 通常形は拡張子分、文字化け形は末尾3文字（壊れた1文字＋2文字）分を落とす
+  const drop = /\.(shp|dbf|shx|prj|cpg)$/i.test(name) ? ext.length : 3;
+  return String(name).slice(0, -drop).toLowerCase();
+}
+async function shpToGeoJson(buf, isZip, libs) {
+  const JSZipLib = (libs && libs.JSZip) || window.JSZip;
+  const shapefileLib = (libs && libs.shapefile) || window.shapefile;
+  if (!shapefileLib) throw new Error('シェープファイル変換ライブラリが読み込まれていません');
+  if (!isZip) {
+    const features = await readShapefileFeatures(buf, null, null, shapefileLib);
+    return { type: 'FeatureCollection', features };
+  }
+  if (!JSZipLib) throw new Error('ZIP展開ライブラリが読み込まれていません');
+  let zip;
+  try {
+    zip = await JSZipLib.loadAsync(buf);
+  } catch (e) {
+    throw new Error('ZIP形式として読み込めませんでした');
+  }
+  const entries = Object.values(zip.files || {})
+    .filter((e) => !e.dir && !/(^|\/)__MACOSX\//.test(e.name));
+  const shpEntries = entries.filter((e) => shpEntryExt(e.name) === '.shp');
+  if (!shpEntries.length) {
+    throw new Error('ZIP内にシェープファイル（.shp）が見つかりませんでした');
+  }
+  const sibling = (shpName, ext) => {
+    const base = shpEntryBase(shpName);
+    return entries.find((e) => shpEntryBase(e.name) === base &&
+      shpEntryExt(e.name) === ext) || null;
+  };
+  const features = [];
+  for (const shpEntry of shpEntries) {
+    const prjEntry = sibling(shpEntry.name, '.prj');
+    if (prjEntry) {
+      const prj = await prjEntry.async('string');
+      // 平面直角・Webメルカトル等の投影座標系は経緯度として表示できない
+      if (/^\s*PROJCS/i.test(prj) || /Transverse_Mercator|平面直角/i.test(prj)) {
+        throw new Error('経緯度座標系ではないため表示できません（' +
+          shpEntry.name.split('/').pop() + ' は投影座標系です）');
+      }
+    }
+    const shpBuf = await shpEntry.async('arraybuffer');
+    const dbfEntry = sibling(shpEntry.name, '.dbf');
+    const dbfBuf = dbfEntry ? await dbfEntry.async('arraybuffer') : null;
+    let encoding = null;
+    const cpgEntry = sibling(shpEntry.name, '.cpg');
+    if (cpgEntry) encoding = encodingFromCpg(await cpgEntry.async('string'));
+    // DBFヘッダの言語ドライバID 0x13 は日本語Shift_JIS
+    if (!encoding && dbfBuf && new Uint8Array(dbfBuf)[29] === 0x13) encoding = 'shift_jis';
+    let feats = await readShapefileFeatures(shpBuf, dbfBuf, encoding, shapefileLib);
+    if (!encoding && dbfBuf && looksMojibake(feats)) {
+      // .cpg 無しで文字化けする場合はShift_JISで読み直す
+      const retry = await readShapefileFeatures(shpBuf, dbfBuf, 'shift_jis', shapefileLib);
+      if (!looksMojibake(retry)) feats = retry;
+    }
+    for (const feat of feats) {
+      if (shpEntries.length > 1) {
+        feat.properties = { ...(feat.properties || {}),
+          _shp: shpEntry.name.split('/').pop() };
+      }
+      features.push(feat);
+    }
+  }
+  return { type: 'FeatureCollection', features };
+}
+/* ---------- 座標付きCSV→GeoJSON（伊藤さん指示 2026-12-16） ----------
+   configに登録されたCSVリソースをレイヤ表示できるようにする。
+   座標列・座標系の自動判別はプレビュー（common/preview.js）と同じ基準。
+   手動設定はプレビュー側で行う（マップ側は自動判別のみ。
+   判別できないCSVはエラー案内を出す）。全CSVを自動で一覧に載せることは
+   しない（一覧はconfigのキュレーションを維持する） */
+const PROJ4_CDN = 'https://unpkg.com/proj4@2.11.0/dist/proj4.js';
+const PLANE_ZONE_ORIGINS = [
+  null,
+  [33, 129.5], [33, 131], [36, 132 + 10 / 60], [33, 133.5],
+  [36, 134 + 20 / 60], [36, 136], [36, 137 + 10 / 60], [36, 138.5],
+  [36, 139 + 50 / 60], [40, 140 + 50 / 60], [44, 140.25], [44, 142.25],
+  [44, 144.25], [26, 142], [26, 127.5], [26, 124], [26, 131],
+  [20, 136], [26, 154],
+];
+function parseCoordValue(s) {
+  if (s == null) return NaN;
+  const t = String(s).trim()
+    .replace(/[０-９．－]/g, (c) => '0123456789.-'['０１２３４５６７８９．－'.indexOf(c)])
+    .replace(/,/g, '');
+  const dms = t.match(/^(-?\d+(?:\.\d+)?)[°度]\s*(?:(\d+(?:\.\d+)?)[′'分]\s*)?(?:(\d+(?:\.\d+)?)[″"秒]\s*)?$/);
+  if (dms) {
+    const sign = dms[1].startsWith('-') ? -1 : 1;
+    return sign * (Math.abs(Number(dms[1])) +
+      (Number(dms[2]) || 0) / 60 + (Number(dms[3]) || 0) / 3600);
+  }
+  if (!/^-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(t)) return NaN;
+  return Number(t);
+}
+function parseCsvRows(text) {
+  const firstLine = text.slice(0, text.indexOf('\n') + 1 || text.length);
+  const counts = [',', '\t', ';'].map((d) => firstLine.split(d).length - 1);
+  const delim = [',', '\t', ';'][counts.indexOf(Math.max(...counts))];
+  const rows = [];
+  let row = []; let cell = ''; let inQuote = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuote) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { cell += '"'; i++; }
+        else inQuote = false;
+      } else cell += c;
+    } else if (c === '"') inQuote = true;
+    else if (c === delim) { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); cell = '';
+      if (row.length > 1 || row[0] !== '') rows.push(row);
+      row = [];
+    } else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+function coordColStats(rows, idx) {
+  const vals = [];
+  let total = 0;
+  for (let i = 1; i < rows.length && vals.length < 300; i++) {
+    const cell = rows[i] && rows[i][idx];
+    if (cell == null || String(cell).trim() === '') continue;
+    total++;
+    const v = parseCoordValue(cell);
+    if (Number.isFinite(v)) vals.push(v);
+  }
+  if (!vals.length) return null;
+  const sorted = [...vals].sort((a, b) => a - b);
+  return { count: vals.length, ratio: total ? vals.length / total : 0,
+    median: sorted[Math.floor(sorted.length / 2)] };
+}
+const normalizeHeader = (s) => String(s || '').trim().toLowerCase()
+  .replace(/[\s　_\-()（）\[\]【】]/g, '');
+function guessPlaneZone() {
+  const c = SITE.center;
+  if (!Array.isArray(c)) return 9;
+  let best = 9; let bestD = Infinity;
+  for (let z = 1; z <= 19; z++) {
+    const [la, lo] = PLANE_ZONE_ORIGINS[z];
+    const d = (la - c[0]) ** 2 + ((lo - c[1]) * Math.cos(c[0] * Math.PI / 180)) ** 2;
+    if (d < bestD) { bestD = d; best = z; }
+  }
+  return best;
+}
+function guessUtmZone() {
+  const c = SITE.center;
+  if (!Array.isArray(c)) return 54;
+  return Math.min(56, Math.max(51, Math.floor((c[1] + 180) / 6) + 1));
+}
+function inferCrs(vStats, hStats) {
+  const v = vStats.median; const h = hStats.median;
+  const inLat = (x) => x >= -90 && x <= 90;
+  const inLon = (x) => x >= -180 && x <= 180;
+  if (inLat(v) && inLon(h) && Math.abs(v) > 1 && Math.abs(h) > 1) {
+    return { crs: 'wgs84', zone: null, swapped: false };
+  }
+  if (inLat(h) && inLon(v) && Math.abs(v) > 90) {
+    return { crs: 'wgs84', zone: null, swapped: true };
+  }
+  // UTM：横=東距(10万〜90万)・縦=北距(100万〜950万)。X/Y表記で
+  // X=東・Y=北の順に並んでいる場合は入れ替える
+  if (h >= 100000 && h <= 900000 && v >= 1000000 && v <= 9500000) {
+    return { crs: 'utm', zone: guessUtmZone(), swapped: false };
+  }
+  if (v >= 100000 && v <= 900000 && h >= 1000000 && h <= 9500000) {
+    return { crs: 'utm', zone: guessUtmZone(), swapped: true };
+  }
+  if (Math.abs(h) > 1000000 || Math.abs(v) > 1000000) {
+    // Webメルカトル：日本付近は東距が約1,300万〜1,600万、北距が約300万〜500万。
+    // X=東・Y=北の順なら入れ替える
+    const swapped = Math.abs(v) > 9000000 && Math.abs(h) <= 9000000;
+    return { crs: 'webmercator', zone: null, swapped };
+  }
+  if (Math.abs(v) <= 350000 && Math.abs(h) <= 350000 &&
+      (Math.abs(v) > 1000 || Math.abs(h) > 1000)) {
+    return { crs: 'plane', zone: guessPlaneZone(), swapped: false };
+  }
+  return null;
+}
+function detectCoordColumns(rows) {
+  if (!rows || rows.length < 2) return null;
+  const header = rows[0] || [];
+  const colCount = rows.reduce((m, r) => Math.max(m, r.length), 0);
+  const stats = [];
+  for (let i = 0; i < colCount; i++) stats.push(coordColStats(rows, i));
+  const usable = (i) => stats[i] && stats[i].ratio >= 0.8 && stats[i].count >= 1;
+  const findByName = (names, exclude) => {
+    for (const name of names) {
+      for (let i = 0; i < colCount; i++) {
+        if (i === exclude || !usable(i)) continue;
+        if (normalizeHeader(header[i]) === name) return i;
+      }
+    }
+    for (const name of names) {
+      if (name.length < 2) continue;
+      for (let i = 0; i < colCount; i++) {
+        if (i === exclude || !usable(i)) continue;
+        if (normalizeHeader(header[i]).includes(name)) return i;
+      }
+    }
+    return -1;
+  };
+  let vCol = findByName(['緯度', '北緯', 'lat', 'latitude', '縦座標'], -1);
+  let hCol = findByName(['経度', '東経', 'lon', 'lng', 'long', 'longitude', '横座標'], vCol);
+  if (vCol < 0 || hCol < 0) {
+    // X/Y表記：平面直角はX=北・Y=東、UTM・Webメルカトル・緯度経度はX=東・Y=北
+    const xCol = findByName(['x座標', 'x'], -1);
+    const yCol = findByName(['y座標', 'y'], xCol);
+    if (xCol >= 0 && yCol >= 0) {
+      const infXY = inferCrs(stats[xCol], stats[yCol]);
+      const infYX = inferCrs(stats[yCol], stats[xCol]);
+      if (infXY && infXY.crs === 'plane') {
+        return { vCol: xCol, hCol: yCol, crs: 'plane', zone: infXY.zone };
+      }
+      if (infYX) {
+        return infYX.swapped
+          ? { vCol: xCol, hCol: yCol, crs: infYX.crs, zone: infYX.zone }
+          : { vCol: yCol, hCol: xCol, crs: infYX.crs, zone: infYX.zone };
+      }
+      if (infXY) return { vCol: xCol, hCol: yCol, crs: infXY.crs, zone: infXY.zone };
+      return { vCol: xCol, hCol: yCol, crs: 'plane', zone: guessPlaneZone() };
+    }
+  }
+  if (vCol >= 0 && hCol >= 0) {
+    const inf = inferCrs(stats[vCol], stats[hCol]);
+    if (inf) {
+      if (inf.swapped) [vCol, hCol] = [hCol, vCol];
+      return { vCol, hCol, crs: inf.crs, zone: inf.zone };
+    }
+    return { vCol, hCol, crs: 'wgs84', zone: null };
+  }
+  for (let i = 0; i < colCount; i++) {
+    if (!usable(i)) continue;
+    const v = stats[i].median;
+    if (!(v >= 20 && v <= 46)) continue;
+    for (let j = 0; j < colCount; j++) {
+      if (j === i || !usable(j)) continue;
+      const h = stats[j].median;
+      if (h >= 122 && h <= 154) return { vCol: i, hCol: j, crs: 'wgs84', zone: null };
+    }
+  }
+  return null;
+}
+function convertCoord(v, h, crs, zone, proj4lib) {
+  if (!Number.isFinite(v) || !Number.isFinite(h)) return null;
+  if (crs === 'wgs84') {
+    return (v >= -90 && v <= 90 && h >= -180 && h <= 180) ? [v, h] : null;
+  }
+  if (crs === 'webmercator') {
+    const R = 6378137;
+    const lon = (h / R) * 180 / Math.PI;
+    const lat = (2 * Math.atan(Math.exp(v / R)) - Math.PI / 2) * 180 / Math.PI;
+    return (Math.abs(lat) <= 90 && Math.abs(lon) <= 180) ? [lat, lon] : null;
+  }
+  const proj4 = proj4lib || window.proj4;
+  if (!proj4) return null;
+  let def;
+  if (crs === 'plane') {
+    const origin = PLANE_ZONE_ORIGINS[zone] || PLANE_ZONE_ORIGINS[9];
+    def = `+proj=tmerc +lat_0=${origin[0]} +lon_0=${origin[1]} +k=0.9999 ` +
+      '+x_0=0 +y_0=0 +ellps=GRS80 +units=m +no_defs';
+  } else if (crs === 'utm') {
+    def = `+proj=utm +zone=${zone || 54} +ellps=WGS84 +units=m +no_defs`;
+  } else return null;
+  try {
+    const [lon, lat] = proj4(def).inverse([h, v]);
+    return (Number.isFinite(lat) && Number.isFinite(lon) &&
+      Math.abs(lat) <= 90 && Math.abs(lon) <= 180) ? [lat, lon] : null;
+  } catch (e) {
+    return null;
+  }
+}
+/* CSV→GeoJSON（点）。座標列を自動判別できない場合はエラー案内 */
+function csvToGeoJson(text, proj4lib) {
+  const rows = parseCsvRows(text);
+  const coord = detectCoordColumns(rows);
+  if (!coord) {
+    throw new Error('CSVの座標列を自動判別できませんでした' +
+      '（カタログのプレビュー画面で列と座標系を設定して確認できます）');
+  }
+  const header = rows[0] || [];
+  const features = [];
+  for (let i = 1; i < rows.length; i++) {
+    const ll = convertCoord(
+      parseCoordValue(rows[i] && rows[i][coord.vCol]),
+      parseCoordValue(rows[i] && rows[i][coord.hCol]),
+      coord.crs, coord.zone, proj4lib);
+    if (!ll) continue;
+    const props = {};
+    header.forEach((name, j) => {
+      const key = String(name || '').trim() || ('列' + (j + 1));
+      if (rows[i] && rows[i][j] !== '' && rows[i][j] != null) props[key] = rows[i][j];
+    });
+    features.push({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [ll[1], ll[0]] },
+      properties: props,
+    });
+  }
+  if (!features.length) {
+    throw new Error('CSVの座標として読み取れる行がありませんでした' +
+      '（カタログのプレビュー画面で列と座標系を設定して確認できます）');
+  }
+  return { type: 'FeatureCollection', features };
+}
+
+/* 地図データ取得。GeoJSONはUTF-8 BOM付きやShift_JISがあり得るため
+   文字コードを判定して読む。FGB/SHPは全体を取得して変換する
+   （サイズ警告は表示前の確認ダイアログで既存仕組みに乗る） */
+async function fetchGeoJson(url, format, name) {
+  const kind = detectMapFormat(url, format, name);
+  // 取得と変換ライブラリの遅延読み込みを並行させる
+  const libPromise = kind === 'fgb'
+    ? loadScriptOnce(FGB_CDN, () => !!window.flatgeobuf)
+    : kind === 'shp'
+      ? Promise.all([
+          loadScriptOnce(SHAPEFILE_CDN, () => !!window.shapefile),
+          loadScriptOnce(JSZIP_CDN, () => !!window.JSZip),
+        ])
+      : Promise.resolve();
   const resp = await fetch(url);
   if (!resp.ok) throw new Error('HTTP ' + resp.status);
   const buf = await resp.arrayBuffer();
+  if (kind === 'fgb') {
+    await libPromise;
+    return fgbToGeoJson(buf);
+  }
+  if (kind === 'shp') {
+    await libPromise;
+    const head = new Uint8Array(buf.slice(0, 2));
+    const isZip = head[0] === 0x50 && head[1] === 0x4B; // 'PK'
+    return shpToGeoJson(buf, isZip);
+  }
   let text;
   try {
     text = new TextDecoder('utf-8', { fatal: true }).decode(buf);
   } catch (e) {
     text = new TextDecoder('shift_jis').decode(buf);
   }
-  const gj = JSON.parse(text.replace(/^\uFEFF/, ''));
+  text = text.replace(/^\uFEFF/, '');
+  if (kind === 'csv') {
+    // 平面直角・UTMの変換にproj4jsが要る場合だけ遅延読み込みする
+    const rows = parseCsvRows(text);
+    const coord = detectCoordColumns(rows);
+    if (coord && (coord.crs === 'plane' || coord.crs === 'utm')) {
+      await loadScriptOnce(PROJ4_CDN, () => !!window.proj4);
+    }
+    return csvToGeoJson(text);
+  }
+  const gj = JSON.parse(text);
   if (!gj || gj.type !== 'FeatureCollection') throw new Error('GeoJSON形式ではありません');
   return gj;
 }
@@ -425,7 +943,7 @@ async function toggleLayer(title, resName, opts, toggleBtn) {
     let gj = dataCache.get(key);
     if (!gj) {
       showStatus(`「${title}／${resName}」を読み込み中…（${fmtSize(size)}）`);
-      gj = await fetchGeoJson(opts.url);
+      gj = await fetchGeoJson(opts.url, opts.format, resName);
       const crsName = gj.crs && gj.crs.properties && gj.crs.properties.name;
       // CRS84 / WGS84 / EPSG:4326 / EPSG:4612（JGD2011経緯度）/ EPSG:6668 を経緯度として扱う
       if (crsName && !/CRS84|EPSG:{0,2}(4326|4612|6668)|WGS ?84/i.test(crsName)) {
@@ -684,24 +1202,24 @@ function datasetCard(ds) {
   const updated = (latestRes && resourceTime(latestRes))
     ? String(latestRes.last_modified || latestRes.created).slice(0, 10)
     : (meta.metadata_modified || '').slice(0, 10);
-  const freshMark = (latestRes && resourceTime(latestRes))
-    ? freshMarkOfResource(latestRes)
-    : freshMarkHtml(parseTime(meta.metadata_modified), updated);
+  const freshBadge = (latestRes && resourceTime(latestRes))
+    ? freshBadgeOfResource(latestRes)
+    : freshBadgeHtml(parseTime(meta.metadata_modified), updated);
   const org = (meta.organization && meta.organization.title) || SITE.orgName || '';
   // 名前の左の「表示」ボタン（またはタイトルクリック）でレイヤに追加／表示切替する。
   // 目のマークはレイヤ欄だけに置くため、一覧には付けない。
-  const toggleAttrs = (r, resName) => `data-key="${esc(keyOf(meta.title, r.id))}" data-title="${esc(meta.title)}" data-res="${esc(resName)}" data-url="${esc(r.url || '')}" data-size="${r.size || 0}"`;
+  const toggleAttrs = (r, resName) => `data-key="${esc(keyOf(meta.title, r.id))}" data-title="${esc(meta.title)}" data-res="${esc(resName)}" data-url="${esc(r.url || '')}" data-format="${esc(r.format || '')}" data-size="${r.size || 0}"`;
   const toggleBtn = (r, resName, labelHtml) =>
     `<button type="button" class="ds-toggle ds-name" ${toggleAttrs(r, resName)} aria-pressed="false" title="表示する">${labelHtml}</button>`;
   const showBtn = (r, resName) =>
     `<button type="button" class="ds-show" ${toggleAttrs(r, resName)} aria-pressed="false" aria-label="${esc(resName)}を表示する" title="レイヤに追加して表示する">表示</button>`;
   let head = '';
   if (resources.length === 1) {
-    head = `<div class="ds-title">${showBtn(resources[0], meta.title)}${toggleBtn(resources[0], meta.title, esc(meta.title))}${freshMark}<span class="badge ds-state" hidden>表示中</span></div>`;
+    head = `<div class="ds-title">${showBtn(resources[0], meta.title)}${toggleBtn(resources[0], meta.title, esc(meta.title))}${freshBadge}<span class="badge ds-state" hidden>表示中</span></div>`;
   } else {
-    head = `<div class="ds-title ds-title-multi"><span>${esc(meta.title)}<span class="badge">${resources.length}ファイル</span></span>${freshMark}<span class="badge ds-state" hidden>表示中</span></div>
+    head = `<div class="ds-title ds-title-multi"><span>${esc(meta.title)}<span class="badge">${resources.length}ファイル</span></span>${freshBadge}<span class="badge ds-state" hidden>表示中</span></div>
       <div class="resource-list">${resources.map(r =>
-        `<div class="resource-item">${showBtn(r, r.name)}${toggleBtn(r, r.name, esc(r.name))}${freshMarkOfResource(r)}<span class="rsize">${fmtSize(r.size)}</span></div>`
+        `<div class="resource-item">${showBtn(r, r.name)}${toggleBtn(r, r.name, esc(r.name))}${freshBadgeOfResource(r)}<span class="rsize">${fmtSize(r.size)}</span></div>`
       ).join('')}</div>`;
   }
   card.innerHTML = `${head}
@@ -713,7 +1231,8 @@ function datasetCard(ds) {
   card.querySelectorAll('button.ds-toggle, button.ds-show').forEach(btn => {
     btn.addEventListener('click', () => toggleLayer(
       btn.dataset.title, btn.dataset.res,
-      { url: btn.dataset.url, size: Number(btn.dataset.size || 0) }, btn));
+      { url: btn.dataset.url, format: btn.dataset.format || '',
+        size: Number(btn.dataset.size || 0) }, btn));
   });
   card.querySelector('.ds-btn-detail').addEventListener('click', () => openCatalog(ds));
   const dlBtn = card.querySelector('.ds-btn-download');
@@ -728,7 +1247,7 @@ function groupBlock(label, list, collapsed) {
   head.type = 'button';
   head.className = 'group-head';
   head.setAttribute('aria-expanded', String(!collapsed));
-  head.innerHTML = `<span class="group-arrow">${collapsed ? '▶' : '▼'}</span>${esc(label)}<span class="group-count">${list.length}件</span>`;
+  head.innerHTML = `<span class="group-arrow">${collapsed ? '▶' : '▼'}</span>${freshDotOfDatasets(list)}<span class="group-label">${esc(label)}</span><span class="group-count">${list.length}件</span>`;
   const body = document.createElement('div');
   body.className = 'group-body';
   body.hidden = !!collapsed;
@@ -792,7 +1311,7 @@ async function downloadMapDataset(ds, btn) {
     let gj = loaded ? loaded.gj : dataCache.get(key);
     if (!gj) {
       showStatus(`「${title}」のデータを取得中…`);
-      gj = await fetchGeoJson(r.url);
+      gj = await fetchGeoJson(r.url, r.format, r.name);
       dataCache.set(key, gj);
     }
     for (const f of featuresForDownload(gj, cur)) {
@@ -868,17 +1387,22 @@ function resolveFreshResources(meta, cfg) {
         String(x.last_modified || x.created || '').localeCompare(String(y.last_modified || y.created || ''))).pop();
       const base = (cfg.resources || [])[0] || {};
       // カタログのsizeは実バイト数でない場合があるため使わない。最新版のサイズは不明として0にする
-      return { ...cfg, resources: [{ ...base, id: latest.id, name: latest.name, url: proxyDataUrl(latest.url), size: 0, last_modified: latest.last_modified, created: latest.created }] };
+      return { ...cfg, resources: [{ ...base, id: latest.id, name: latest.name, format: latest.format || base.format || '', url: proxyDataUrl(latest.url), size: 0, last_modified: latest.last_modified, created: latest.created }] };
     }
   }
   const resources = (cfg.resources || []).map((r) => {
+    // 名前一致のフォールバックでは地図形式（GeoJSON/FGB/SHP）を優先する。
+    // formatはカタログAPI側の値を引き継ぎ、FGB/SHP判定に使う
+    // （configにformatが無くてもURL拡張子でも判定できる）
     const hit = fresh.find((f) => f.id === r.id)
-      || fresh.find((f) => f.name === r.name && (f.format || '').toUpperCase() === 'GEOJSON')
+      || fresh.find((f) => f.name === r.name &&
+          ['GEOJSON', 'FGB', 'FLATGEOBUF', 'SHP', 'SHAPE', 'SHAPEFILE']
+            .includes((f.format || '').toUpperCase()))
       || fresh.find((f) => f.name === r.name);
     if (!hit) return { ...r, url: proxyDataUrl(r.url) };
     // サイトによってはカタログのsizeが実バイト数でないため、実測した設定値を維持する
     const size = SITE.keepConfigSize ? r.size : (hit.size ?? r.size);
-    return { ...r, id: hit.id || r.id, url: proxyDataUrl(hit.url || r.url), size, last_modified: hit.last_modified, created: hit.created };
+    return { ...r, id: hit.id || r.id, format: hit.format || r.format || '', url: proxyDataUrl(hit.url || r.url), size, last_modified: hit.last_modified, created: hit.created };
   });
   return { ...cfg, resources };
 }
