@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "五ヶ瀬町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/454435/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/454435/\" target=\"_blank\" rel=\"noopener\">五ヶ瀬町オープンデータカタログサイト</a>で公開されている五ヶ瀬町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/454435",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/454435\" target=\"_blank\" rel=\"noopener\">五ヶ瀬町オープンデータカタログサイト</a>で公開されている五ヶ瀬町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "五ヶ瀬町",

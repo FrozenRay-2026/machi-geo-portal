@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "綾町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/453838/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/453838/\" target=\"_blank\" rel=\"noopener\">綾町オープンデータカタログサイト</a>で公開されている綾町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/453838",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/453838\" target=\"_blank\" rel=\"noopener\">綾町オープンデータカタログサイト</a>で公開されている綾町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "綾町",

@@ -107,7 +107,8 @@ SITES = ['himeji', 'oita', 'minato', 'manazuru', 'chino', 'takamatsu', 'wakayama
          'shizuokaken', 'numazu', 'mishima', 'fujinomiya', 'shimada', 'fuji', 'iwata', 'yaizu', 'kakegawa', 'fujieda', 'gotemba', 'fukuroi', 'shimoda', 'susono', 'kosai', 'omaezaki', 'kikugawa', 'izunokuni', 'makinohara', 'kawazu', 'matsuzaki', 'nagaizumi', 'kawanehon', 'morishizuoka', 'kanagawaken', 'kobe',
          'aomoriken', 'kagawaken', 'ehimeken', 'tottoriken', 'tottorishi', 'chizu', 'tokushimaken', 'tokushimashi', 'miyoshitokushima', 'minami',
          'sapporo', 'chitose', 'ishikari', 'otaru', 'akitaken', 'kanazawa', 'tsubata', 'hakusan', 'uchinada', 'kahoku', 'nonoichi',
-         'hokkaido', 'asahikawa', 'muroran', 'ashibetsu', 'mikasa', 'noboribetsu', 'matsumae', 'morihokkaido', 'yakumo', 'iwanai', 'minamifurano', 'horokanai', 'mashike', 'esashi', 'rebun', 'rishirifuji', 'shari', 'samani', 'memuro', 'niigatashi']
+         'hokkaido', 'asahikawa', 'muroran', 'ashibetsu', 'mikasa', 'noboribetsu', 'matsumae', 'morihokkaido', 'yakumo', 'iwanai', 'minamifurano', 'horokanai', 'mashike', 'esashi', 'rebun', 'rishirifuji', 'shari', 'samani', 'memuro', 'niigatashi',
+         'iwateken', 'morioka', 'miyakoshi', 'tono', 'kamaishi', 'ninohe', 'hachimantai', 'oshu', 'takizawa', 'yahaba', 'sumita', 'otsuchi', 'hirono', 'ichinohe']
 
 GA_TAG = """
 <!-- Google tag (gtag.js) -->

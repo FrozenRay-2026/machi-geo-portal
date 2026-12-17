@@ -25,8 +25,8 @@
   "zoom": 12
  },
  "catalogName": "伊賀市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/242161/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/242161/\" target=\"_blank\" rel=\"noopener\">伊賀市オープンデータカタログサイト</a>で公開されている伊賀市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/242161",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/242161\" target=\"_blank\" rel=\"noopener\">伊賀市オープンデータカタログサイト</a>で公開されている伊賀市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "伊賀市",

@@ -25,8 +25,8 @@
   "zoom": 9
  },
  "catalogName": "熊本県オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/430005/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/430005/\" target=\"_blank\" rel=\"noopener\">熊本県オープンデータカタログサイト</a>で公開されている熊本県のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/430005",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/430005\" target=\"_blank\" rel=\"noopener\">熊本県オープンデータカタログサイト</a>で公開されている熊本県のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "熊本県",

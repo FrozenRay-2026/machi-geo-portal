@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "田尻町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/273627/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/273627/\" target=\"_blank\" rel=\"noopener\">田尻町オープンデータカタログサイト</a>で公開されている田尻町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/273627",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/273627\" target=\"_blank\" rel=\"noopener\">田尻町オープンデータカタログサイト</a>で公開されている田尻町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "田尻町",

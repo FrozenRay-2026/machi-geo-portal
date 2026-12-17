@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "菊陽町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/434043/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/434043/\" target=\"_blank\" rel=\"noopener\">菊陽町オープンデータカタログサイト</a>で公開されている菊陽町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/434043",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/434043\" target=\"_blank\" rel=\"noopener\">菊陽町オープンデータカタログサイト</a>で公開されている菊陽町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "菊陽町",

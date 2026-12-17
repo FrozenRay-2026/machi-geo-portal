@@ -25,8 +25,8 @@
   "zoom": 12
  },
  "catalogName": "えびの市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/452092/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/452092/\" target=\"_blank\" rel=\"noopener\">えびの市オープンデータカタログサイト</a>で公開されているえびの市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/452092",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/452092\" target=\"_blank\" rel=\"noopener\">えびの市オープンデータカタログサイト</a>で公開されているえびの市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "えびの市",

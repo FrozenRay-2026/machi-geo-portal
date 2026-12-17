@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "川南町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/454052/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/454052/\" target=\"_blank\" rel=\"noopener\">川南町オープンデータカタログサイト</a>で公開されている川南町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/454052",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/454052\" target=\"_blank\" rel=\"noopener\">川南町オープンデータカタログサイト</a>で公開されている川南町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "川南町",

@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "小竹町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/404012/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/404012/\" target=\"_blank\" rel=\"noopener\">小竹町オープンデータカタログサイト</a>で公開されている小竹町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/404012",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/404012\" target=\"_blank\" rel=\"noopener\">小竹町オープンデータカタログサイト</a>で公開されている小竹町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "小竹町",

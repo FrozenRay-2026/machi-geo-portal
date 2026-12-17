@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "戸沢村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/063673/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/063673/\" target=\"_blank\" rel=\"noopener\">戸沢村オープンデータカタログサイト</a>で公開されている戸沢村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/063673",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/063673\" target=\"_blank\" rel=\"noopener\">戸沢村オープンデータカタログサイト</a>で公開されている戸沢村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "戸沢村",

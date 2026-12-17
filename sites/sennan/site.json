@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "泉南市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/272281/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/272281/\" target=\"_blank\" rel=\"noopener\">泉南市オープンデータカタログサイト</a>で公開されている泉南市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/272281",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/272281\" target=\"_blank\" rel=\"noopener\">泉南市オープンデータカタログサイト</a>で公開されている泉南市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "泉南市",

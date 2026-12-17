@@ -25,8 +25,8 @@
   "zoom": 11
  },
  "catalogName": "八代市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/432024/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/432024/\" target=\"_blank\" rel=\"noopener\">八代市オープンデータカタログサイト</a>で公開されている八代市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/432024",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/432024\" target=\"_blank\" rel=\"noopener\">八代市オープンデータカタログサイト</a>で公開されている八代市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "八代市",

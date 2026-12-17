@@ -25,8 +25,8 @@
   "zoom": 11
  },
  "catalogName": "大阪府オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/270008/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/270008/\" target=\"_blank\" rel=\"noopener\">大阪府オープンデータカタログサイト</a>で公開されている大阪府のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/270008",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/270008\" target=\"_blank\" rel=\"noopener\">大阪府オープンデータカタログサイト</a>で公開されている大阪府のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "大阪府",

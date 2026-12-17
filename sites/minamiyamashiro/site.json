@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "南山城村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/263672/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/263672/\" target=\"_blank\" rel=\"noopener\">南山城村オープンデータカタログサイト</a>で公開されている南山城村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/263672",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/263672\" target=\"_blank\" rel=\"noopener\">南山城村オープンデータカタログサイト</a>で公開されている南山城村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "南山城村",

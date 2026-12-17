@@ -25,8 +25,8 @@
   "zoom": 9
  },
  "catalogName": "京都府オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/260002/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/260002/\" target=\"_blank\" rel=\"noopener\">京都府オープンデータカタログサイト</a>で公開されている京都府のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/260002",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/260002\" target=\"_blank\" rel=\"noopener\">京都府オープンデータカタログサイト</a>で公開されている京都府のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "京都府",

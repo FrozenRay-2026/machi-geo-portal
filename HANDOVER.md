@@ -1,10 +1,10 @@
 # まちジオポータル／オープンデータマップ 引き継ぎ
 
-最終更新：2026-12-17 15:20 JST
+最終更新：2026-12-17 20:20 JST
 
 **このファイルは常に最新版を保つこと。** サイトの保守・修正・公開・自治体追加などの作業をしたら、作業の最後に必ずこの HANDOVER.md を更新すること（最終更新日時、公開状況、変更点、未決事項）。別のAIが文脈ゼロでこのファイルだけ読んで作業を続けられる状態を維持する。
 
-オーナー：伊藤玲さん。連絡先としてサイトに掲載しているのは chaton.rw@gmail.com。
+オーナー：伊藤玲さん。サイトに連絡先（メールアドレス）は掲載しない。不具合報告はGitHub Issues（https://github.com/FrozenRay-2026/machi-geo-portal/issues ）を案内する（2026-12-17指示）。
 作業ディレクトリ：`~/workspace/himeji-webgis/`
 
 ---
@@ -15,7 +15,7 @@
 
 | サイト | URL | Pagesプロジェクト | 公開状況 |
 |---|---|---|---|
-| まちジオポータル（hub） | https://open-data-map-hub.pages.dev | open-data-map-hub | 公開中。カード381件（統合版。§13参照）。64自治体追加版は2026-12-16 13:26公開済み（デプロイ 082ba1a7）。BODIK全自治体333件版は2026-12-16 15:04頃公開済み（デプロイ 1a5718a7）。**381自治体版（GeoJSONなし46＋播磨町・高砂市追加、FGB/SHP対応、FGB/SHPプレビュー対応、CSV座標自動判別・地図表示対応、hubトップの都道府県グループ階層表示・市町村コード順・都道府県≫市町村フィルタ対応、カタログのフィルタ階層維持・左バー［データ形式→更新時期→大項目］対応、新着バッジ・色の点の仕様変更対応）は2026-12-16 18:13に公開済み**（デプロイ ebbdaf89、ZIP machi-geo-portal-unified.zip 4,961ファイル・43,636,444バイト）。公開確認済み：トップ381件・都道府県グループ、播磨町マップ／カタログ、大分県カタログ左バー順［データ形式→更新時期→大項目］ |
+| まちジオポータル（hub／統合版） | https://open-data-map-hub.pages.dev | open-data-map-hub | 公開中。統合版781自治体（2026-12-17 20:16第16バッチ公開、デプロイ31e92492）。自治体は `/<key>/`（マップ）・`/<key>/catalog.html`・`/<key>/preview.html`、共通CSS/JSは `/assets/` に集約。トップは地方＞都道府県＞自治体階層。毎時自治体追加継続中（詳細は末尾指示ログと work-nonbodik/PROGRESS.md） |
 | 大分県 | https://oita-open-data-map.pages.dev | oita-open-data-map | 公開中 |
 | 港区 | https://minato-open-data-map.pages.dev | minato-open-data-map | 公開中 |
 | 真鶴町 | https://manazuru-open-data-map.pages.dev | manazuru-open-data-map | 公開中 |
@@ -47,6 +47,8 @@
 | 京都府 | https://kyoto-open-data-map.pages.dev（予定） | kyoto-open-data-map（未作成） | **未公開**。同上 |
 | 姫路市 | https://himeji-open-data-map.pages.dev | himeji-open-data-map | 公開中。**hubには載せない**（伊藤さん指示）。共通化版は生成済みだが未再公開。公開版は伊藤さんがGoogle Driveに置いたZIP_8由来で、GPL-3.0 LICENSE・連絡先・「このサイトについて」文面入り。ダッシュボード https://himeji-open-data-map.pages.dev/himeji-dashboard.html あり |
 | 相生市 | （未公開） | （未作成） | 公開準備版ZIPあり（`~/workspace/proactivity/aioi-open-data-map-pages.zip`、姫路版UI反映、実ブラウザ未確認、スマホ圧縮未適用）。2026-12-15朝に伊藤さんが「公開はあとで」と判断。**伊藤さんが言い出すまで公開しない・蒸し返さない。hubにも載せない** |
+
+正規導線は統合版（781自治体、姫路・相生を除く）。下表の個別プロジェクト行は旧状態の記録で、竹田〜香美の10件は個別プロジェクト作成済み、それ以外は統合版配下のみで公開中（新規自治体に個別プロジェクトは作らない）。大分県個別版は元の版を残す指示で触らない。姫路・相生は統合版に含めない。
 
 各マップサイトには地図ページ（index.html）とカタログページ（catalog.html、全データセット一覧）がある。hubのカードには「マップを開く」「カタログを開く」の2ボタンがあり、カタログは各サイトの catalog.html へつながる（外部の公式カタログではない）。
 
@@ -84,7 +86,7 @@
 - **公開型GIS＋カタログ一体型。** カタログサイトにはGISがなく、公開型GISにはカタログがない。その両方を一体にするのが差別化点（リアルタイム参照＋複製なし＋その場でGeoJSONダウンロードの組み合わせは他に見つかっていない）。
 - **将来構想（未実装）：スタイル共有。** ゆくゆくはQGISのように細かくスタイル・ラベルを設定できるようにし、伊藤さんは設定機能と図式（スタイルの器）を提供するだけ。利用者がスタイルを作成・アップロードし、他の利用者も見られる形にしたい。保存先（Cloudflare KV/D1等）と悪用対策が論点。
 - 個人運営・非公式・自治体と無関係であることを各サイトに明記する。ライセンス詳細はサイトに書かず「詳細」ボタンで公式カタログへ案内する。
-- ライセンス：GPL-3.0（common/LICENSE）。連絡先 chaton.rw@gmail.com。
+- ライセンス：GPL-3.0（common/LICENSE）。連絡先はサイトに掲載せず、不具合報告はGitHub Issuesへ案内する。
 
 ---
 
@@ -496,3 +498,8 @@ BODIK系の公式カタログ組織ページ（全件一覧）は `https://data.
 - 2026-12-17 共通CSS/JS集約を実装（伊藤さん承認済み言語化、未公開）: 統合版のみ。自治体フォルダは index.html/catalog.html/preview.html/config.js/manifest.webmanifest の5ファイルだけにし、app.js/catalog.js/preview.js/style.css/catalog.css/LICENSE/icon-192.png/icon-512.png はルート /assets/ に1部だけ置く。テンプレートは {{assetBase}} プレースホルダで参照し、build.py render_files が統合版='../assets/'・個別版=''（同フォルダ、従来どおり）に切り替える。統合版manifestのアイコンは ../assets/icon-*.png 参照で本体は置かない（pwa_files icon_prefix/include_icons）。トップ(site-hub)のapp.js/style.css/アイコンは現行維持。プロキシ経路・GA・SEOタグ・URLは不変。**自治体追加バッチは旧構成（自治体フォルダへの共通ファイル複製）に戻さないこと。追加は従来どおり sites/<key>/ + build.py SITES + site-hub SITES のみでよい。** 実測: 統合版 9,578ファイル・約292MB → 3,698ファイル・36.2MB（ZIP 94.5MB→12.3MB、736自治体）。全736自治体フォルダ内訳一致・全HTMLのローカル参照切れ0件。検証: node --check OK、test-unified 50合格（assets集約の期待値追加）、test-hub-group 26合格、test-about 20/1（既存分）、test-catalog-filter 31/4（site-oita再生成で顕在化した既存の古い期待値。catalog.js自体は本変更で未変更、集約と無関係）。個別版は python3 build.py oita で15ファイル・同フォルダ参照を確認、姫路はrender_filesで従来構成＋ダッシュボード維持を確認。バッジ色分け（badge-open/badge-map）と「このサイトについて」モーダル共通化も生成物に含まれる。公開・GitHub pushは未実施（公開確認後、実画面目視確認すること）。
 - 第14バッチ（2026-12-17 18:05-18:25、毎時追加5回目。ポータルHTMLのリンク先からCKAN実体を特定し、札幌市232・千歳市3・石狩市1・小樽市1［ckan.pf-sapporo.jp全262件、財団等除外、SHP平面直角12系で地図見送り］、秋田県267［ckan.pref.akita.lg.jp、GeoJSON2件地図登録］、金沢市197・津幡町42・白山市25・内灘町14・かほく市12・野々市市12［catalog-data.city.kanazawa.ishikawa.jp全319件、石川中央都市圏除外］、計11自治体を追加し統合747自治体。千葉市は県ポータル2件から独自API package_search.php 全2,271件へ切替［worker apiSuffix対応追加］）。ZIP 12,470,870バイト・3,753ファイル。node --check OK・test-unified 50合格・test-hub-group 26合格・test-catalog-filter 31/4（既存分）。API経由で公開済み（デプロイ74798c2f、トップ747件・札幌/金沢/千葉市カタログ・秋田県マップ到達・プロキシ応答確認済み）。富山県CKANは403で未検証（PROGRESS.md参照）。
 - 第15バッチ（2026-12-17 19:05-19:13、毎時追加6回目。北海道オープンデータプラットフォームCKAN［ckan.hoda.jp、全461件］から北海道23＋18市町［札幌・小樽・函館は既収録、コロナ通知システム等は非自治体除外。地図登録は山地災害危険地区GeoJSON3リソースと地域メッシュ2次GeoJSON1件、FGBはWebメルカトル/大容量で見送り］と新潟市492［CKAN、https空応答のためhttp中継用にworker apiScheme対応を追加、全件CC BY・地図形式なし］、計20自治体を追加し統合767自治体）。ZIP 12,794,024バイト・3,853ファイル。node --check OK・test-hub-group 26合格・test-unified 50合格・test-catalog-filter 31/4（既存分）。API経由で公開済み（デプロイ998ab836、トップ767件・北海道/新潟市/南富良野町到達・プロキシcount=461/492確認済み）。次候補は渋谷区ArcGIS Hub、富山県CKAN 403、茨城・高知等の特定等（PROGRESS.md参照）。
+- 2026-12-17 19:35 伊藤さん「4件とも直して」: 全要求照合で見つかった軽微4件（odcs.bodik.jpリンク→data.bodik.jp/organization、カード説明文の件数削除、トップabout使い方文の地方グループ化、HANDOVER冒頭等の旧記述更新）を修正。
+- 2026-12-17 軽微4件を修正（伊藤さん「4件とも直して」、未公開・次バッチ公開に相乗り）: (1)公式カタログリンク odcs.bodik.jp/<コード>/ を data.bodik.jp/organization/<コード> に置換。sites/*/site.json 377ファイル・754箇所（catalogUrl 377＋dataSourceNote 377、いずれも表示リンクのみ。API取得先・プロキシ許可ホスト・データURLにodcs参照は無かった）。生成スクリプト work-add〜work-add5/gen.py の生成パターンも修正し再発防止。残存odcsは work-*/data/*.json 等の過去の測定データのみ（生成・表示に使わない）。(2)カード説明文の件数削除: site-hub/app.js summary 10件（大分県・調布市・岐阜市・熊谷市・東松山市・松江市・館山市・青森県・徳島市・金沢市）から件数表記を外し「SHPの地図データ」等に整えた。件数はバッジのみ。(3)トップabout使い方1を「地方（東北・関東・九州・沖縄など）から都道府県を開くか…」に書き換え。(4)HANDOVER冒頭の最終更新・連絡先記述（非表示・GitHub Issues案内）・§1統合版行（767自治体）・個別版注記・§2連絡先を最新化。検証: node --check（site-hub/app.js）OK、render_files単体確認（大分・竹田・和歌山の3ページとも data.bodik.jp/organization あり・odcsなし・未置換プレースホルダなし）、grepで sites/common/site-hub/build.py のodcs参照0件。site-unified再生成・公開・GitHub pushは未実施（毎時追加cron実行中のため次バッチに相乗り）。
+- 2026-12-17 19:55 伊藤さん「全部直して」: プレビュー監査の不適合を全修正（Excel系PC TDZバグ、エラー時メタデータ消失、CSV地図二段階操作と旧文言、上限の取得前判定、形式名表記ゆれ、GA二重発火、等）。
+- 2026-12-17 プレビュー監査不適合を全修正（伊藤さん「全部直して」、未公開・次バッチ公開に相乗り）: (1)Excel系PC幅TDZバグ修正（loadSheetのshowSheet定義をmountPreviewSections前に移動。実xlsx＋実SheetJSでPC/スマホ両幅の表表示を確認）(2)エラー時メタデータ統一（previewErrorがshowMetaSection＋再試行ボタンを表示。全経路で失敗時もメタデータ＋公開先/ダウンロード導線＋再試行）(3)CSV地図の二段階操作解消（「座標・地図」セクションを開くと自動判別結果で地図をすぐ表示、手動変更で再描画。内側detailsと「地図表示」ボタン廃止、「系／ゾーン」→「系」。自動判別不可時は手動設定後に表示。再描画時の古い属性パネル除去・drawSeq競合防止）(4)上限の取得前/取得中判定（fetchArrayBufferはContent-Length超過で取得前打ち切り、無ければストリーム読み取り中に上限で打ち切り。sheet32MB/zip64MB。genericは先頭512KBのみRange取得し16進/テキスト表示、全量取得しない）(5)形式名表記ゆれ（catalog formatOfにFORMAT_ALIASES: Microsoft Excel→XLSX、Word→DOCX、PowerPoint→PPTX等。KNOWN_EXTSにODP追加でバッジ「その他」解消。preview側もformat表記ゆれ判定。KMZはZIP内doc.kmlを展開してKML地図表示に対応。DXFはテキスト表示。旧Office DOC/PPTはOLE判定でUTF-16LE文字列抽出表示＋案内［本文の完全抽出は不可］）(6)GA preview_open二重発火解消（catalog側の発火を削除しプレビュー画面側で1回、format付き）(7)その他（mountPreviewSectionsにpreserve追加: 文字コード切替・続き取得で開閉/タブ状態維持、画面幅768px境界跨ぎでタブ/折りたたみ切替。ポップアップ関連CSS・未使用attrPopupOptions・旧仕様コメント削除。フッター区切り「｜」を出典/運営/不具合報告の間に統一）。検証: node --check OK、新規work-improve/verify-preview-fixes.mjs 28合格（Excel PC/エラー時メタデータ/Content-Length・ストリーム上限/generic先頭取得/CSV自動地図/表記ゆれ/KMZ/旧Office/GA）、実xlsx検証PC・スマホ両幅OK、test-csv-coordを新仕様に更新し28合格/1不合格（マップ側ポップアップ旧期待値）、test-preview 38/8・test-fgb-shp 108/11（いずれもポップアップ廃止・生成物site-oita陳腐化に伴う既存分）。site-unified再生成・公開・GitHub pushは未実施（毎時追加cron実行中のため次バッチに相乗り。公開後に実画面目視確認すること）。
+- 第16バッチ（2026-12-17 20:05-20:20、毎時追加7回目。岩手県オープンデータポータルサイト［iwate.dataeye.jp、dataeye系ckan_api、全270件］から岩手県146［本体135＋県部局6組織11をorgId配列で束ね］＋13市町［盛岡35・奥州31・一戸20・宮古14・二戸7・釜石3・遠野/八幡平/滝沢/矢巾/住田/大槌/洋野各2］、計14自治体を追加し統合781自治体。地図登録はイヌワシ生息地Shapefile ZIP 1件［平面直角10系、マップ側で緯度経度変換］、遺跡地図ZIP約11MBは大容量で見送り、他はカタログのみ。ライセンスCC BY中心）。ZIP 12,808,776バイト・3,923ファイル。node --check OK・test-hub-group 26合格・test-unified 50合格・test-catalog-filter 31/4（既存分）。API経由で公開済み（デプロイ31e92492、トップ781件・岩手県/盛岡市/一戸町到達・プロキシcount=270確認済み）。未公開だった軽微4件修正とプレビュー監査修正も本デプロイに含まれる。石川県CKAN（ckan.opendata.pref.ishikawa.lg.jp）は403で未検証、茨城・高知・山梨・福井・奈良・愛知・新潟県・群馬・福島・山形・兵庫・三重・松山・奈良市・川崎・浜松はAPI経路JSON応答なしを実測。次候補は渋谷区ArcGIS Hub、富山・石川CKAN 403、茨城・高知等の特定等（PROGRESS.md参照）。

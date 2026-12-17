@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "波佐見町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/423238/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/423238/\" target=\"_blank\" rel=\"noopener\">波佐見町オープンデータカタログサイト</a>で公開されている波佐見町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/423238",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/423238\" target=\"_blank\" rel=\"noopener\">波佐見町オープンデータカタログサイト</a>で公開されている波佐見町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "波佐見町",

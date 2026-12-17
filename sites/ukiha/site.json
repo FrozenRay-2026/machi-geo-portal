@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "うきは市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/402257/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/402257/\" target=\"_blank\" rel=\"noopener\">うきは市オープンデータカタログサイト</a>で公開されているうきは市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/402257",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/402257\" target=\"_blank\" rel=\"noopener\">うきは市オープンデータカタログサイト</a>で公開されているうきは市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "うきは市",

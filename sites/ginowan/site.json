@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "宜野湾市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/472051/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/472051/\" target=\"_blank\" rel=\"noopener\">宜野湾市オープンデータカタログサイト</a>で公開されている宜野湾市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/472051",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/472051\" target=\"_blank\" rel=\"noopener\">宜野湾市オープンデータカタログサイト</a>で公開されている宜野湾市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "宜野湾市",

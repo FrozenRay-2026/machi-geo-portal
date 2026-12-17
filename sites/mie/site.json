@@ -25,8 +25,8 @@
   "zoom": 9
  },
  "catalogName": "三重県オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/240001/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/240001/\" target=\"_blank\" rel=\"noopener\">三重県オープンデータカタログサイト</a>で公開されている三重県のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/240001",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/240001\" target=\"_blank\" rel=\"noopener\">三重県オープンデータカタログサイト</a>で公開されている三重県のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "三重県",

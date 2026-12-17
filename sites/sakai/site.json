@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "堺市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/271403/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/271403/\" target=\"_blank\" rel=\"noopener\">堺市オープンデータカタログサイト</a>で公開されている堺市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/271403",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/271403\" target=\"_blank\" rel=\"noopener\">堺市オープンデータカタログサイト</a>で公開されている堺市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "堺市",

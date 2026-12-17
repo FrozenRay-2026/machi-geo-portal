@@ -25,8 +25,8 @@
   "zoom": 11
  },
  "catalogName": "函館市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/012025/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/012025/\" target=\"_blank\" rel=\"noopener\">函館市オープンデータカタログサイト</a>で公開されている函館市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/012025",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/012025\" target=\"_blank\" rel=\"noopener\">函館市オープンデータカタログサイト</a>で公開されている函館市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "函館市",

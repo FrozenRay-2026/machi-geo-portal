@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "河南町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/273821/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/273821/\" target=\"_blank\" rel=\"noopener\">河南町オープンデータカタログサイト</a>で公開されている河南町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/273821",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/273821\" target=\"_blank\" rel=\"noopener\">河南町オープンデータカタログサイト</a>で公開されている河南町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "河南町",

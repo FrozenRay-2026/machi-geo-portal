@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "豊能町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/273210/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/273210/\" target=\"_blank\" rel=\"noopener\">豊能町オープンデータカタログサイト</a>で公開されている豊能町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/273210",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/273210\" target=\"_blank\" rel=\"noopener\">豊能町オープンデータカタログサイト</a>で公開されている豊能町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "豊能町",

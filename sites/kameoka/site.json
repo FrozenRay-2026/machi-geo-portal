@@ -25,8 +25,8 @@
   "zoom": 12
  },
  "catalogName": "亀岡市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/262064/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/262064/\" target=\"_blank\" rel=\"noopener\">亀岡市オープンデータカタログサイト</a>で公開されている亀岡市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/262064",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/262064\" target=\"_blank\" rel=\"noopener\">亀岡市オープンデータカタログサイト</a>で公開されている亀岡市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "亀岡市",

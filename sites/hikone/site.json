@@ -25,8 +25,8 @@
   "zoom": 12
  },
  "catalogName": "彦根市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/252026/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/252026/\" target=\"_blank\" rel=\"noopener\">彦根市オープンデータカタログサイト</a>で公開されている彦根市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/252026",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/252026\" target=\"_blank\" rel=\"noopener\">彦根市オープンデータカタログサイト</a>で公開されている彦根市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "彦根市",

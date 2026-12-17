@@ -25,8 +25,8 @@
   "zoom": 9
  },
  "catalogName": "福岡県オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/400009/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/400009/\" target=\"_blank\" rel=\"noopener\">福岡県オープンデータカタログサイト</a>で公開されている福岡県のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/400009",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/400009\" target=\"_blank\" rel=\"noopener\">福岡県オープンデータカタログサイト</a>で公開されている福岡県のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "福岡県",

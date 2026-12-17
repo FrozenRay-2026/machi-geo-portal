@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "苅田町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/406210/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/406210/\" target=\"_blank\" rel=\"noopener\">苅田町オープンデータカタログサイト</a>で公開されている苅田町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/406210",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/406210\" target=\"_blank\" rel=\"noopener\">苅田町オープンデータカタログサイト</a>で公開されている苅田町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "苅田町",

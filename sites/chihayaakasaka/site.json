@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "千早赤阪村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/273830/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/273830/\" target=\"_blank\" rel=\"noopener\">千早赤阪村オープンデータカタログサイト</a>で公開されている千早赤阪村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/273830",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/273830\" target=\"_blank\" rel=\"noopener\">千早赤阪村オープンデータカタログサイト</a>で公開されている千早赤阪村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "千早赤阪村",

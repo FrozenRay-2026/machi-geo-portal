@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "富田林市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/272141/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/272141/\" target=\"_blank\" rel=\"noopener\">富田林市オープンデータカタログサイト</a>で公開されている富田林市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/272141",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/272141\" target=\"_blank\" rel=\"noopener\">富田林市オープンデータカタログサイト</a>で公開されている富田林市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "富田林市",

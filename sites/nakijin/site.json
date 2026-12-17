@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "今帰仁村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473065/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473065/\" target=\"_blank\" rel=\"noopener\">今帰仁村オープンデータカタログサイト</a>で公開されている今帰仁村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473065",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473065\" target=\"_blank\" rel=\"noopener\">今帰仁村オープンデータカタログサイト</a>で公開されている今帰仁村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "今帰仁村",

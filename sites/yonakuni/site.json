@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "与那国町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473821/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473821/\" target=\"_blank\" rel=\"noopener\">与那国町オープンデータカタログサイト</a>で公開されている与那国町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473821",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473821\" target=\"_blank\" rel=\"noopener\">与那国町オープンデータカタログサイト</a>で公開されている与那国町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "与那国町",

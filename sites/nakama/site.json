@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "中間市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/402150/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/402150/\" target=\"_blank\" rel=\"noopener\">中間市オープンデータカタログサイト</a>で公開されている中間市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/402150",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/402150\" target=\"_blank\" rel=\"noopener\">中間市オープンデータカタログサイト</a>で公開されている中間市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "中間市",

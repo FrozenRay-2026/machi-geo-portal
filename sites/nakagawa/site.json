@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "那珂川市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/403059/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/403059/\" target=\"_blank\" rel=\"noopener\">那珂川市オープンデータカタログサイト</a>で公開されている那珂川市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/403059",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/403059\" target=\"_blank\" rel=\"noopener\">那珂川市オープンデータカタログサイト</a>で公開されている那珂川市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "那珂川市",

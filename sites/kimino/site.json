@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "紀美野町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/303046/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/303046/\" target=\"_blank\" rel=\"noopener\">紀美野町オープンデータカタログサイト</a>で公開されている紀美野町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/303046",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/303046\" target=\"_blank\" rel=\"noopener\">紀美野町オープンデータカタログサイト</a>で公開されている紀美野町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "紀美野町",

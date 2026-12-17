@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "筑前町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/404471/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/404471/\" target=\"_blank\" rel=\"noopener\">筑前町オープンデータカタログサイト</a>で公開されている筑前町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/404471",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/404471\" target=\"_blank\" rel=\"noopener\">筑前町オープンデータカタログサイト</a>で公開されている筑前町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "筑前町",

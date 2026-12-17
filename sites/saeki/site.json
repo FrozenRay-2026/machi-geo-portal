@@ -25,8 +25,8 @@
   "zoom": 11
  },
  "catalogName": "佐伯市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/442054/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/442054/\" target=\"_blank\" rel=\"noopener\">佐伯市オープンデータカタログサイト</a>で公開されている佐伯市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/442054",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/442054\" target=\"_blank\" rel=\"noopener\">佐伯市オープンデータカタログサイト</a>で公開されている佐伯市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "佐伯市",

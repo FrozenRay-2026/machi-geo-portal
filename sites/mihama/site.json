@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "御浜町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/245615/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/245615/\" target=\"_blank\" rel=\"noopener\">御浜町オープンデータカタログサイト</a>で公開されている御浜町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/245615",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/245615\" target=\"_blank\" rel=\"noopener\">御浜町オープンデータカタログサイト</a>で公開されている御浜町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "御浜町",

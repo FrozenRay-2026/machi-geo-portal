@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "枚方市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/272108/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/272108/\" target=\"_blank\" rel=\"noopener\">枚方市オープンデータカタログサイト</a>で公開されている枚方市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/272108",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/272108\" target=\"_blank\" rel=\"noopener\">枚方市オープンデータカタログサイト</a>で公開されている枚方市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "枚方市",

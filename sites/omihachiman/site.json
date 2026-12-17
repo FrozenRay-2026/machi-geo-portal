@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "近江八幡市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/252042/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/252042/\" target=\"_blank\" rel=\"noopener\">近江八幡市オープンデータカタログサイト</a>で公開されている近江八幡市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/252042",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/252042\" target=\"_blank\" rel=\"noopener\">近江八幡市オープンデータカタログサイト</a>で公開されている近江八幡市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "近江八幡市",

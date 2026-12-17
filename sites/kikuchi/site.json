@@ -25,8 +25,8 @@
   "zoom": 12
  },
  "catalogName": "菊池市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/432105/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/432105/\" target=\"_blank\" rel=\"noopener\">菊池市オープンデータカタログサイト</a>で公開されている菊池市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/432105",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/432105\" target=\"_blank\" rel=\"noopener\">菊池市オープンデータカタログサイト</a>で公開されている菊池市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "菊池市",

@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "垂水市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/462144/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/462144/\" target=\"_blank\" rel=\"noopener\">垂水市オープンデータカタログサイト</a>で公開されている垂水市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/462144",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/462144\" target=\"_blank\" rel=\"noopener\">垂水市オープンデータカタログサイト</a>で公開されている垂水市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "垂水市",

@@ -25,8 +25,8 @@
   "zoom": 12
  },
  "catalogName": "養父市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/282227/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/282227/\" target=\"_blank\" rel=\"noopener\">養父市オープンデータカタログサイト</a>で公開されている養父市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/282227",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/282227\" target=\"_blank\" rel=\"noopener\">養父市オープンデータカタログサイト</a>で公開されている養父市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "養父市",

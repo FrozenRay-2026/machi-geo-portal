@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "北中城村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473278/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473278/\" target=\"_blank\" rel=\"noopener\">北中城村オープンデータカタログサイト</a>で公開されている北中城村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473278",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473278\" target=\"_blank\" rel=\"noopener\">北中城村オープンデータカタログサイト</a>で公開されている北中城村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "北中城村",

@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "砥部町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/384020/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/384020/\" target=\"_blank\" rel=\"noopener\">砥部町オープンデータカタログサイト</a>で公開されている砥部町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/384020",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/384020\" target=\"_blank\" rel=\"noopener\">砥部町オープンデータカタログサイト</a>で公開されている砥部町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "砥部町",

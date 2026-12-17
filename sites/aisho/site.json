@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "愛荘町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/254258/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/254258/\" target=\"_blank\" rel=\"noopener\">愛荘町オープンデータカタログサイト</a>で公開されている愛荘町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/254258",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/254258\" target=\"_blank\" rel=\"noopener\">愛荘町オープンデータカタログサイト</a>で公開されている愛荘町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "愛荘町",

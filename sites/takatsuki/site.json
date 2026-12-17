@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "高槻市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/272078/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/272078/\" target=\"_blank\" rel=\"noopener\">高槻市オープンデータカタログサイト</a>で公開されている高槻市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/272078",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/272078\" target=\"_blank\" rel=\"noopener\">高槻市オープンデータカタログサイト</a>で公開されている高槻市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "高槻市",

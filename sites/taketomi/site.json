@@ -25,8 +25,8 @@
   "zoom": 11
  },
  "catalogName": "竹富町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473812/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473812/\" target=\"_blank\" rel=\"noopener\">竹富町オープンデータカタログサイト</a>で公開されている竹富町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473812",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473812\" target=\"_blank\" rel=\"noopener\">竹富町オープンデータカタログサイト</a>で公開されている竹富町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "竹富町",

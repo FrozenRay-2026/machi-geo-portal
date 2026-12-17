@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "生駒市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/292095/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/292095/\" target=\"_blank\" rel=\"noopener\">生駒市オープンデータカタログサイト</a>で公開されている生駒市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/292095",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/292095\" target=\"_blank\" rel=\"noopener\">生駒市オープンデータカタログサイト</a>で公開されている生駒市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "生駒市",

@@ -25,8 +25,8 @@
   "zoom": 9
  },
  "catalogName": "長崎県オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/420000/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/420000/\" target=\"_blank\" rel=\"noopener\">長崎県オープンデータカタログサイト</a>で公開されている長崎県のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/420000",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/420000\" target=\"_blank\" rel=\"noopener\">長崎県オープンデータカタログサイト</a>で公開されている長崎県のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "長崎県",

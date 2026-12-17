@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "読谷村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473243/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473243/\" target=\"_blank\" rel=\"noopener\">読谷村オープンデータカタログサイト</a>で公開されている読谷村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473243",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473243\" target=\"_blank\" rel=\"noopener\">読谷村オープンデータカタログサイト</a>で公開されている読谷村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "読谷村",

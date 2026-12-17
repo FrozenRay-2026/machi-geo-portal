@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "与謝野町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/264652/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/264652/\" target=\"_blank\" rel=\"noopener\">与謝野町オープンデータカタログサイト</a>で公開されている与謝野町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/264652",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/264652\" target=\"_blank\" rel=\"noopener\">与謝野町オープンデータカタログサイト</a>で公開されている与謝野町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "与謝野町",

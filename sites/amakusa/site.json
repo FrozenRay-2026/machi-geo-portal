@@ -25,8 +25,8 @@
   "zoom": 11
  },
  "catalogName": "天草市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/432156/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/432156/\" target=\"_blank\" rel=\"noopener\">天草市オープンデータカタログサイト</a>で公開されている天草市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/432156",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/432156\" target=\"_blank\" rel=\"noopener\">天草市オープンデータカタログサイト</a>で公開されている天草市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "天草市",

@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "多賀町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/254436/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/254436/\" target=\"_blank\" rel=\"noopener\">多賀町オープンデータカタログサイト</a>で公開されている多賀町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/254436",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/254436\" target=\"_blank\" rel=\"noopener\">多賀町オープンデータカタログサイト</a>で公開されている多賀町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "多賀町",

@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "南関町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/433675/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/433675/\" target=\"_blank\" rel=\"noopener\">南関町オープンデータカタログサイト</a>で公開されている南関町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/433675",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/433675\" target=\"_blank\" rel=\"noopener\">南関町オープンデータカタログサイト</a>で公開されている南関町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "南関町",

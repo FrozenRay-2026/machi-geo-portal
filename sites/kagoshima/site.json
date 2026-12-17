@@ -25,8 +25,8 @@
   "zoom": 8
  },
  "catalogName": "鹿児島県オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/460001/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/460001/\" target=\"_blank\" rel=\"noopener\">鹿児島県オープンデータカタログサイト</a>で公開されている鹿児島県のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/460001",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/460001\" target=\"_blank\" rel=\"noopener\">鹿児島県オープンデータカタログサイト</a>で公開されている鹿児島県のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "鹿児島県",

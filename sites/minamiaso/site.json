@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "南阿蘇村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/434337/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/434337/\" target=\"_blank\" rel=\"noopener\">南阿蘇村オープンデータカタログサイト</a>で公開されている南阿蘇村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/434337",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/434337\" target=\"_blank\" rel=\"noopener\">南阿蘇村オープンデータカタログサイト</a>で公開されている南阿蘇村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "南阿蘇村",

@@ -156,12 +156,19 @@ const freshDays = () => FRESH_PERIODS[freshValue()] || 0;
 const KNOWN_EXTS = new Set(['PDF', 'CSV', 'TSV', 'XLS', 'XLSX', 'XLSM', 'DOC', 'DOCX',
 'PPT', 'PPTX', 'ZIP', 'GEOJSON', 'JSON', 'XML', 'KML', 'KMZ', 'SHP', 'DBF', 'PRJ',
 'SHX', 'FGB', 'TXT', 'HTML', 'HTM', 'JPG', 'JPEG', 'PNG', 'GIF', 'WEBP', 'SVG', 'MP4',
-'DXF', 'RDF', 'GTFS', 'GML', 'ODS', 'ODT', 'WEBM', 'MOV', 'MP3', 'WAV', 'OGG', 'M4A']);
+'DXF', 'RDF', 'GTFS', 'GML', 'ODS', 'ODT', 'ODP', 'WEBM', 'MOV', 'MP3', 'WAV', 'OGG', 'M4A']);
+/* 形式名の表記ゆれを正規化する（Microsoft Excel→XLSX等。バッジ・フィルタ・
+   プレビュー判定で共通に使う） */
+const FORMAT_ALIASES = {
+  'MICROSOFT EXCEL': 'XLSX', 'MS-EXCEL': 'XLSX', 'MSEXCEL': 'XLSX',
+  'EXCEL': 'XLSX', 'MICROSOFT WORD': 'DOCX', 'MS-WORD': 'DOCX',
+  'MSWORD': 'DOCX', 'WORD': 'DOCX', 'MICROSOFT POWERPOINT': 'PPTX',
+  'MS-POWERPOINT': 'PPTX', 'MSPOWERPOINT': 'PPTX', 'POWERPOINT': 'PPTX',
+  'FLATGEOBUF': 'FGB', 'SHAPE': 'SHP', 'SHAPEFILE': 'SHP',
+};
 const formatOf = (r) => {
 let f = String(r.format || '').trim().toUpperCase().replace(/^\./, '');
-/* 表記ゆれを正規化する（FlatGeobuf→FGB、Shapefile→SHP） */
-if (f === 'FLATGEOBUF') f = 'FGB';
-if (f === 'SHAPE' || f === 'SHAPEFILE') f = 'SHP';
+if (FORMAT_ALIASES[f]) f = FORMAT_ALIASES[f];
 /* シェープファイルZIPは形式がZIPと書かれていることがあるため、
    名前・URLの手がかり（.shp.zip／シェープ等）があればSHPに分類する
    （左バーの形式フィルタに出し、「その他」やZIPに落とさない） */
@@ -666,8 +673,8 @@ function sortNodes(nodes) {
 const PREVIEW_KINDS = {
   PDF: 'pdf', CSV: 'csv', TSV: 'csv',
   JPEG: 'image', JPG: 'image', PNG: 'image', GIF: 'image', WEBP: 'image', SVG: 'image',
-  GEOJSON: 'geojson', JSON: 'json', KML: 'kml', FGB: 'fgb', SHP: 'shp',
-  TXT: 'text', GML: 'text', XML: 'text',
+  GEOJSON: 'geojson', JSON: 'json', KML: 'kml', KMZ: 'kmz', FGB: 'fgb', SHP: 'shp',
+  TXT: 'text', GML: 'text', XML: 'text', DXF: 'text',
   HTML: 'html', HTM: 'html',
   MP4: 'video', WEBM: 'video', MOV: 'video',
   MP3: 'audio', WAV: 'audio', OGG: 'audio', M4A: 'audio',
@@ -683,7 +690,7 @@ const previewKindOf = (r) => {
   if (byFormat) return byFormat;
   if (/\.shp(\.zip)?$/i.test(String(r.url || '').split(/[?#]/)[0])) return 'shp';
   const m = String(r.url || '').split(/[?#]/)[0]
-    .match(/\.(pdf|csv|tsv|jpe?g|png|gif|webp|svg|geojson|json|txt|kml|gml|xml|html?|mp4|webm|mov|mp3|wav|ogg|m4a|fgb|xlsx|xls|xlsm|ods|docx|pptx|odt|odp|zip|gtfs)$/i);
+    .match(/\.(pdf|csv|tsv|jpe?g|png|gif|webp|svg|geojson|json|txt|kml|kmz|gml|xml|dxf|html?|mp4|webm|mov|mp3|wav|ogg|m4a|fgb|xlsx|xls|xlsm|ods|docx|pptx|odt|odp|zip|gtfs)$/i);
   if (m) return PREVIEW_KINDS[m[1].toUpperCase().replace('JPG', 'JPEG')] || 'file';
   return 'file'; // どんなデータでもプレビューを作る（メタデータ＋中身表示）
 };
@@ -1411,17 +1418,13 @@ listEl.addEventListener('click', (e) => {
   const dl = closest('.res-download');
   const pv = closest('.res-preview') || closest('a.res-name');
   if (dl) { gaEvent('download', { format: dl.dataset.format || '' }); return; }
-  if (pv) {
-    gaEvent('preview_open', { format: pv.dataset.format || '', kind: pv.dataset.kind || '' });
-    return;
-  }
+  if (pv) return; // preview_openはプレビュー画面側で1回だけ計上する
   if (closest('a, button')) return;
   const row = closest('.res-item[data-preview]');
   if (!row) return;
   // 文字選択中のクリックでは開かない
   const sel = window.getSelection ? String(window.getSelection()) : '';
   if (sel) return;
-  gaEvent('preview_open', { format: row.dataset.format || '', kind: row.dataset.kind || '' });
   window.open(row.dataset.preview, '_blank', 'noopener');
 });
 

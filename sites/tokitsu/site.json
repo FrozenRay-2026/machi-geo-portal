@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "時津町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/423084/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/423084/\" target=\"_blank\" rel=\"noopener\">時津町オープンデータカタログサイト</a>で公開されている時津町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/423084",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/423084\" target=\"_blank\" rel=\"noopener\">時津町オープンデータカタログサイト</a>で公開されている時津町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "時津町",

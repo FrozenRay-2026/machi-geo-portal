@@ -25,8 +25,8 @@
   "zoom": 11
  },
  "catalogName": "延岡市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/452033/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/452033/\" target=\"_blank\" rel=\"noopener\">延岡市オープンデータカタログサイト</a>で公開されている延岡市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/452033",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/452033\" target=\"_blank\" rel=\"noopener\">延岡市オープンデータカタログサイト</a>で公開されている延岡市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "延岡市",

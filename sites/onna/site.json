@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "恩納村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473111/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473111/\" target=\"_blank\" rel=\"noopener\">恩納村オープンデータカタログサイト</a>で公開されている恩納村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473111",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473111\" target=\"_blank\" rel=\"noopener\">恩納村オープンデータカタログサイト</a>で公開されている恩納村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "恩納村",

@@ -23,8 +23,8 @@
   "zoom": 11
  },
  "catalogName": "佐世保市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/422029/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/422029/\" target=\"_blank\" rel=\"noopener\">佐世保市オープンデータカタログサイト</a>で公開されている佐世保市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/422029",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/422029\" target=\"_blank\" rel=\"noopener\">佐世保市オープンデータカタログサイト</a>で公開されている佐世保市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "佐世保市",

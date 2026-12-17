@@ -24,8 +24,8 @@
   "zoom": 12
  },
  "catalogName": "宇城市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/432130/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/432130/\" target=\"_blank\" rel=\"noopener\">宇城市オープンデータカタログサイト</a>で公開されている宇城市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/432130",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/432130\" target=\"_blank\" rel=\"noopener\">宇城市オープンデータカタログサイト</a>で公開されている宇城市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "宇城市",

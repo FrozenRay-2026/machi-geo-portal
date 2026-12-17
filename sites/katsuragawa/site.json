@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "桂川町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/404217/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/404217/\" target=\"_blank\" rel=\"noopener\">桂川町オープンデータカタログサイト</a>で公開されている桂川町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/404217",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/404217\" target=\"_blank\" rel=\"noopener\">桂川町オープンデータカタログサイト</a>で公開されている桂川町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "桂川町",

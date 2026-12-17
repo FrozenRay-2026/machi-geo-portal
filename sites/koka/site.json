@@ -25,8 +25,8 @@
   "zoom": 11
  },
  "catalogName": "甲賀市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/252093/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/252093/\" target=\"_blank\" rel=\"noopener\">甲賀市オープンデータカタログサイト</a>で公開されている甲賀市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/252093",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/252093\" target=\"_blank\" rel=\"noopener\">甲賀市オープンデータカタログサイト</a>で公開されている甲賀市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "甲賀市",

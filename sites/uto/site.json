@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "宇土市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/432113/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/432113/\" target=\"_blank\" rel=\"noopener\">宇土市オープンデータカタログサイト</a>で公開されている宇土市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/432113",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/432113\" target=\"_blank\" rel=\"noopener\">宇土市オープンデータカタログサイト</a>で公開されている宇土市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "宇土市",

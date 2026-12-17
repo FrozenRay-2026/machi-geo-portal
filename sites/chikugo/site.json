@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "筑後市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/402117/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/402117/\" target=\"_blank\" rel=\"noopener\">筑後市オープンデータカタログサイト</a>で公開されている筑後市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/402117",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/402117\" target=\"_blank\" rel=\"noopener\">筑後市オープンデータカタログサイト</a>で公開されている筑後市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "筑後市",

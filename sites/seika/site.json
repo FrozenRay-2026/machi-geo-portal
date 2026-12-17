@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "精華町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/263664/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/263664/\" target=\"_blank\" rel=\"noopener\">精華町オープンデータカタログサイト</a>で公開されている精華町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/263664",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/263664\" target=\"_blank\" rel=\"noopener\">精華町オープンデータカタログサイト</a>で公開されている精華町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "精華町",

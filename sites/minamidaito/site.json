@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "南大東村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473570/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473570/\" target=\"_blank\" rel=\"noopener\">南大東村オープンデータカタログサイト</a>で公開されている南大東村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473570",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473570\" target=\"_blank\" rel=\"noopener\">南大東村オープンデータカタログサイト</a>で公開されている南大東村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "南大東村",

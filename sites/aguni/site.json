@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "粟国村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473553/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473553/\" target=\"_blank\" rel=\"noopener\">粟国村オープンデータカタログサイト</a>で公開されている粟国村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473553",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473553\" target=\"_blank\" rel=\"noopener\">粟国村オープンデータカタログサイト</a>で公開されている粟国村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "粟国村",

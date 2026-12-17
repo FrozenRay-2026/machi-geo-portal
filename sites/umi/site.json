@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "宇美町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/403415/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/403415/\" target=\"_blank\" rel=\"noopener\">宇美町オープンデータカタログサイト</a>で公開されている宇美町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/403415",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/403415\" target=\"_blank\" rel=\"noopener\">宇美町オープンデータカタログサイト</a>で公開されている宇美町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "宇美町",

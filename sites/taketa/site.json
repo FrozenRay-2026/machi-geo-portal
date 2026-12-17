@@ -24,8 +24,8 @@
   "zoom": 11
  },
  "catalogName": "竹田市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/442089/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/442089/\" target=\"_blank\" rel=\"noopener\">竹田市オープンデータカタログサイト</a>で公開されている竹田市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/442089",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/442089\" target=\"_blank\" rel=\"noopener\">竹田市オープンデータカタログサイト</a>で公開されている竹田市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "竹田市",

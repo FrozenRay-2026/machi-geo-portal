@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "宮若市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/402265/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/402265/\" target=\"_blank\" rel=\"noopener\">宮若市オープンデータカタログサイト</a>で公開されている宮若市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/402265",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/402265\" target=\"_blank\" rel=\"noopener\">宮若市オープンデータカタログサイト</a>で公開されている宮若市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "宮若市",

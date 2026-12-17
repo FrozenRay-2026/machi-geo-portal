@@ -25,8 +25,8 @@
   "zoom": 10
  },
  "catalogName": "栃木県オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/090000/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/090000/\" target=\"_blank\" rel=\"noopener\">栃木県オープンデータカタログサイト</a>で公開されている栃木県のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/090000",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/090000\" target=\"_blank\" rel=\"noopener\">栃木県オープンデータカタログサイト</a>で公開されている栃木県のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "栃木県",

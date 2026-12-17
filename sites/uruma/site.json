@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "うるま市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/472131/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/472131/\" target=\"_blank\" rel=\"noopener\">うるま市オープンデータカタログサイト</a>で公開されているうるま市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/472131",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/472131\" target=\"_blank\" rel=\"noopener\">うるま市オープンデータカタログサイト</a>で公開されているうるま市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "うるま市",

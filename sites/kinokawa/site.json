@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "紀の川市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/302082/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/302082/\" target=\"_blank\" rel=\"noopener\">紀の川市オープンデータカタログサイト</a>で公開されている紀の川市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/302082",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/302082\" target=\"_blank\" rel=\"noopener\">紀の川市オープンデータカタログサイト</a>で公開されている紀の川市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "紀の川市",

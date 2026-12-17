@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "宜野座村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473138/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473138/\" target=\"_blank\" rel=\"noopener\">宜野座村オープンデータカタログサイト</a>で公開されている宜野座村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473138",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473138\" target=\"_blank\" rel=\"noopener\">宜野座村オープンデータカタログサイト</a>で公開されている宜野座村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "宜野座村",

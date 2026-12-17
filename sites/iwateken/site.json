@@ -1,0 +1,65 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。岩手県が公開しているオープンデータを岩手県オープンデータポータルサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogDatasetUrl": "https://iwate.dataeye.jp/datasets/",
+  "center": [
+   39.7021,
+   141.1545
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": [
+   2,
+   11,
+   21,
+   23,
+   25,
+   26,
+   36
+  ],
+  "orgName": "岩手県",
+  "useProxy": true,
+  "zoom": 8
+ },
+ "catalogName": "岩手県オープンデータポータルサイト",
+ "catalogUrl": "https://iwate.dataeye.jp/",
+ "dataSourceNote": "データは<a href=\"https://iwate.dataeye.jp/\" target=\"_blank\" rel=\"noopener\">岩手県オープンデータポータルサイト</a>で公開されている岩手県のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "岩手県",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "岩手県オープンデータポータルサイト（iwate.dataeye.jp、全270件）で岩手県の146件。地図登録はイヌワシの重要な生息地等Shapefile ZIP 1件（平面直角10系、表示時に緯度経度へ変換）。いわて遺跡地図shapefile ZIP約11MBは大容量のため地図登録見送り。ライセンスはリソース単位でCC BY中心（CC BY-ND・other-closed等含む、各データセットの表示に従う）。",
+ "readmeIntro": "岩手県オープンデータポータルサイトで公開されている岩手県のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "岩手県オープンデータポータルサイトはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "岩手県オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、岩手県とは関係がありません。",
+ "unofficialNote": "岩手県および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "iwate.dataeye.jp",
+  "apiPath": "ckan_api",
+  "dataHost": "iwate.dataeye.jp",
+  "dataHosts": [
+   "iwate.dataeye.jp",
+   "www.pref.iwate.jp",
+   "www3.pref.iwate.jp",
+   "www.geospatial.jp"
+  ],
+  "userAgent": "iwateken-open-data-map"
+ },
+ "zipPath": "iwateken-open-data-map.zip"
+}

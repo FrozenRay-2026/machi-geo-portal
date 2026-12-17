@@ -24,8 +24,8 @@
   "zoom": 12
  },
  "catalogName": "玉名市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/432067/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/432067/\" target=\"_blank\" rel=\"noopener\">玉名市オープンデータカタログサイト</a>で公開されている玉名市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/432067",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/432067\" target=\"_blank\" rel=\"noopener\">玉名市オープンデータカタログサイト</a>で公開されている玉名市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "玉名市",

@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "豊見城市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/472123/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/472123/\" target=\"_blank\" rel=\"noopener\">豊見城市オープンデータカタログサイト</a>で公開されている豊見城市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/472123",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/472123\" target=\"_blank\" rel=\"noopener\">豊見城市オープンデータカタログサイト</a>で公開されている豊見城市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "豊見城市",

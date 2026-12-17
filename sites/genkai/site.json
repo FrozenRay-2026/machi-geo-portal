@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "玄海町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/413879/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/413879/\" target=\"_blank\" rel=\"noopener\">玄海町オープンデータカタログサイト</a>で公開されている玄海町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/413879",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/413879\" target=\"_blank\" rel=\"noopener\">玄海町オープンデータカタログサイト</a>で公開されている玄海町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "玄海町",

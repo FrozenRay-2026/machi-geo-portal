@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "高石市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/272256/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/272256/\" target=\"_blank\" rel=\"noopener\">高石市オープンデータカタログサイト</a>で公開されている高石市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/272256",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/272256\" target=\"_blank\" rel=\"noopener\">高石市オープンデータカタログサイト</a>で公開されている高石市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "高石市",

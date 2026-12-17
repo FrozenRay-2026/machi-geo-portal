@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "岡垣町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/403831/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/403831/\" target=\"_blank\" rel=\"noopener\">岡垣町オープンデータカタログサイト</a>で公開されている岡垣町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/403831",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/403831\" target=\"_blank\" rel=\"noopener\">岡垣町オープンデータカタログサイト</a>で公開されている岡垣町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "岡垣町",

@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "伊是名村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473600/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473600/\" target=\"_blank\" rel=\"noopener\">伊是名村オープンデータカタログサイト</a>で公開されている伊是名村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473600",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473600\" target=\"_blank\" rel=\"noopener\">伊是名村オープンデータカタログサイト</a>で公開されている伊是名村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "伊是名村",

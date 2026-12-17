@@ -25,8 +25,8 @@
   "zoom": 10
  },
  "catalogName": "宮崎県オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/450006/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/450006/\" target=\"_blank\" rel=\"noopener\">宮崎県オープンデータカタログサイト</a>で公開されている宮崎県のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/450006",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/450006\" target=\"_blank\" rel=\"noopener\">宮崎県オープンデータカタログサイト</a>で公開されている宮崎県のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "宮崎県",

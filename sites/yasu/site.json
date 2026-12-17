@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "野洲市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/252107/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/252107/\" target=\"_blank\" rel=\"noopener\">野洲市オープンデータカタログサイト</a>で公開されている野洲市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/252107",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/252107\" target=\"_blank\" rel=\"noopener\">野洲市オープンデータカタログサイト</a>で公開されている野洲市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "野洲市",

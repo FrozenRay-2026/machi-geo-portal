@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "知名町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/465348/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/465348/\" target=\"_blank\" rel=\"noopener\">知名町オープンデータカタログサイト</a>で公開されている知名町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/465348",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/465348\" target=\"_blank\" rel=\"noopener\">知名町オープンデータカタログサイト</a>で公開されている知名町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "知名町",

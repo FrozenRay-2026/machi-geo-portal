@@ -25,8 +25,8 @@
   "zoom": 10
  },
  "catalogName": "五島市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/422118/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/422118/\" target=\"_blank\" rel=\"noopener\">五島市オープンデータカタログサイト</a>で公開されている五島市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/422118",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/422118\" target=\"_blank\" rel=\"noopener\">五島市オープンデータカタログサイト</a>で公開されている五島市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "五島市",

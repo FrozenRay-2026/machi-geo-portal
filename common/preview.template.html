@@ -61,33 +61,15 @@
   height: 55dvh; min-height: 300px; border: 1px solid #ddd;
   border-radius: 6px; z-index: 0; margin-bottom: 10px;
 }
-/* 地物の属性表示：ホバー（PC）ツールチップ／タップ（スマホ）ポップアップ。
-   スマホでは画面幅80%・高さ40dvh以下に制限し、内部スクロール */
+/* 地物の属性表示：クリックで地図下の属性パネルに表示（ポップアップ不使用） */
 .attr-box { font-size: 12px; }
 .attr-scroll { max-height: 46dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .attr-table { width: 100%; }
 .attr-table td { word-break: break-word; }
 .attr-more { margin: 4px 0 0; color: #666; font-size: 11px; }
-.leaflet-tooltip.attr-tip {
-  max-width: min(340px, 80vw); white-space: normal; padding: 6px 8px;
-  border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.25);
-}
-.leaflet-tooltip.attr-tip .attr-scroll { max-height: 40dvh; overflow: hidden; }
-.preview-map .leaflet-popup-content-wrapper { max-width: min(340px, 85vw); }
-.preview-map .leaflet-popup-content {
-  max-width: calc(min(340px, 85vw) - 24px); max-height: 55dvh; margin: 12px 14px;
-  overflow-y: auto; -webkit-overflow-scrolling: touch;
-}
 @media (max-width: 768px) {
-  .preview-map .leaflet-popup-content-wrapper { max-width: 80vw; }
-  .preview-map .leaflet-popup-content {
-    max-width: calc(80vw - 20px); max-height: 40dvh; margin: 10px 12px;
-    font-size: 12px;
-  }
-  .preview-map .attr-scroll { max-height: calc(40dvh - 8px); }
-  .leaflet-tooltip.attr-tip { max-width: 80vw; }
-  .leaflet-tooltip.attr-tip .attr-scroll { max-height: 40dvh; }
-}
+      .preview-map .attr-scroll { max-height: calc(40dvh - 8px); }
+    }
 /* GeoJSON/KMLプレビューのタブ（地図／先頭地物の属性／文字列／表） */
 .preview-tabs {
   display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto;
@@ -191,10 +173,6 @@ audio.preview-media { background: none; }
   }
   .preview-page .preview-cell-pop-close { color: #b8b8b8; }
   .preview-page a { color: #7db3e8; }
-  .leaflet-tooltip.attr-tip,
-  .preview-map .leaflet-popup-content-wrapper,
-  .preview-map .leaflet-popup-tip { background: #262a30; color: #e8eaed; border-color: #3a3f46; }
-  .leaflet-tooltip-top.attr-tip::before { border-top-color: #262a30; }
   .attr-more { color: #a8adb5; }
   .preview-page .preview-tabs { border-bottom-color: #4a7db0; }
   .preview-page .preview-tab {
@@ -257,6 +235,7 @@ audio.preview-media { background: none; }
   <span>出典：{{orgName}}オープンデータ（<a href="{{catalogUrl}}" target="_blank" rel="noopener">{{catalogName}}</a>）</span>
   <span class="foot-sep">｜</span>
   <span>運営：個人（非公式）</span>
+  <span class="foot-sep">｜</span>
     <a href="https://github.com/FrozenRay-2026/machi-geo-portal/issues" target="_blank" rel="noopener">不具合報告（GitHub）</a>
   <a id="aboutBtn" class="foot-about" href="#about">このサイトについて</a>
 </footer>

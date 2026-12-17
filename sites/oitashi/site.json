@@ -25,8 +25,8 @@
   "zoom": 11
  },
  "catalogName": "大分市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/442011/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/442011/\" target=\"_blank\" rel=\"noopener\">大分市オープンデータカタログサイト</a>で公開されている大分市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/442011",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/442011\" target=\"_blank\" rel=\"noopener\">大分市オープンデータカタログサイト</a>で公開されている大分市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "大分市",

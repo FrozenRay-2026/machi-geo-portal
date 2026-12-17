@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "甲佐町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/434442/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/434442/\" target=\"_blank\" rel=\"noopener\">甲佐町オープンデータカタログサイト</a>で公開されている甲佐町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/434442",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/434442\" target=\"_blank\" rel=\"noopener\">甲佐町オープンデータカタログサイト</a>で公開されている甲佐町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "甲佐町",

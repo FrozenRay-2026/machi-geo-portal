@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "錦町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/435015/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/435015/\" target=\"_blank\" rel=\"noopener\">錦町オープンデータカタログサイト</a>で公開されている錦町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/435015",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/435015\" target=\"_blank\" rel=\"noopener\">錦町オープンデータカタログサイト</a>で公開されている錦町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "錦町",

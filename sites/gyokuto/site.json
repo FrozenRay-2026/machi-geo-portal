@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "玉東町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/433641/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/433641/\" target=\"_blank\" rel=\"noopener\">玉東町オープンデータカタログサイト</a>で公開されている玉東町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/433641",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/433641\" target=\"_blank\" rel=\"noopener\">玉東町オープンデータカタログサイト</a>で公開されている玉東町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "玉東町",

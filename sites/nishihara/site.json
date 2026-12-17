@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "西原村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/434329/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/434329/\" target=\"_blank\" rel=\"noopener\">西原村オープンデータカタログサイト</a>で公開されている西原村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/434329",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/434329\" target=\"_blank\" rel=\"noopener\">西原村オープンデータカタログサイト</a>で公開されている西原村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "西原村",

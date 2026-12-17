@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "門真市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/272230/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/272230/\" target=\"_blank\" rel=\"noopener\">門真市オープンデータカタログサイト</a>で公開されている門真市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/272230",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/272230\" target=\"_blank\" rel=\"noopener\">門真市オープンデータカタログサイト</a>で公開されている門真市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "門真市",

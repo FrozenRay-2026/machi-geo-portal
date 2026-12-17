@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "北谷町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473260/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473260/\" target=\"_blank\" rel=\"noopener\">北谷町オープンデータカタログサイト</a>で公開されている北谷町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473260",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473260\" target=\"_blank\" rel=\"noopener\">北谷町オープンデータカタログサイト</a>で公開されている北谷町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "北谷町",

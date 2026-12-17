@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "甲良町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/254428/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/254428/\" target=\"_blank\" rel=\"noopener\">甲良町オープンデータカタログサイト</a>で公開されている甲良町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/254428",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/254428\" target=\"_blank\" rel=\"noopener\">甲良町オープンデータカタログサイト</a>で公開されている甲良町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "甲良町",

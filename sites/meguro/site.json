@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "目黒区オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/131105/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/131105/\" target=\"_blank\" rel=\"noopener\">目黒区オープンデータカタログサイト</a>で公開されている目黒区のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/131105",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/131105\" target=\"_blank\" rel=\"noopener\">目黒区オープンデータカタログサイト</a>で公開されている目黒区のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "目黒区",

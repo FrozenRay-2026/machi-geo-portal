@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "南風原町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473502/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473502/\" target=\"_blank\" rel=\"noopener\">南風原町オープンデータカタログサイト</a>で公開されている南風原町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473502",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473502\" target=\"_blank\" rel=\"noopener\">南風原町オープンデータカタログサイト</a>で公開されている南風原町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "南風原町",

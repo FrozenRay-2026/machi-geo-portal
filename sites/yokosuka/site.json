@@ -25,8 +25,8 @@
   "zoom": 12
  },
  "catalogName": "横須賀市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/142018/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/142018/\" target=\"_blank\" rel=\"noopener\">横須賀市オープンデータカタログサイト</a>で公開されている横須賀市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/142018",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/142018\" target=\"_blank\" rel=\"noopener\">横須賀市オープンデータカタログサイト</a>で公開されている横須賀市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "横須賀市",

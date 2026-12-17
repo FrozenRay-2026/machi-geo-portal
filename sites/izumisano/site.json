@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "泉佐野市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/272132/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/272132/\" target=\"_blank\" rel=\"noopener\">泉佐野市オープンデータカタログサイト</a>で公開されている泉佐野市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/272132",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/272132\" target=\"_blank\" rel=\"noopener\">泉佐野市オープンデータカタログサイト</a>で公開されている泉佐野市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "泉佐野市",

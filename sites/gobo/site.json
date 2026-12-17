@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "御坊市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/302058/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/302058/\" target=\"_blank\" rel=\"noopener\">御坊市オープンデータカタログサイト</a>で公開されている御坊市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/302058",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/302058\" target=\"_blank\" rel=\"noopener\">御坊市オープンデータカタログサイト</a>で公開されている御坊市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "御坊市",

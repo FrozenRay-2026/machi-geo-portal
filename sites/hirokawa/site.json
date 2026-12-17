@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "広川町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/405442/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/405442/\" target=\"_blank\" rel=\"noopener\">広川町オープンデータカタログサイト</a>で公開されている広川町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/405442",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/405442\" target=\"_blank\" rel=\"noopener\">広川町オープンデータカタログサイト</a>で公開されている広川町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "広川町",

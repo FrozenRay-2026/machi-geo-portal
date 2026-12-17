@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "金武町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473146/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473146/\" target=\"_blank\" rel=\"noopener\">金武町オープンデータカタログサイト</a>で公開されている金武町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473146",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473146\" target=\"_blank\" rel=\"noopener\">金武町オープンデータカタログサイト</a>で公開されている金武町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "金武町",

@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "美里町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/433489/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/433489/\" target=\"_blank\" rel=\"noopener\">美里町オープンデータカタログサイト</a>で公開されている美里町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/433489",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/433489\" target=\"_blank\" rel=\"noopener\">美里町オープンデータカタログサイト</a>で公開されている美里町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "美里町",

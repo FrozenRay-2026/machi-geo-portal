@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "浦安市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/122271/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/122271/\" target=\"_blank\" rel=\"noopener\">浦安市オープンデータカタログサイト</a>で公開されている浦安市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/122271",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/122271\" target=\"_blank\" rel=\"noopener\">浦安市オープンデータカタログサイト</a>で公開されている浦安市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "浦安市",

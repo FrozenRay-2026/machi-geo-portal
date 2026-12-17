@@ -25,8 +25,8 @@
   "zoom": 12
  },
  "catalogName": "橿原市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/292052/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/292052/\" target=\"_blank\" rel=\"noopener\">橿原市オープンデータカタログサイト</a>で公開されている橿原市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/292052",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/292052\" target=\"_blank\" rel=\"noopener\">橿原市オープンデータカタログサイト</a>で公開されている橿原市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "橿原市",

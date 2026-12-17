@@ -25,8 +25,8 @@
   "zoom": 12
  },
  "catalogName": "西米良村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/454036/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/454036/\" target=\"_blank\" rel=\"noopener\">西米良村オープンデータカタログサイト</a>で公開されている西米良村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/454036",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/454036\" target=\"_blank\" rel=\"noopener\">西米良村オープンデータカタログサイト</a>で公開されている西米良村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "西米良村",

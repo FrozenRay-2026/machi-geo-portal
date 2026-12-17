@@ -4585,7 +4585,7 @@ const SITES = [
     url: 'https://shinagawa-open-data-map.pages.dev',
     datasets: 13,
     catalogTotal: 138,
-    summary: '防災系GeoJSON（防火水槽・消火栓・避難所・消防署・公園など13件）',
+    summary: '防災系GeoJSON（防火水槽・消火栓・避難所・消防署・公園など）',
     catalog: '東京都オープンデータカタログサイト',
     catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131091'
   },
@@ -5317,7 +5317,7 @@ const SITES = [
     url: 'https://gifuken-open-data-map.pages.dev',
     datasets: 1,
     catalogTotal: 1004,
-    summary: '緊急輸送道路ネットワーク図（GeoJSON、カタログ全1004件）',
+    summary: '緊急輸送道路ネットワーク図（GeoJSON）',
     catalog: '岐阜県オープンデータカタログサイト',
     catalogUrl: 'https://gifu-opendata.pref.gifu.lg.jp/organization'
   },
@@ -6289,7 +6289,7 @@ const SITES = [
     url: 'https://kawagoe-open-data-map.pages.dev',
     datasets: 1,
     catalogTotal: 40,
-    summary: 'SHP地図1件（カタログ全40件）',
+    summary: 'SHPの地図データ',
     catalog: '埼玉県オープンデータポータルサイト',
     catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
   },
@@ -6385,7 +6385,7 @@ const SITES = [
     url: 'https://honjo-open-data-map.pages.dev',
     datasets: 6,
     catalogTotal: 20,
-    summary: 'SHP地図6件（カタログ全20件）',
+    summary: 'SHPの地図データ',
     catalog: '埼玉県オープンデータポータルサイト',
     catalogUrl: 'https://opendata.pref.saitama.lg.jp/'
   },
@@ -7765,7 +7765,7 @@ const SITES = [
     url: 'https://shimaneken-open-data-map.pages.dev',
     datasets: 2,
     catalogTotal: 216,
-    summary: '地図データ2件（SHP）',
+    summary: 'SHPの地図データ',
     catalog: '島根県オープンデータポータル',
     catalogUrl: 'https://shimane-opendata.jp/'
   },
@@ -7933,7 +7933,7 @@ const SITES = [
     url: 'https://ichikawa-open-data-map.pages.dev',
     datasets: 3,
     catalogTotal: 44,
-    summary: '地図データ3件（SHP）',
+    summary: 'SHPの地図データ',
     catalog: '千葉県オープンデータサイト',
     catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
   },
@@ -8713,7 +8713,7 @@ const SITES = [
     url: 'https://kobe-open-data-map.pages.dev',
     datasets: 1,
     catalogTotal: 101,
-    summary: '地図データ1件（SHP）',
+    summary: 'SHPの地図データ',
     catalog: '神戸市のオープンデータ',
     catalogUrl: 'https://data.city.kobe.lg.jp/'
   },
@@ -8797,7 +8797,7 @@ const SITES = [
     url: 'https://tokushimaken-open-data-map.pages.dev',
     datasets: 1,
     catalogTotal: 883,
-    summary: '地図データ1件（GeoJSON）',
+    summary: 'GeoJSONの地図データ',
     catalog: '徳島県オープンデータカタログ',
     catalogUrl: 'https://opendata.pref.tokushima.lg.jp/'
   },
@@ -8893,7 +8893,7 @@ const SITES = [
     url: 'https://akitaken-open-data-map.pages.dev',
     datasets: 2,
     catalogTotal: 267,
-    summary: '地図データ2件（GeoJSON）',
+    summary: 'GeoJSONの地図データ',
     catalog: '秋田県オープンデータポータルサイト',
     catalogUrl: 'https://ckan.pref.akita.lg.jp/'
   },
@@ -8977,7 +8977,7 @@ const SITES = [
     url: 'https://hokkaido-open-data-map.pages.dev',
     datasets: 2,
     catalogTotal: 23,
-    summary: '地図データ2件（GeoJSON）',
+    summary: 'GeoJSONの地図データ',
     catalog: '北海道オープンデータプラットフォーム',
     catalogUrl: 'https://pf.hoda.jp/'
   },
@@ -9208,6 +9208,174 @@ const SITES = [
     summary: '地図データなし（カタログのみ）',
     catalog: '新潟市オープンデータ検索サービス',
     catalogUrl: 'http://opendata.city.niigata.lg.jp/'
+  },
+  {
+    name: '岩手県',
+    key: 'iwateken',
+    code: '030007',
+    pref: '岩手県',
+    url: 'https://iwateken-open-data-map.pages.dev',
+    datasets: 1,
+    catalogTotal: 146,
+    summary: '地図データ1件（SHP）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
+  },
+  {
+    name: '盛岡市',
+    key: 'morioka',
+    code: '032018',
+    pref: '岩手県',
+    url: 'https://morioka-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 35,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
+  },
+  {
+    name: '宮古市',
+    key: 'miyakoshi',
+    code: '032026',
+    pref: '岩手県',
+    url: 'https://miyakoshi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 14,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
+  },
+  {
+    name: '遠野市',
+    key: 'tono',
+    code: '032085',
+    pref: '岩手県',
+    url: 'https://tono-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
+  },
+  {
+    name: '釜石市',
+    key: 'kamaishi',
+    code: '032115',
+    pref: '岩手県',
+    url: 'https://kamaishi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
+  },
+  {
+    name: '二戸市',
+    key: 'ninohe',
+    code: '032131',
+    pref: '岩手県',
+    url: 'https://ninohe-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 7,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
+  },
+  {
+    name: '八幡平市',
+    key: 'hachimantai',
+    code: '032140',
+    pref: '岩手県',
+    url: 'https://hachimantai-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
+  },
+  {
+    name: '奥州市',
+    key: 'oshu',
+    code: '032158',
+    pref: '岩手県',
+    url: 'https://oshu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 31,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
+  },
+  {
+    name: '滝沢市',
+    key: 'takizawa',
+    code: '032166',
+    pref: '岩手県',
+    url: 'https://takizawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
+  },
+  {
+    name: '矢巾町',
+    key: 'yahaba',
+    code: '033227',
+    pref: '岩手県',
+    url: 'https://yahaba-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
+  },
+  {
+    name: '住田町',
+    key: 'sumita',
+    code: '034410',
+    pref: '岩手県',
+    url: 'https://sumita-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
+  },
+  {
+    name: '大槌町',
+    key: 'otsuchi',
+    code: '034614',
+    pref: '岩手県',
+    url: 'https://otsuchi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
+  },
+  {
+    name: '洋野町',
+    key: 'hirono',
+    code: '035076',
+    pref: '岩手県',
+    url: 'https://hirono-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
+  },
+  {
+    name: '一戸町',
+    key: 'ichinohe',
+    code: '035246',
+    pref: '岩手県',
+    url: 'https://ichinohe-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 20,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '岩手県オープンデータポータルサイト',
+    catalogUrl: 'https://iwate.dataeye.jp/'
   }
 ];
 

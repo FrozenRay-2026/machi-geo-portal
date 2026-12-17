@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "大東市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/272183/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/272183/\" target=\"_blank\" rel=\"noopener\">大東市オープンデータカタログサイト</a>で公開されている大東市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/272183",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/272183\" target=\"_blank\" rel=\"noopener\">大東市オープンデータカタログサイト</a>で公開されている大東市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "大東市",

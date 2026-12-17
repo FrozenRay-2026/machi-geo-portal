@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "有田市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/302040/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/302040/\" target=\"_blank\" rel=\"noopener\">有田市オープンデータカタログサイト</a>で公開されている有田市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/302040",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/302040\" target=\"_blank\" rel=\"noopener\">有田市オープンデータカタログサイト</a>で公開されている有田市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "有田市",

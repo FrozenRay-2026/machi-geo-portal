@@ -25,8 +25,8 @@
   "zoom": 10
  },
  "catalogName": "南さつま市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/462209/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/462209/\" target=\"_blank\" rel=\"noopener\">南さつま市オープンデータカタログサイト</a>で公開されている南さつま市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/462209",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/462209\" target=\"_blank\" rel=\"noopener\">南さつま市オープンデータカタログサイト</a>で公開されている南さつま市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "南さつま市",

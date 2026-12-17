@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "大刀洗町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/405035/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/405035/\" target=\"_blank\" rel=\"noopener\">大刀洗町オープンデータカタログサイト</a>で公開されている大刀洗町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/405035",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/405035\" target=\"_blank\" rel=\"noopener\">大刀洗町オープンデータカタログサイト</a>で公開されている大刀洗町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "大刀洗町",

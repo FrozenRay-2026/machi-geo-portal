@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "加古川市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/282103/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/282103/\" target=\"_blank\" rel=\"noopener\">加古川市オープンデータカタログサイト</a>で公開されている加古川市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/282103",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/282103\" target=\"_blank\" rel=\"noopener\">加古川市オープンデータカタログサイト</a>で公開されている加古川市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "加古川市",

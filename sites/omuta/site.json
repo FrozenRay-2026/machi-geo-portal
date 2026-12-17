@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "大牟田市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/402028/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/402028/\" target=\"_blank\" rel=\"noopener\">大牟田市オープンデータカタログサイト</a>で公開されている大牟田市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/402028",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/402028\" target=\"_blank\" rel=\"noopener\">大牟田市オープンデータカタログサイト</a>で公開されている大牟田市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "大牟田市",

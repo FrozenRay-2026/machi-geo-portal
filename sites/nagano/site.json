@@ -25,8 +25,8 @@
   "zoom": 9
  },
  "catalogName": "長野県オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/200000/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/200000/\" target=\"_blank\" rel=\"noopener\">長野県オープンデータカタログサイト</a>で公開されている長野県のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/200000",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/200000\" target=\"_blank\" rel=\"noopener\">長野県オープンデータカタログサイト</a>で公開されている長野県のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "長野県",

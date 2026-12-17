@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "川崎町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/406058/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/406058/\" target=\"_blank\" rel=\"noopener\">川崎町オープンデータカタログサイト</a>で公開されている川崎町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/406058",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/406058\" target=\"_blank\" rel=\"noopener\">川崎町オープンデータカタログサイト</a>で公開されている川崎町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "川崎町",

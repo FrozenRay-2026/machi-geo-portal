@@ -25,8 +25,8 @@
   "zoom": 13
  },
  "catalogName": "南種子町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/465020/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/465020/\" target=\"_blank\" rel=\"noopener\">南種子町オープンデータカタログサイト</a>で公開されている南種子町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/465020",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/465020\" target=\"_blank\" rel=\"noopener\">南種子町オープンデータカタログサイト</a>で公開されている南種子町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "南種子町",

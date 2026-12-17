@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "座間味村オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/473545/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/473545/\" target=\"_blank\" rel=\"noopener\">座間味村オープンデータカタログサイト</a>で公開されている座間味村のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/473545",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/473545\" target=\"_blank\" rel=\"noopener\">座間味村オープンデータカタログサイト</a>で公開されている座間味村のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "座間味村",

@@ -25,8 +25,8 @@
   "zoom": 9
  },
  "catalogName": "兵庫県オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/280003/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/280003/\" target=\"_blank\" rel=\"noopener\">兵庫県オープンデータカタログサイト</a>で公開されている兵庫県のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/280003",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/280003\" target=\"_blank\" rel=\"noopener\">兵庫県オープンデータカタログサイト</a>で公開されている兵庫県のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "兵庫県",

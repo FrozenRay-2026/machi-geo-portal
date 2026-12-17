@@ -25,8 +25,8 @@
   "zoom": 9
  },
  "catalogName": "滋賀県オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/250007/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/250007/\" target=\"_blank\" rel=\"noopener\">滋賀県オープンデータカタログサイト</a>で公開されている滋賀県のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/250007",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/250007\" target=\"_blank\" rel=\"noopener\">滋賀県オープンデータカタログサイト</a>で公開されている滋賀県のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "滋賀県",

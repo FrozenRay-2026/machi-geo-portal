@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "大川市オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/402125/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/402125/\" target=\"_blank\" rel=\"noopener\">大川市オープンデータカタログサイト</a>で公開されている大川市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/402125",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/402125\" target=\"_blank\" rel=\"noopener\">大川市オープンデータカタログサイト</a>で公開されている大川市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "大川市",

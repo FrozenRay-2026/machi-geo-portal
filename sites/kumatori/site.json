@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "熊取町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/273619/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/273619/\" target=\"_blank\" rel=\"noopener\">熊取町オープンデータカタログサイト</a>で公開されている熊取町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/273619",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/273619\" target=\"_blank\" rel=\"noopener\">熊取町オープンデータカタログサイト</a>で公開されている熊取町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "熊取町",

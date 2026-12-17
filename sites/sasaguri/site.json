@@ -25,8 +25,8 @@
   "zoom": 14
  },
  "catalogName": "篠栗町オープンデータカタログサイト",
- "catalogUrl": "https://odcs.bodik.jp/403423/",
- "dataSourceNote": "データは<a href=\"https://odcs.bodik.jp/403423/\" target=\"_blank\" rel=\"noopener\">篠栗町オープンデータカタログサイト</a>で公開されている篠栗町のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogUrl": "https://data.bodik.jp/organization/403423",
+ "dataSourceNote": "データは<a href=\"https://data.bodik.jp/organization/403423\" target=\"_blank\" rel=\"noopener\">篠栗町オープンデータカタログサイト</a>で公開されている篠栗町のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "篠栗町",
