@@ -8716,6 +8716,126 @@ const SITES = [
     summary: '地図データ1件（SHP）',
     catalog: '神戸市のオープンデータ',
     catalogUrl: 'https://data.city.kobe.lg.jp/'
+  },
+  {
+    name: '青森県',
+    key: 'aomoriken',
+    code: '020001',
+    pref: '青森県',
+    url: 'https://aomoriken-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 227,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '青い森オープンデータカタログ',
+    catalogUrl: 'https://opendata.pref.aomori.lg.jp/'
+  },
+  {
+    name: '香川県',
+    key: 'kagawaken',
+    code: '370002',
+    pref: '香川県',
+    url: 'https://kagawaken-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 120,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '香川県オープンデータカタログ',
+    catalogUrl: 'https://opendata.pref.kagawa.lg.jp/'
+  },
+  {
+    name: '愛媛県',
+    key: 'ehimeken',
+    code: '380008',
+    pref: '愛媛県',
+    url: 'https://ehimeken-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '愛媛県オープンデータカタログ',
+    catalogUrl: 'https://www.pref.ehime.jp/opendata-catalog/'
+  },
+  {
+    name: '鳥取県',
+    key: 'tottoriken',
+    code: '310000',
+    pref: '鳥取県',
+    url: 'https://tottoriken-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 158,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '鳥取県オープンデータ',
+    catalogUrl: 'https://odp-pref-tottori.tori-info.co.jp/'
+  },
+  {
+    name: '鳥取市',
+    key: 'tottorishi',
+    code: '312011',
+    pref: '鳥取県',
+    url: 'https://tottorishi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 32,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '鳥取県オープンデータ',
+    catalogUrl: 'https://odp-pref-tottori.tori-info.co.jp/'
+  },
+  {
+    name: '智頭町',
+    key: 'chizu',
+    code: '313289',
+    pref: '鳥取県',
+    url: 'https://chizu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 1,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '鳥取県オープンデータ',
+    catalogUrl: 'https://odp-pref-tottori.tori-info.co.jp/'
+  },
+  {
+    name: '徳島県',
+    key: 'tokushimaken',
+    code: '360007',
+    pref: '徳島県',
+    url: 'https://tokushimaken-open-data-map.pages.dev',
+    datasets: 1,
+    catalogTotal: 883,
+    summary: '地図データ1件（GeoJSON）',
+    catalog: '徳島県オープンデータカタログ',
+    catalogUrl: 'https://opendata.pref.tokushima.lg.jp/'
+  },
+  {
+    name: '徳島市',
+    key: 'tokushimashi',
+    code: '362018',
+    pref: '徳島県',
+    url: 'https://tokushimashi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 1,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '徳島県オープンデータカタログ',
+    catalogUrl: 'https://opendata.pref.tokushima.lg.jp/'
+  },
+  {
+    name: '三好市',
+    key: 'miyoshitokushima',
+    code: '362085',
+    pref: '徳島県',
+    url: 'https://miyoshitokushima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '徳島県オープンデータカタログ',
+    catalogUrl: 'https://opendata.pref.tokushima.lg.jp/'
+  },
+  {
+    name: '美波町',
+    key: 'minami',
+    code: '363871',
+    pref: '徳島県',
+    url: 'https://minami-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 6,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '徳島県オープンデータカタログ',
+    catalogUrl: 'https://opendata.pref.tokushima.lg.jp/'
   }
 ];
 

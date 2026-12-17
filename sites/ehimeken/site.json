@@ -1,0 +1,57 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。愛媛県が公開しているオープンデータを愛媛県オープンデータカタログからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogDatasetUrl": "",
+  "center": [
+   33.8392,
+   132.7656
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": [
+   "愛媛県",
+   "愛媛県/保健福祉部/保健福祉部薬務衛生課"
+  ],
+  "orgName": "愛媛県",
+  "useProxy": true,
+  "zoom": 8
+ },
+ "catalogName": "愛媛県オープンデータカタログ",
+ "catalogUrl": "https://www.pref.ehime.jp/opendata-catalog/",
+ "dataSourceNote": "データは<a href=\"https://www.pref.ehime.jp/opendata-catalog/\" target=\"_blank\" rel=\"noopener\">愛媛県オープンデータカタログ</a>で公開されている愛媛県のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "愛媛県",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "全2件。地図形式はないため、地図一覧は空でカタログページのみ全件を閲覧・ダウンロードできる。ライセンスはリソース単位CC BY。",
+ "readmeIntro": "愛媛県オープンデータカタログで公開されている愛媛県のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "愛媛県オープンデータカタログはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "愛媛県オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、愛媛県とは関係がありません。",
+ "unofficialNote": "愛媛県および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "www.pref.ehime.jp/opendata-catalog",
+  "apiPath": "api",
+  "dataHost": "www.pref.ehime.jp",
+  "dataHosts": [
+   "www.pref.ehime.jp"
+  ],
+  "userAgent": "ehimeken-open-data-map"
+ },
+ "zipPath": "ehimeken-open-data-map.zip"
+}

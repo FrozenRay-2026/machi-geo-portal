@@ -1,0 +1,56 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。美波町が公開しているオープンデータを徳島県オープンデータカタログからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogDatasetUrl": "",
+  "center": [
+   33.7346,
+   134.5355
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": [
+   "徳島県/美波町/美波町 総務企画課"
+  ],
+  "orgName": "美波町",
+  "useProxy": true,
+  "zoom": 12
+ },
+ "catalogName": "徳島県オープンデータカタログ",
+ "catalogUrl": "https://opendata.pref.tokushima.lg.jp/",
+ "dataSourceNote": "データは<a href=\"https://opendata.pref.tokushima.lg.jp/\" target=\"_blank\" rel=\"noopener\">徳島県オープンデータカタログ</a>で公開されている美波町のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "美波町",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "徳島県オープンデータカタログ（全883件）で美波町グループの6件。地図一覧は空でカタログページのみ全件を閲覧・ダウンロードできる。",
+ "readmeIntro": "徳島県オープンデータカタログで公開されている美波町のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "徳島県オープンデータカタログはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "美波町オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、美波町とは関係がありません。",
+ "unofficialNote": "美波町および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "opendata.pref.tokushima.lg.jp",
+  "apiPath": "api",
+  "dataHost": "opendata.pref.tokushima.lg.jp",
+  "dataHosts": [
+   "opendata.pref.tokushima.lg.jp"
+  ],
+  "userAgent": "minami-open-data-map"
+ },
+ "zipPath": "minami-open-data-map.zip"
+}

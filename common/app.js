@@ -1564,7 +1564,10 @@ function normalizeDataset(ds) {
     ds.metadata_created = ds.created || '';
     ds.official_url = ds.url || '';
     const g = ds.groups[0] || {};
-    ds.organization = { id: g.name || '', name: g.name || '', title: g.name || '' };
+    /* 複数グループ所属（県部局＋市町等）があるため全グループ名を保持し、
+       orgMatchesはどれか一致で判定する */
+    ds.organization = { id: g.name || '', name: g.name || '', title: g.name || '',
+      names: ds.groups.map((x) => x.name || '') };
     for (const r of ds.resources || []) {
       r.last_modified = r.updated || r.last_modified || '';
       if (!r.description && r.text) r.description = r.text;
@@ -1587,7 +1590,8 @@ const orgMatches = (d) => {
   if (SITE.orgId != null) {
     const o = d.organization || {};
     const ids = (Array.isArray(SITE.orgId) ? SITE.orgId : [SITE.orgId]).map(String);
-    return ids.includes(String(o.id)) || ids.includes(String(o.name));
+    return ids.includes(String(o.id)) || ids.includes(String(o.name))
+      || (o.names || []).some((n) => ids.includes(String(n)));
   }
   if (SITE.orgPrefix) return String((d.organization && d.organization.name) || '').startsWith(SITE.orgPrefix);
   return true;
