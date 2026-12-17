@@ -1,0 +1,64 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。双葉町が公開しているオープンデータを双葉町オープンデータカタログからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 1000,
+  "arcgisLayers": {
+   "1a694193db8244b3af051d8f447b1c2e": 11,
+   "2c77525a68e6410db0b9d972731f8210": 7,
+   "927f531660844cc2940b238af839ee5e": 5,
+   "9591ccbfc0ca4401939bd588275dc4a2": 6,
+   "bbf34bd3b6b14ec38228ed33b6b6bae0": 16,
+   "ca65e8bca4aa473ca0e44a07878bf0fc": 13,
+   "cf7c5e17ede347e582316f74c7a0bb6c": 15,
+   "e3c30a4af22547b0b5c5d6a71b022a5b": 14
+  },
+  "catalogDatasetUrl": "https://opendata-futaba-publicmap.hub.arcgis.com/datasets/",
+  "center": [
+   37.4529,
+   141.0064
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "双葉町",
+  "useProxy": true,
+  "zoom": 12
+ },
+ "catalogName": "双葉町オープンデータカタログ",
+ "catalogUrl": "https://opendata-futaba-publicmap.hub.arcgis.com/",
+ "dataSourceNote": "データは<a href=\"https://opendata-futaba-publicmap.hub.arcgis.com/\" target=\"_blank\" rel=\"noopener\">双葉町オープンデータカタログ</a>で公開されている双葉町のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "双葉町",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "双葉町オープンデータカタログ（opendata-futaba-publicmap.hub.arcgis.com、ArcGIS Hub、全22件）。地図登録は実測確認済みのGeoJSON 21データセット（1件は大容量・地物なし等のため地図登録見送り、カタログのみ）。ライセンスはCC BY 2.1 JP / CC BY 4.0中心（各データセットの表示に従う）。",
+ "readmeIntro": "双葉町オープンデータカタログで公開されている双葉町のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "双葉町オープンデータカタログはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "双葉町オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、双葉町とは関係がありません。",
+ "unofficialNote": "双葉町および関係機関の公式サイトではありません",
+ "worker": {
+  "apiFile": "api/search/v1/collections/dataset/items?limit=1000",
+  "apiHost": "opendata-futaba-publicmap.hub.arcgis.com",
+  "dataHost": "opendata-futaba-publicmap.hub.arcgis.com",
+  "dataHosts": [
+   "opendata-futaba-publicmap.hub.arcgis.com",
+   "services3.arcgis.com"
+  ],
+  "userAgent": "futaba-open-data-map"
+ },
+ "zipPath": "futaba-open-data-map.zip"
+}

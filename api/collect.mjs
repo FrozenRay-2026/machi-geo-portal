@@ -34,7 +34,7 @@ function hubSites() {
 }
 
 /* ---------- catalog.js から分類ロジックを抽出 ---------- */
-function loadClassifier(orgName, hier) {
+function loadClassifier(orgName, hier, appExtra) {
   const src = fs.readFileSync(path.join(BASE, 'common/catalog.js'), 'utf8');
   const cut = (start, end) => {
     const i = src.indexOf(start);
@@ -43,7 +43,7 @@ function loadClassifier(orgName, hier) {
     return src.slice(i, j);
   };
   const code = [
-    'const SITE = { orgName: ' + JSON.stringify(orgName || '') + ' };',
+    'const SITE = Object.assign({ orgName: ' + JSON.stringify(orgName || '') + ' }, ' + JSON.stringify(appExtra || {}) + ');',
     'const HIER = ' + JSON.stringify(hier || {}) + ';',
     'const fileCountOf = (list) => list.reduce((n, ds) => n + (ds.resources || []).length, 0);',
     'const sortNodes = (nodes) => nodes;',
@@ -75,10 +75,12 @@ async function fetchJson(url, tries = 3) {
 }
 
 async function fetchCatalogAll(apiUrl, params = {}, rows = 500) {
-  if (apiUrl.endsWith('.json')) { // DCAT data.json 等の静的カタログ
+  if (apiUrl.endsWith('.json') || apiUrl.includes('?')) { // DCAT data.json / ArcGIS Hub items 等の静的カタログ
     const json = await fetchJson(apiUrl);
-    const datasets = json.dataset || json.datasets || [];
-    return { datasets, count: datasets.length };
+    const datasets = Array.isArray(json.features)
+      ? json.features.map((f) => f.properties || {})
+      : (json.dataset || json.datasets || []);
+    return { datasets, count: json.numberMatched || datasets.length };
   }
   const all = [];
   for (let start = 0; ; ) {
@@ -196,7 +198,13 @@ async function main() {
           fetched = await fetchCatalogAll(job.apiUrl, job.params, 100);
         }
         const { datasets, count } = fetched;
-        const { normalizeDataset } = loadClassifier('', {});
+        const firstCfg = sites.get(job.keys[0]).cfg;
+        const { normalizeDataset } = loadClassifier('', {}, {
+          catalogDatasetUrl: (firstCfg.app || {}).catalogDatasetUrl,
+          arcgisLayers: (firstCfg.app || {}).arcgisLayers,
+          arcgisQuery: (firstCfg.app || {}).arcgisQuery,
+          orgName: (firstCfg.app || {}).orgName,
+        });
         const norm = datasets.map((ds) => normalizeDataset(structuredClone(ds)));
         for (const key of job.keys) {
           const pred = assignPredicate(sites.get(key).cfg);

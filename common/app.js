@@ -1654,6 +1654,40 @@ function normalizeDataset(ds) {
         : 'CC ' + m[1].toUpperCase() + ' ' + m[2]) : ds.license;
     }
   }
+  /* ArcGIS Hubカタログ（双葉町・柏崎市等、/api/search/v1/collections/dataset/items）互換:
+     propertiesがデータセット本体、リソースはHubダウンロードAPI（GeoJSON/CSV/SHP）。
+     レイヤIDは検索結果に無いため、実測した対応表 SITE.arcgisLayers で補う（既定0）。
+     HubのGeoJSON生成が使えない自治体は SITE.arcgisQuery でFeatureServer直接クエリを使う */
+  if (ds.type && ds.owner && /arcgis\/rest\/services\//.test(ds.url || '') && ds.id) {
+    const arcId = String(ds.id);
+    const layer = (SITE.arcgisLayers && SITE.arcgisLayers[arcId] != null)
+      ? SITE.arcgisLayers[arcId] : 0;
+    let origin = '';
+    try { origin = new URL(SITE.catalogDatasetUrl || '').origin; } catch (e) {}
+    const dl = (fmt) => `${origin}/api/download/v1/items/${arcId}/${fmt}?layers=${layer}`;
+    const iso = (ms) => (ms ? new Date(ms).toISOString() : '');
+    ds.name = arcId;
+    ds.notes = String(ds.description || ds.snippet || '').replace(/<[^>]+>/g, '');
+    ds.metadata_modified = iso(ds.modified);
+    ds.metadata_created = iso(ds.created);
+    ds.official_url = SITE.catalogDatasetUrl ? SITE.catalogDatasetUrl + arcId : '';
+    const org = ds.source || SITE.orgName || '';
+    ds.organization = { id: org, name: org, title: org, names: [org] };
+    const licInfo = String(ds.licenseInfo || '').replace(/<[^>]+>/g, '').trim();
+    ds.license_title = (licInfo && licInfo.length <= 40) ? licInfo
+      : String(ds.license || '').replace(/-/g, ' ');
+    const geoUrl = SITE.arcgisQuery
+      ? `${ds.url}/${layer}/query?where=1%3D1&outFields=*&outSR=4326&f=geojson`
+      : dl('geojson');
+    ds.resources = [
+      { id: arcId + '-geojson', name: ds.title || '', description: '', format: 'GeoJSON',
+        url: geoUrl, size: 0, last_modified: ds.metadata_modified, created: ds.metadata_created },
+      { id: arcId + '-csv', name: ds.title || '', description: '', format: 'CSV',
+        url: dl('csv'), size: 0, last_modified: ds.metadata_modified, created: ds.metadata_created },
+      { id: arcId + '-shp', name: ds.title || '', description: '', format: 'SHP',
+        url: dl('shapefile'), size: 0, last_modified: ds.metadata_modified, created: ds.metadata_created },
+    ];
+  }
   if (ds.name != null) ds.name = String(ds.name);
   if (!ds.license_title) {
     const ids = [...new Set((ds.resources || [])
@@ -1688,11 +1722,15 @@ async function init() {
       const q = SITE.catalogQ ? `&q=${encodeURIComponent(SITE.catalogQ)}` : '';
       const resp = await fetch(`${API_BASE}package_search?rows=${API_PAGE_SIZE}&start=${start}${fq}${q}`);
       const json = await resp.json();
-      const page = Array.isArray(json.dataset) ? json.dataset
-        : ((json.result && json.result.results) || []);
+      const page = Array.isArray(json.features)
+        ? json.features.map((f) => f.properties || {})
+        : (Array.isArray(json.dataset) ? json.dataset
+          : ((json.result && json.result.results) || []));
       all.push(...page);
-      const count = Array.isArray(json.dataset) ? json.dataset.length
-        : ((json.result && json.result.count) || all.length);
+      const count = Array.isArray(json.features)
+        ? (json.numberMatched || json.features.length)
+        : (Array.isArray(json.dataset) ? json.dataset.length
+          : ((json.result && json.result.count) || all.length));
       if (!page.length || all.length >= count) break;
     }
     results = all.map(normalizeDataset).filter(orgMatches);  // fq指定サイトはカタログ側で絞り込み済み、orgId/orgPrefixはここで絞る
@@ -1744,7 +1782,15 @@ for (const { btn, panel } of tabBtns) {
 }
 
 /* ---------- このサイトについて ---------- */
+/* 統合版は別ページ（../about.html）へのリンクでモーダルは無い。
+   個別版（姫路・大分等）は従来どおりその場でモーダルを開く。
+   旧URLの #about は、統合版ではaboutページへ誘導する。 */
 const modal = document.getElementById('aboutModal');
+if (!modal && location.hash === '#about') {
+  const aboutBtn = document.getElementById('aboutBtn');
+  if (aboutBtn) location.replace(aboutBtn.href);
+}
+if (modal) {
 let modalReturnFocus = null;
 function openModal() {
   modalReturnFocus = document.activeElement;
@@ -1777,6 +1823,8 @@ document.addEventListener('keydown', (e) => {
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
+
+}
 
 /* ---------- スマホ: ボトムシートの開閉（全開／最小化の二択。中途半端に止めない） ---------- */
 (function () {

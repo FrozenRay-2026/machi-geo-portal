@@ -1,0 +1,54 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。岡谷市が公開しているオープンデータを岡谷市GISオープンデータサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 1000,
+  "catalogDatasetUrl": "https://data-okaya-city.opendata.arcgis.com/datasets/",
+  "center": [
+   36.0669,
+   138.0495
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "岡谷市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "岡谷市GISオープンデータサイト",
+ "catalogUrl": "https://data-okaya-city.opendata.arcgis.com/",
+ "dataSourceNote": "データは<a href=\"https://data-okaya-city.opendata.arcgis.com/\" target=\"_blank\" rel=\"noopener\">岡谷市GISオープンデータサイト</a>で公開されている岡谷市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "岡谷市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "岡谷市GISオープンデータサイト（data-okaya-city.opendata.arcgis.com、ArcGIS Hub、全6件）。地図登録は実測確認済みのGeoJSON 6データセット。ライセンスはCC BY 2.1 JP / CC BY 4.0中心（各データセットの表示に従う）。",
+ "readmeIntro": "岡谷市GISオープンデータサイトで公開されている岡谷市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "岡谷市GISオープンデータサイトはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "岡谷市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、岡谷市とは関係がありません。",
+ "unofficialNote": "岡谷市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiFile": "api/search/v1/collections/dataset/items?limit=1000",
+  "apiHost": "data-okaya-city.opendata.arcgis.com",
+  "dataHost": "data-okaya-city.opendata.arcgis.com",
+  "dataHosts": [
+   "data-okaya-city.opendata.arcgis.com",
+   "services1.arcgis.com"
+  ],
+  "userAgent": "okaya-open-data-map"
+ },
+ "zipPath": "okaya-open-data-map.zip"
+}

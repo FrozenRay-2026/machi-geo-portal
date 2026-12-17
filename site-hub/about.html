@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{aboutTitle}}</title>
+{{seoHeadAbout}}
+<meta name="theme-color" content="#1f5fa8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="stylesheet" href="style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EGFEFVFK9Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EGFEFVFK9Y');
+</script>
+</head>
+<body>
+<header>
+  <h1>まちジオポータル</h1>
+  <a id="aboutBtn" href="about.html" aria-current="page">このサイトについて</a>
+  <p class="unofficial">個人が運営する非公式サイトです。各自治体とは関係ありません。</p>
+</header>
+
+<main class="doc">
+  <h2>このサイトについて</h2>
+  <p class="about-lead">地図でデータを眺めて、気になったらそのままダウンロード。</p>
+
+  <h3>目的と方針</h3>
+  <p>まちジオポータルは、自治体のオープンデータカタログと地図を一体化した「公開型GIS＋カタログ一体型」のマップ集です。自治体がオープンデータを公開するほど、公開データのメタデータを取得するだけでポータルが充実していく形を目指しています。</p>
+  <p>データ本体は複製・保存していません。各自治体の公式カタログと公開先を直接参照するので、常に最新のデータが見られます。気に入ったデータは公開先から直接ダウンロードでき、このサイト側の更新はメタデータ（データセット一覧・設定）のみです。</p>
+
+  <h3>対応自治体・データ数</h3>
+  <p>現在、<strong>{{municipalityCount}}自治体</strong>・<strong>全{{datasetCount}}データセット</strong>に対応しています（このページの生成時点の数字です）。対応自治体は順次追加しています。</p>
+
+  <h3>使い方</h3>
+  <ol class="about-steps">
+    <li><span class="step-num" aria-hidden="true">1</span>
+      <div><strong>自治体を選ぶ</strong>
+      <p><a href="./">トップページ</a>で地方（東北・関東・九州・沖縄など）から都道府県を開くか、自治体名で検索して、見たい自治体を選びます。</p></div></li>
+    <li><span class="step-num" aria-hidden="true">2</span>
+      <div><strong>地図に表示する</strong>
+      <p>自治体のマップで、データ名の左の <span class="ui-chip">表示</span> を押すと地図に表示されます。いくつでも重ねて表示でき、「レイヤ」タブで表示／非表示を切り替えられます。地物をクリックすると属性が表示され、選択した図形は赤く表示されます。</p></div></li>
+    <li><span class="step-num" aria-hidden="true">3</span>
+      <div><strong>カタログで探す</strong>
+      <p><span class="ui-chip">データカタログ</span> では、その自治体の全データセットを検索・絞り込みできます。ファイルを開くとプレビューで中身を確認できます。</p></div></li>
+    <li><span class="step-num" aria-hidden="true">4</span>
+      <div><strong>入手する</strong>
+      <p>気になったデータは <span class="ui-chip">ダウンロード</span> でその場で保存できます。利用条件は各データの <span class="ui-chip">詳細</span> から公式カタログでご確認ください。</p></div></li>
+  </ol>
+
+  <h3>分類について</h3>
+  <p>データカタログは、自治体ごとに異なる分類を次の統一11分野にそろえて表示します。</p>
+  <p class="field-list">防災・安全／健康・福祉／子育て・教育／交通／観光・文化／自然・環境／まちづくり・土地／産業・経済／人口・統計／施設・行政／その他</p>
+  <p>分野の下では、年度・地区・年代などで続くデータを「シリーズ」としてまとめ、その下にデータセットを並べます。同じデータの別形式（CSVとGeoJSONなど）は最小単位としてまとめ、別データ同士を形式でまとめることはしません。</p>
+
+  <h3>API</h3>
+  <p>自治体一覧と、全自治体のデータセットを分野・シリーズの階層付きで検索できるAPIを公開しています。詳しくは<a href="api.html">API仕様</a>をご覧ください。</p>
+
+  <h3>データと出典</h3>
+  <ul>
+    <li>データは各自治体の公式オープンデータカタログを直接参照しています。</li>
+    <li>データのライセンスなどの利用条件は、各データの <span class="ui-chip">詳細</span> から公式カタログでご確認ください。</li>
+    <li>背景地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（国土地理院）、<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>（© OpenStreetMap contributors）</li>
+    <li>使用ライブラリ：<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>（BSD 2-Clause）、<a href="https://github.com/Leaflet/Leaflet.markercluster" target="_blank" rel="noopener">Leaflet.markercluster</a>（MIT License）、<a href="https://github.com/flatgeobuf/flatgeobuf" target="_blank" rel="noopener">FlatGeobuf</a>（BSD 2-Clause）、<a href="https://github.com/Stuk/jszip" target="_blank" rel="noopener">JSZip</a>（MIT License）、<a href="https://github.com/mbostock/shapefile" target="_blank" rel="noopener">shapefile</a>（BSD 3-Clause）、<a href="https://github.com/proj4js/proj4js" target="_blank" rel="noopener">proj4js</a>（MIT License）</li>
+  </ul>
+
+  <h3>このサイトのライセンス</h3>
+  <p>このサイトのプログラム（HTML・CSS・JavaScript）は、<a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU General Public License v3.0</a>（GPL-3.0-or-later）のもとで公開しています。表示しているデータや背景地図は対象外で、それぞれの提供元の利用条件に従います。ソースコードは<a href="https://github.com/FrozenRay-2026/machi-geo-portal" target="_blank" rel="noopener">GitHub</a>で公開しています。</p>
+
+  <h3>ご注意</h3>
+  <ul>
+    <li>このサイトは個人が作成・運営する非公式サイトです。各自治体とは関係ありません。</li>
+    <li>データの正確性・最新性は保証できません。大切な用途では、公式カタログの元データもあわせてご確認ください。</li>
+    <li>アクセス解析（Googleアナリティクス）を使用しています。現在地の位置情報はお使いのブラウザの中だけで使われ、送信・保存されることはありません。</li>
+  </ul>
+
+  <h3>更新履歴</h3>
+  <ul>
+    <li>2026年12月18日：APIを公開。「このサイトについて」と<a href="api.html">API仕様</a>を別ページにしました。</li>
+    <li>2026年12月17日：SEO対策（サイトマップ等）、共通CSS・JavaScriptの集約、プレビュー表示の統一などを実施。対応自治体を順次追加しています。</li>
+    <li>2026年12月16日：自治体ごとのマップを1つのポータルに統合しました。</li>
+  </ul>
+
+  <h3>自治体の方へ</h3>
+  <p>掲載内容の修正、対応自治体の追加のご希望、データの公開先の変更などがありましたら、GitHubのIssuesへご連絡ください。オープンデータカタログ（CKAN等）でメタデータを公開していただけると、このサイトへの掲載が容易になります。</p>
+
+  <h3>連絡先</h3>
+  <p>不具合の報告やご意見は、GitHubのIssuesへお願いします。<br>
+  <a href="https://github.com/FrozenRay-2026/machi-geo-portal/issues" target="_blank" rel="noopener">https://github.com/FrozenRay-2026/machi-geo-portal/issues</a></p>
+</main>
+
+<footer>
+  <span>運営：個人（非公式）</span>
+  <a href="https://github.com/FrozenRay-2026/machi-geo-portal/issues" target="_blank" rel="noopener">不具合報告（GitHub）</a>
+  <a class="foot-about" href="about.html">このサイトについて</a>
+</footer>
+</body>
+</html>

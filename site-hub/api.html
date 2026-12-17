@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{apiTitle}}</title>
+{{seoHeadApi}}
+<meta name="theme-color" content="#1f5fa8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="stylesheet" href="style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EGFEFVFK9Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EGFEFVFK9Y');
+</script>
+</head>
+<body>
+<header>
+  <h1>まちジオポータル</h1>
+  <a id="aboutBtn" href="about.html">このサイトについて</a>
+  <p class="unofficial">個人が運営する非公式サイトです。各自治体とは関係ありません。</p>
+</header>
+
+<main class="doc">
+  <h2>API仕様</h2>
+  <p class="about-lead">自治体オープンデータのメタデータを、分野→シリーズ→データセットの階層付きで配信します。</p>
+  <p>APIのベースURLは <code>https://machi-geo-portal-api.chaton-rw.workers.dev/</code> です。認証は不要で、レスポンスはJSONです。現在、<strong>{{municipalityCount}}自治体</strong>・<strong>全{{datasetCount}}データセット</strong>が対象です（このページの生成時点の数字です）。</p>
+  <p>データ本体は複製・保存していません。索引はメタデータのみで、リソースURLは公開先をそのまま返します。利用者は公開先から直接取得してください。各データセットのライセンスはレスポンスの <code>license_title</code> を確認し、公開先の条件に従ってください。</p>
+
+  <h3>エンドポイント</h3>
+  <div class="doc-table-wrap">
+  <table class="doc-table">
+    <thead><tr><th>用途</th><th>URL</th></tr></thead>
+    <tbody>
+      <tr><td>ドキュメント（JSON）</td><td><code>GET /</code></td></tr>
+      <tr><td>自治体一覧</td><td><code>GET /api/v1/municipalities?pref=大分県&amp;q=市</code></td></tr>
+      <tr><td>自治体詳細</td><td><code>GET /api/v1/municipalities/oita</code></td></tr>
+      <tr><td>横断検索</td><td><code>GET /api/v1/search?q=AED&amp;format=GeoJSON&amp;field=防災・安全&amp;municipality=oita&amp;rows=20&amp;start=0</code></td></tr>
+      <tr><td>分野一覧・件数</td><td><code>GET /api/v1/fields</code></td></tr>
+      <tr><td>シリーズ一覧</td><td><code>GET /api/v1/series?municipality=oita&amp;field=防災・安全</code></td></tr>
+      <tr><td>CKAN互換検索</td><td><code>GET /api/3/action/package_search?q=AED&amp;fq=res_format:GeoJSON&amp;rows=20</code></td></tr>
+      <tr><td>CKAN互換詳細</td><td><code>GET /api/3/action/package_show?id=&lt;id&gt;&amp;municipality=oita</code></td></tr>
+      <tr><td>CKAN互換組織一覧</td><td><code>GET /api/3/action/organization_list?all_fields=true</code></td></tr>
+      <tr><td>CKAN互換グループ一覧</td><td><code>GET /api/3/action/group_list?all_fields=true</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>横断検索のパラメータ</h3>
+  <p><code>GET /api/v1/search</code> で使えるパラメータです。</p>
+  <ul>
+    <li><code>q</code>：キーワード（空白区切りAND、表記ゆれ正規化あり）</li>
+    <li><code>format</code>：形式（GeoJSON、CSV、SHP、FGB等。カンマ区切りで複数可）</li>
+    <li><code>field</code>：分野（統一11分類。カンマ区切りで複数可）</li>
+    <li><code>municipality</code>：自治体キー／自治体名／自治体コード（カンマ区切りで複数可）</li>
+    <li><code>pref</code>：都道府県名（カンマ区切りで複数可）</li>
+    <li><code>series</code>：シリーズ名（完全一致）</li>
+    <li><code>map=1</code>：地図データ（GeoJSON/KML/KMZ/SHP/GML/FGB）を持つものだけ</li>
+    <li><code>rows</code>：取得件数（最大1000、既定20）、<code>start</code>：開始位置</li>
+    <li><code>sort</code>：<code>metadata_modified desc</code>（既定）／<code>metadata_modified asc</code>／<code>title asc</code>／<code>title desc</code></li>
+  </ul>
+  <p>各データセットには、分野・シリーズ・自治体の階層情報が付きます。分野とシリーズの判定はサイト表示と同じロジックを使うため、分類がずれません。</p>
+
+  <h3>使い方の例</h3>
+  <ul>
+    <li>AEDのGeoJSONを全国検索：<br>
+      <a href="https://machi-geo-portal-api.chaton-rw.workers.dev/api/v1/search?q=AED&amp;format=GeoJSON" target="_blank" rel="noopener"><code>https://machi-geo-portal-api.chaton-rw.workers.dev/api/v1/search?q=AED&amp;format=GeoJSON</code></a></li>
+    <li>避難所のGeoJSONをCKAN互換形式で検索：<br>
+      <a href="https://machi-geo-portal-api.chaton-rw.workers.dev/api/3/action/package_search?q=%E9%81%BF%E9%9B%A3%E6%89%80&amp;fq=res_format:GeoJSON" target="_blank" rel="noopener"><code>https://machi-geo-portal-api.chaton-rw.workers.dev/api/3/action/package_search?q=避難所&amp;fq=res_format:GeoJSON</code></a></li>
+    <li>大分県の自治体一覧：<br>
+      <a href="https://machi-geo-portal-api.chaton-rw.workers.dev/api/v1/municipalities?pref=%E5%A4%A7%E5%88%86%E7%9C%8C" target="_blank" rel="noopener"><code>https://machi-geo-portal-api.chaton-rw.workers.dev/api/v1/municipalities?pref=大分県</code></a></li>
+  </ul>
+
+  <h3>CKAN互換</h3>
+  <p><code>package_search</code> の <code>fq</code> は <code>res_format:</code>／<code>organization:</code>（自治体キー）／<code>groups:</code>（分野）／<code>series:</code>／<code>prefecture:</code> に対応します。階層情報は <code>groups</code>（分野）・<code>extras</code>・<code>machi_geo</code> に入ります。</p>
+  <p>QGISプラグイン「CKAN-Browser」のカスタムサーバーに <code>https://machi-geo-portal-api.chaton-rw.workers.dev</code> を登録すると、全自治体を横断検索できる想定です。</p>
+
+  <h3>更新とご注意</h3>
+  <ul>
+    <li>索引は1日1回更新します。自治体の追加にも追随します。</li>
+    <li>このAPIは個人運営・非公式で、各自治体とは関係ありません。データの正確性・最新性は保証できません。</li>
+    <li>不具合の報告やご意見は、<a href="https://github.com/FrozenRay-2026/machi-geo-portal/issues" target="_blank" rel="noopener">GitHubのIssues</a>へお願いします。</li>
+  </ul>
+  <p><a href="about.html">このサイトについて</a>へ戻る</p>
+</main>
+
+<footer>
+  <span>運営：個人（非公式）</span>
+  <a href="https://github.com/FrozenRay-2026/machi-geo-portal/issues" target="_blank" rel="noopener">不具合報告（GitHub）</a>
+  <a class="foot-about" href="about.html">このサイトについて</a>
+</footer>
+</body>
+</html>

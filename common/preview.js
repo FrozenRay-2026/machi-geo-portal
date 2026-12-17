@@ -206,6 +206,39 @@ async function fetchDatasetMeta() {
           : 'CC ' + m[1].toUpperCase() + ' ' + m[2];
       }
     }
+    /* ArcGIS Hubカタログ互換: 全件（features）からidで探す */
+    if (!ds && Array.isArray(json.features)) {
+      const hit = json.features.map((f) => f.properties || {})
+        .find((x) => String(x.id) === meta.dsname);
+      if (hit) {
+        const layer = (SITE.arcgisLayers && SITE.arcgisLayers[meta.dsname] != null)
+          ? SITE.arcgisLayers[meta.dsname] : 0;
+        let origin = '';
+        try { origin = new URL(SITE.catalogDatasetUrl || '').origin; } catch (e) {}
+        const dl = (fmt) => `${origin}/api/download/v1/items/${meta.dsname}/${fmt}?layers=${layer}`;
+        const iso = (ms) => (ms ? new Date(ms).toISOString() : '');
+        const licInfo = String(hit.licenseInfo || '').replace(/<[^>]+>/g, '').trim();
+        ds = { title: hit.title,
+          notes: String(hit.description || hit.snippet || '').replace(/<[^>]+>/g, ''),
+          metadata_modified: iso(hit.modified),
+          license_title: (licInfo && licInfo.length <= 40) ? licInfo
+            : String(hit.license || '').replace(/-/g, ' '),
+          resources: [
+            { id: meta.dsname + '-geojson', name: hit.title || '', format: 'GeoJSON',
+              url: SITE.arcgisQuery
+                ? `${hit.url}/${layer}/query?where=1%3D1&outFields=*&outSR=4326&f=geojson`
+                : dl('geojson'),
+              size: 0, last_modified: iso(hit.modified) },
+            { id: meta.dsname + '-csv', name: hit.title || '', format: 'CSV',
+              url: dl('csv'), size: 0, last_modified: iso(hit.modified) },
+            { id: meta.dsname + '-shp', name: hit.title || '', format: 'SHP',
+              url: dl('shapefile'), size: 0, last_modified: iso(hit.modified) },
+          ] };
+        if (SITE.catalogDatasetUrl) {
+          meta.officialUrl = SITE.catalogDatasetUrl + encodeURIComponent(meta.dsname);
+        }
+      }
+    }
     if (!ds) return;
     /* シラサギ系（静岡県等）互換: title無し・nameが名称・textが説明 */
     if (!ds.title && ds.name && Array.isArray(ds.groups)) {
@@ -2802,11 +2835,16 @@ function init() {
   }
 }
 
-/* ---------- このサイトについて（その場でモーダル表示。マップページと同挙動） ---------- */
+/* ---------- このサイトについて（個別版はその場でモーダル、統合版は別ページ） ---------- */
 (function () {
   const modal = document.getElementById('aboutModal');
   const btn = document.getElementById('aboutBtn');
-  if (!modal || !btn) return;
+  if (!modal) {
+    // 統合版は別ページへのリンク。旧URLの #about はaboutページへ誘導
+    if (btn && location.hash === '#about') location.replace(btn.href);
+    return;
+  }
+  if (!btn) return;
   let returnFocus = null;
   function openModal() {
     returnFocus = document.activeElement;

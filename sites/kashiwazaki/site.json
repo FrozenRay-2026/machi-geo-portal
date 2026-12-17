@@ -1,0 +1,63 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。柏崎市が公開しているオープンデータを柏崎市オープンデータカタログからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 1000,
+  "arcgisLayers": {
+   "1e98c7ebfae145558701ca6ff35777af": 2,
+   "463bb244474a441eab5ea34c81ee539f": 1,
+   "77aec658c3ed4e3f83b8c2a22aff0eeb": 2,
+   "7ddad26c10d34752a218d36e29161850": 3,
+   "9657f3d3022b469abd7c5696d3a8f774": 1,
+   "cdc1e6ebec0d4be0bac2fd20e0cd9397": 4,
+   "de3c6707e2fa4b4897c550f116b49d9c": 2
+  },
+  "catalogDatasetUrl": "https://open-data-kashiwazaki.opendata.arcgis.com/datasets/",
+  "center": [
+   37.365,
+   138.558
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "柏崎市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "柏崎市オープンデータカタログ",
+ "catalogUrl": "https://open-data-kashiwazaki.opendata.arcgis.com/",
+ "dataSourceNote": "データは<a href=\"https://open-data-kashiwazaki.opendata.arcgis.com/\" target=\"_blank\" rel=\"noopener\">柏崎市オープンデータカタログ</a>で公開されている柏崎市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "柏崎市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "柏崎市オープンデータカタログ（open-data-kashiwazaki.opendata.arcgis.com、ArcGIS Hub、全55件）。地図登録は実測確認済みのGeoJSON 53データセット（2件は大容量・地物なし等のため地図登録見送り、カタログのみ）。ライセンスはCC BY 2.1 JP / CC BY 4.0中心（各データセットの表示に従う）。",
+ "readmeIntro": "柏崎市オープンデータカタログで公開されている柏崎市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "柏崎市オープンデータカタログはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "柏崎市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、柏崎市とは関係がありません。",
+ "unofficialNote": "柏崎市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiFile": "api/search/v1/collections/dataset/items?limit=1000",
+  "apiHost": "open-data-kashiwazaki.opendata.arcgis.com",
+  "dataHost": "open-data-kashiwazaki.opendata.arcgis.com",
+  "dataHosts": [
+   "open-data-kashiwazaki.opendata.arcgis.com",
+   "services1.arcgis.com"
+  ],
+  "userAgent": "kashiwazaki-open-data-map"
+ },
+ "zipPath": "kashiwazaki-open-data-map.zip"
+}

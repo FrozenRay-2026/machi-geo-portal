@@ -1,0 +1,59 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。佐渡市が公開しているオープンデータを佐渡市オープンデータ（G空間情報）からリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 1000,
+  "arcgisLayers": {
+   "037e3a216ed34876accb50dbb1ae6ce6": 4,
+   "4e571e5d82734a0d96ec7db831b2de2e": 1,
+   "b3a1e0d332044bf4bfb628894d538ddd": 4
+  },
+  "catalogDatasetUrl": "https://opendata-sado-city.hub.arcgis.com/datasets/",
+  "center": [
+   38.0186,
+   138.368
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "佐渡市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "佐渡市オープンデータ（G空間情報）",
+ "catalogUrl": "https://opendata-sado-city.hub.arcgis.com/",
+ "dataSourceNote": "データは<a href=\"https://opendata-sado-city.hub.arcgis.com/\" target=\"_blank\" rel=\"noopener\">佐渡市オープンデータ（G空間情報）</a>で公開されている佐渡市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "佐渡市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "佐渡市オープンデータ（G空間情報）（opendata-sado-city.hub.arcgis.com、ArcGIS Hub、全35件）。地図登録は実測確認済みのGeoJSON 32データセット（3件は大容量・地物なし等のため地図登録見送り、カタログのみ）。ライセンスはCC BY 2.1 JP / CC BY 4.0中心（各データセットの表示に従う）。",
+ "readmeIntro": "佐渡市オープンデータ（G空間情報）で公開されている佐渡市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "佐渡市オープンデータ（G空間情報）はCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "佐渡市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、佐渡市とは関係がありません。",
+ "unofficialNote": "佐渡市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiFile": "api/search/v1/collections/dataset/items?limit=1000",
+  "apiHost": "opendata-sado-city.hub.arcgis.com",
+  "dataHost": "opendata-sado-city.hub.arcgis.com",
+  "dataHosts": [
+   "opendata-sado-city.hub.arcgis.com",
+   "services6.arcgis.com"
+  ],
+  "userAgent": "sado-open-data-map"
+ },
+ "zipPath": "sado-open-data-map.zip"
+}

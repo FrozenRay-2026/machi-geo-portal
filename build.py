@@ -111,7 +111,9 @@ SITES = ['himeji', 'oita', 'minato', 'manazuru', 'chino', 'takamatsu', 'wakayama
          'iwateken', 'morioka', 'miyakoshi', 'tono', 'kamaishi', 'ninohe', 'hachimantai', 'oshu', 'takizawa', 'yahaba', 'sumita', 'otsuchi', 'hirono', 'ichinohe',
          'fukuiken', 'fukuishi', 'tsuruga', 'obama', 'onofukui', 'katsuyama', 'sabae', 'awara', 'echizenshi', 'sakaifukui', 'eiheiji', 'ikedafukui', 'minamiechizen', 'echizencho', 'mihamafukui', 'takahama', 'ohi', 'wakasa', 'kamakura', 'toyohashi', 'anjo', 'owariasahi', 'nagakute', 'toyoyama', 'myoko', 'narashi', 'daisen',
          'yamanashiken', 'kofu', 'hokuto', 'nanbuyamanashi', 'ohtawara', 'nasushiobara', 'nasu', 'nakagawatochigi', 'utsunomiya', 'aizuwakamatsu',
-         'shinshiro', 'gamagori', 'tahara', 'toyokawa', 'toei', 'toyone', 'shitara', 'happo']
+         'shinshiro', 'gamagori', 'tahara', 'toyokawa', 'toei', 'toyone', 'shitara', 'happo',
+         'futaba', 'yahiko', 'kashiwazaki',
+         'okaya', 'sado']
 
 GA_TAG = """
 <!-- Google tag (gtag.js) -->
@@ -325,9 +327,44 @@ def hub_seo_values(entries):
             'seoHeadHub': _seo_head(HUB_TITLE, desc, SITE_ORIGIN + '/', ld)}
 
 
+def hub_page_values(entries):
+    """about.html / api.html のタイトル・SEO・件数（生成時に自動反映）。"""
+    n = len(entries)
+    total = sum(e['catalogTotal'] for e in entries)
+    about_title = 'このサイトについて｜まちジオポータル'
+    about_desc = (f'まちジオポータルの目的と方針、使い方、分類、対応自治体（{n}自治体・'
+                  f'全{total:,}データセット）、API、更新履歴。個人運営・非公式。')
+    api_title = 'API仕様｜まちジオポータル'
+    api_desc = (f'全国{n}自治体・全{total:,}データセットのメタデータを、分野・シリーズの'
+                '階層付きで検索できるAPIの仕様。自治体一覧・横断検索・CKAN互換。')
+    def ld(title, desc, url):
+        return {'@context': 'https://schema.org', '@graph': [
+            {'@type': 'WebPage', 'name': title, 'description': desc, 'url': url,
+             'inLanguage': 'ja',
+             'isPartOf': {'@type': 'WebSite', 'name': 'まちジオポータル',
+                          'url': SITE_ORIGIN + '/'}},
+            _breadcrumb(None, title.split('｜')[0], url)]}
+    return {'municipalityCount': f'{n:,}', 'datasetCount': f'{total:,}',
+            'aboutTitle': about_title, 'apiTitle': api_title,
+            'seoHeadAbout': _seo_head(about_title, about_desc,
+                                      SITE_ORIGIN + '/about.html',
+                                      ld(about_title, about_desc, SITE_ORIGIN + '/about.html')),
+            'seoHeadApi': _seo_head(api_title, api_desc,
+                                    SITE_ORIGIN + '/api.html',
+                                    ld(api_title, api_desc, SITE_ORIGIN + '/api.html'))}
+
+
+def hub_doc_pages(entries):
+    """about.html / api.html を {ファイル名: bytes} で返す（統合版・hub単体版共通）。"""
+    values = hub_page_values(entries)
+    return {name: fill(open(os.path.join(BASE, 'site-hub', name), encoding='utf-8').read(),
+                       values).encode('utf-8')
+            for name in ['about.html', 'api.html']}
+
+
 def sitemap_and_robots(entries):
     today = datetime.date.today().isoformat()
-    urls = [SITE_ORIGIN + '/']
+    urls = [SITE_ORIGIN + '/', SITE_ORIGIN + '/about.html', SITE_ORIGIN + '/api.html']
     for e in sorted(entries, key=lambda e: e['code']):
         urls.append(f"{SITE_ORIGIN}/{e['key']}/")
         urls.append(f"{SITE_ORIGIN}/{e['key']}/catalog.html")
@@ -379,11 +416,12 @@ def render_files(key, unified=False, hub_entry=None):
         data_hosts = []
     values['siteConfigJson'] = json.dumps(app_cfg, ensure_ascii=False)
     values.update(seo_values(key, cfg, hub_entry))
-    # 「このサイトについて」モーダルはマップ／カタログ／プレビュー共通の断片
-    # （common/about.template.html）。カタログ・プレビューでも遷移せずその場で開く
-    # （伊藤さん指摘 2026-12-17「クリックするとデータマップが開くのはどういう仕様?」）。
+    # 「このサイトについて」: 統合版は別ページ（トップ階層の about.html）への
+    # リンクにし、モーダルは埋め込まない（伊藤さん指示 2026-12-18）。
+    # 個別版（姫路・大分等）は従来どおり共通断片のモーダルをその場で開く。
     # 断片内の変数（aboutLead等）は site.json の文字列値で置換される
-    values['aboutModal'] = fill(
+    values['aboutHref'] = '../about.html' if unified else '#about'
+    values['aboutModal'] = '' if unified else fill(
         open(os.path.join(BASE, 'common', 'about.template.html'), encoding='utf-8').read(),
         values)
 
@@ -471,6 +509,7 @@ def build_hub():
     files['index.html'] = fill(
         open(os.path.join(BASE, 'site-hub', 'index.html'), encoding='utf-8').read(),
         hub_seo_values(entries)).encode('utf-8')
+    files.update(hub_doc_pages(entries))
     sitemap, robots = sitemap_and_robots(entries)
     files['sitemap.xml'] = sitemap.encode('utf-8')
     files['robots.txt'] = robots.encode('utf-8')
@@ -511,6 +550,8 @@ def build_unified():
     put('index.html', fill(
         open(os.path.join(BASE, 'site-hub', 'index.html'), encoding='utf-8').read(),
         hub_seo_values(entries)))
+    for name, content in hub_doc_pages(entries).items():
+        put(name, content)
     sitemap, robots = sitemap_and_robots(entries)
     put('sitemap.xml', sitemap)
     put('robots.txt', robots)

@@ -9916,6 +9916,66 @@ const SITES = [
     summary: '地図データなし（カタログのみ）',
     catalog: '八峰町オープンデータカタログ',
     catalogUrl: 'https://all-mina-ckan.ayanami-service.jp/dataset/?organization=happo'
+  },
+  {
+    name: '岡谷市',
+    key: 'okaya',
+    code: '202045',
+    pref: '長野県',
+    url: 'https://okaya-open-data-map.pages.dev',
+    datasets: 6,
+    catalogTotal: 6,
+    summary: 'GeoJSONの地図データ',
+    catalog: '岡谷市GISオープンデータサイト',
+    catalogUrl: 'https://data-okaya-city.opendata.arcgis.com/'
+  },
+  {
+    name: '佐渡市',
+    key: 'sado',
+    code: '152242',
+    pref: '新潟県',
+    url: 'https://sado-open-data-map.pages.dev',
+    datasets: 32,
+    catalogTotal: 35,
+    summary: 'GeoJSONの地図データ',
+    catalog: '佐渡市オープンデータ（G空間情報）',
+    catalogUrl: 'https://opendata-sado-city.hub.arcgis.com/'
+  },
+  {
+    name: '双葉町',
+    key: 'futaba',
+    code: '075469',
+    pref: '福島県',
+    url: 'https://futaba-open-data-map.pages.dev',
+    datasets: 21,
+    catalogTotal: 22,
+    summary: 'GeoJSONの地図データ',
+    catalog: '双葉町オープンデータカタログ',
+    catalogUrl: 'https://opendata-futaba-publicmap.hub.arcgis.com/'
+  },
+  {
+    name: '弥彦村',
+    key: 'yahiko',
+    code: '153427',
+    pref: '新潟県',
+    url: 'https://yahiko-open-data-map.pages.dev',
+    datasets: 13,
+    catalogTotal: 13,
+    summary: 'GeoJSONの地図データ',
+    catalog: '弥彦村オープンデータカタログ',
+    catalogUrl: 'https://opendata-yahiko-publicmap.hub.arcgis.com/'
+  },
+  {
+    name: '柏崎市',
+    key: 'kashiwazaki',
+    code: '152056',
+    pref: '新潟県',
+    url: 'https://kashiwazaki-open-data-map.pages.dev',
+    datasets: 53,
+    catalogTotal: 55,
+    summary: 'GeoJSONの地図データ',
+    catalog: '柏崎市オープンデータカタログ',
+    catalogUrl: 'https://open-data-kashiwazaki.opendata.arcgis.com/'
   }
 ];
 
@@ -10162,20 +10222,5 @@ function initFilter() {
 initFilter();
 render(SORTED_SITES);
 
-// 「このサイトについて」：右下の小さいリンクからモーダルを開く
-(function () {
-  var modal = document.getElementById('aboutModal');
-  var btn = document.getElementById('aboutBtn');
-  var close = document.getElementById('aboutClose');
-  if (!modal || !btn) return;
-  function open(e) { if (e) e.preventDefault(); modal.hidden = false; if (close) close.focus(); }
-  function shut() { modal.hidden = true; btn.focus(); }
-  btn.addEventListener('click', open);
-  document.querySelectorAll('a[href="#about"]').forEach(function (a) {
-    if (a !== btn) a.addEventListener('click', open);
-  });
-  if (close) close.addEventListener('click', shut);
-  modal.addEventListener('click', function (e) { if (e.target === modal) shut(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) shut(); });
-  if (location.hash === '#about') open();
-})();
+// 「このサイトについて」は別ページ（about.html）。旧URLの #about は誘導する
+if (location.hash === '#about') location.replace('about.html');
