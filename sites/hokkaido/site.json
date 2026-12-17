@@ -1,0 +1,56 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。北海道が公開しているオープンデータを北海道オープンデータプラットフォームからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogDatasetUrl": "https://ckan.hoda.jp/dataset/",
+  "center": [
+   43.0621,
+   141.3544
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": [
+   "hokkaido"
+  ],
+  "orgName": "北海道",
+  "useProxy": true,
+  "zoom": 6
+ },
+ "catalogName": "北海道オープンデータプラットフォーム",
+ "catalogUrl": "https://pf.hoda.jp/",
+ "dataSourceNote": "データは<a href=\"https://pf.hoda.jp/\" target=\"_blank\" rel=\"noopener\">北海道オープンデータプラットフォーム</a>で公開されている北海道のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "北海道",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "北海道オープンデータプラットフォーム（ckan.hoda.jp、全461件）で北海道組織の23件。地図登録は山地災害危険地区GeoJSON3リソースと地域メッシュ2次GeoJSON1件（緯度経度実測）。北海道の地図FGBはWebメルカトル、道路中心線FGBと3次/4次メッシュGeoJSONは大容量のため地図登録見送り。ライセンスはCC BY中心（一部CC0等、各データセットの表示に従う）。",
+ "readmeIntro": "北海道オープンデータプラットフォームで公開されている北海道のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "北海道オープンデータプラットフォームはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "北海道オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、北海道とは関係がありません。",
+ "unofficialNote": "北海道および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "ckan.hoda.jp",
+  "dataHost": "ckan.hoda.jp",
+  "dataHosts": [
+   "ckan.hoda.jp",
+   "www.harp.lg.jp"
+  ],
+  "userAgent": "hokkaido-open-data-map"
+ },
+ "zipPath": "hokkaido-open-data-map.zip"
+}

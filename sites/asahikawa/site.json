@@ -1,0 +1,55 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。旭川市が公開しているオープンデータを北海道オープンデータプラットフォームからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogDatasetUrl": "https://ckan.hoda.jp/dataset/",
+  "center": [
+   43.7714,
+   142.3653
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": [
+   "asahikawa"
+  ],
+  "orgName": "旭川市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "北海道オープンデータプラットフォーム",
+ "catalogUrl": "https://pf.hoda.jp/",
+ "dataSourceNote": "データは<a href=\"https://pf.hoda.jp/\" target=\"_blank\" rel=\"noopener\">北海道オープンデータプラットフォーム</a>で公開されている旭川市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "旭川市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "北海道オープンデータプラットフォーム（ckan.hoda.jp、全461件）で旭川市組織の1件。地図形式のリソースはないため地図一覧は空でカタログのみ。ライセンスはCC BY中心（一部CC0等、各データセットの表示に従う）。",
+ "readmeIntro": "北海道オープンデータプラットフォームで公開されている旭川市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "北海道オープンデータプラットフォームはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "旭川市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、旭川市とは関係がありません。",
+ "unofficialNote": "旭川市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "ckan.hoda.jp",
+  "dataHost": "ckan.hoda.jp",
+  "dataHosts": [
+   "ckan.hoda.jp"
+  ],
+  "userAgent": "asahikawa-open-data-map"
+ },
+ "zipPath": "asahikawa-open-data-map.zip"
+}
