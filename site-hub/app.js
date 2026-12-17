@@ -7756,6 +7756,138 @@ const SITES = [
     summary: '地図データなし（カタログのみ）',
     catalog: 'おかやまオープンデータカタログ',
     catalogUrl: 'https://okayama-opendata.jp/'
+  },
+  {
+    name: '島根県',
+    key: 'shimaneken',
+    code: '320005',
+    pref: '島根県',
+    url: 'https://shimaneken-open-data-map.pages.dev',
+    datasets: 2,
+    catalogTotal: 216,
+    summary: '地図データ2件（SHP）',
+    catalog: '島根県オープンデータポータル',
+    catalogUrl: 'https://shimane-opendata.jp/'
+  },
+  {
+    name: '松江市',
+    key: 'matsue',
+    code: '322016',
+    pref: '島根県',
+    url: 'https://matsue-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 9,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '島根県オープンデータポータル',
+    catalogUrl: 'https://shimane-opendata.jp/'
+  },
+  {
+    name: '大田市',
+    key: 'ohda',
+    code: '322059',
+    pref: '島根県',
+    url: 'https://ohda-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 46,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '島根県オープンデータポータル',
+    catalogUrl: 'https://shimane-opendata.jp/'
+  },
+  {
+    name: '安来市',
+    key: 'yasugi',
+    code: '322067',
+    pref: '島根県',
+    url: 'https://yasugi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 99,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '島根県オープンデータポータル',
+    catalogUrl: 'https://shimane-opendata.jp/'
+  },
+  {
+    name: '江津市',
+    key: 'gotsu',
+    code: '322075',
+    pref: '島根県',
+    url: 'https://gotsu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '島根県オープンデータポータル',
+    catalogUrl: 'https://shimane-opendata.jp/'
+  },
+  {
+    name: '雲南市',
+    key: 'unnan',
+    code: '322091',
+    pref: '島根県',
+    url: 'https://unnan-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 41,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '島根県オープンデータポータル',
+    catalogUrl: 'https://shimane-opendata.jp/'
+  },
+  {
+    name: '奥出雲町',
+    key: 'okuizumo',
+    code: '323438',
+    pref: '島根県',
+    url: 'https://okuizumo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '島根県オープンデータポータル',
+    catalogUrl: 'https://shimane-opendata.jp/'
+  },
+  {
+    name: '津和野町',
+    key: 'tsuwano',
+    code: '325015',
+    pref: '島根県',
+    url: 'https://tsuwano-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '島根県オープンデータポータル',
+    catalogUrl: 'https://shimane-opendata.jp/'
+  },
+  {
+    name: '西ノ島町',
+    key: 'nishinoshima',
+    code: '325261',
+    pref: '島根県',
+    url: 'https://nishinoshima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '島根県オープンデータポータル',
+    catalogUrl: 'https://shimane-opendata.jp/'
+  },
+  {
+    name: '知夫村',
+    key: 'chibu',
+    code: '325279',
+    pref: '島根県',
+    url: 'https://chibu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '島根県オープンデータポータル',
+    catalogUrl: 'https://shimane-opendata.jp/'
+  },
+  {
+    name: '隠岐の島町',
+    key: 'okinoshima',
+    code: '325287',
+    pref: '島根県',
+    url: 'https://okinoshima-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '島根県オープンデータポータル',
+    catalogUrl: 'https://shimane-opendata.jp/'
   }
 ];
 

@@ -1,0 +1,54 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。大田市が公開しているオープンデータを島根県オープンデータポータルからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogDatasetUrl": "https://shimane-opendata.jp/datasets/",
+  "center": [
+   35.1922,
+   132.4997
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": 14,
+  "orgName": "大田市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "島根県オープンデータポータル",
+ "catalogUrl": "https://shimane-opendata.jp/",
+ "dataSourceNote": "データは<a href=\"https://shimane-opendata.jp/\" target=\"_blank\" rel=\"noopener\">島根県オープンデータポータル</a>で公開されている大田市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "大田市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "地図レイヤ登録対象（GeoJSON/FGB/SHP等で緯度経度確認済みのもの）はないため、地図一覧は空でカタログページのみ全46件を閲覧・ダウンロードできる。ライセンスはリソース単位（CC BY等、各データセットの表示に従う）。",
+ "readmeIntro": "島根県オープンデータポータルで公開されている大田市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "島根県オープンデータポータルはCORSが開いていないため、カタログAPI（ckan_api）とデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "大田市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、大田市とは関係がありません。",
+ "unofficialNote": "大田市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "shimane-opendata.jp",
+  "apiPath": "ckan_api",
+  "dataHost": "shimane-opendata.jp",
+  "dataHosts": [
+   "shimane-opendata.jp"
+  ],
+  "userAgent": "ohda-open-data-map"
+ },
+ "zipPath": "ohda-open-data-map.zip"
+}
