@@ -865,8 +865,10 @@ function datasetCard(ds) {
     : '';
   const freq = frequencyOf(ds) ? '更新頻度：' + esc(frequencyOf(ds)) : '';
   const detailMeta = [lic, freq].filter(Boolean).join('｜');
-  const official = CATALOG_DATASET_URL && ds.name
-    ? `<p class="ds-official"><a href="${esc(CATALOG_DATASET_URL + encodeURIComponent(ds.name))}" target="_blank" rel="noopener">公式カタログで詳細を見る</a></p>`
+  const officialUrl = safeUrl(ds.official_url) ||
+    (CATALOG_DATASET_URL && ds.name ? CATALOG_DATASET_URL + encodeURIComponent(ds.name) : '');
+  const official = officialUrl
+    ? `<p class="ds-official"><a href="${esc(officialUrl)}" target="_blank" rel="noopener">公式カタログで詳細を見る</a></p>`
     : '';
   const card = document.createElement('article');
   card.className = 'catalog-card';
@@ -1272,6 +1274,27 @@ const LICENSE_LABELS = {
   'other-pd': 'Public Domain', 'other-closed': 'その他（非オープンライセンス）',
 };
 function normalizeDataset(ds) {
+  /* シラサギ系カタログ（静岡県オープンデータ等、/api/package_search）互換:
+     titleが無くnameが名称、組織はgroups、ライセンスはリソース単位 */
+  if (!ds.title && ds.name && Array.isArray(ds.groups)) {
+    ds.title = ds.name;
+    ds.name = String(ds.uuid || ds.id || '');
+    ds.notes = ds.text || '';
+    ds.metadata_modified = ds.updated || '';
+    ds.metadata_created = ds.created || '';
+    ds.official_url = ds.url || '';
+    const g = ds.groups[0] || {};
+    ds.organization = { id: g.name || '', name: g.name || '', title: g.name || '' };
+    for (const r of ds.resources || []) {
+      r.last_modified = r.updated || r.last_modified || '';
+      if (!r.description && r.text) r.description = r.text;
+      if (r.download_url) r.url = r.download_url;
+      if (r.license && r.license.uid) r.resource_license_id = r.license.uid;
+    }
+    const licNames = [...new Set((ds.resources || [])
+      .map((r) => r.license && r.license.name).filter(Boolean))];
+    if (licNames.length) ds.license_title = licNames.join(' / ');
+  }
   if (ds.name != null) ds.name = String(ds.name);
   if (!ds.license_title) {
     const ids = [...new Set((ds.resources || [])

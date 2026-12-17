@@ -1,0 +1,57 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。神戸市が公開しているオープンデータを神戸市のオープンデータからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogDatasetUrl": "https://catalog.city.kobe.lg.jp/dataset/",
+  "center": [
+   34.6894,
+   135.1958
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "神戸市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "神戸市のオープンデータ",
+ "catalogUrl": "https://data.city.kobe.lg.jp/",
+ "dataSourceNote": "データは<a href=\"https://data.city.kobe.lg.jp/\" target=\"_blank\" rel=\"noopener\">神戸市のオープンデータ</a>で公開されている神戸市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "神戸市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "全101件。SHAPE30件の多くは平面直角座標のため、緯度経度bbox確認済みの災害デジタルアーカイブ専門家(室崎さん)の記録1件（2リソース）のみ地図登録。カタログページでは全件を閲覧・ダウンロードできる。ライセンスはCC BY中心（一部未指定等、各データセットの表示に従う）。",
+ "readmeIntro": "神戸市のオープンデータで公開されている神戸市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "神戸市のオープンデータはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "神戸市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、神戸市とは関係がありません。",
+ "unofficialNote": "神戸市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "catalog.city.kobe.lg.jp",
+  "dataHost": "www.city.kobe.lg.jp",
+  "dataHosts": [
+   "www.city.kobe.lg.jp",
+   "catalog.city.kobe.lg.jp",
+   "www2.wagmap.jp",
+   "www.geospatial.jp",
+   "www.photoport-kobe.jp",
+   "kobe-taikikanshi.jp"
+  ],
+  "userAgent": "kobe-open-data-map"
+ },
+ "zipPath": "kobe-open-data-map.zip"
+}

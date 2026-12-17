@@ -1,0 +1,54 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。森町が公開しているオープンデータを静岡県オープンデータからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 100,
+  "catalogDatasetUrl": "",
+  "center": [
+   34.8356,
+   137.9271
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": "静岡県/森町",
+  "orgName": "森町",
+  "useProxy": true,
+  "zoom": 12
+ },
+ "catalogName": "静岡県オープンデータ",
+ "catalogUrl": "https://opendata.pref.shizuoka.jp/",
+ "dataSourceNote": "データは<a href=\"https://opendata.pref.shizuoka.jp/\" target=\"_blank\" rel=\"noopener\">静岡県オープンデータ</a>で公開されている森町のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "森町",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "静岡県オープンデータ（シラサギ系カタログ、全663件）で組織「静岡県/森町」の全2件。GeoJSON/SHP/KML等の地図形式はないため、地図一覧は空でカタログページのみ全件を閲覧・ダウンロードできる。ライセンスはリソース単位（CC BY中心、各データセットの表示に従う）。",
+ "readmeIntro": "静岡県オープンデータで公開されている森町のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "静岡県オープンデータはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "森町オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、森町とは関係がありません。",
+ "unofficialNote": "森町および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "opendata.pref.shizuoka.jp",
+  "apiPath": "api",
+  "dataHost": "opendata.pref.shizuoka.jp",
+  "dataHosts": [
+   "opendata.pref.shizuoka.jp"
+  ],
+  "userAgent": "morishizuoka-open-data-map"
+ },
+ "zipPath": "morishizuoka-open-data-map.zip"
+}

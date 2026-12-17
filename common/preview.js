@@ -130,8 +130,8 @@ const KIND_LABELS = {
 function metaTableHtml() {
   const rows = [];
   const add = (label, html) => { if (html) rows.push([label, html]); };
-  const officialUrl = meta.dsname && SITE.catalogDatasetUrl
-    ? SITE.catalogDatasetUrl + encodeURIComponent(meta.dsname) : '';
+  const officialUrl = meta.officialUrl || (meta.dsname && SITE.catalogDatasetUrl
+    ? SITE.catalogDatasetUrl + encodeURIComponent(meta.dsname) : '');
   add('データセット名', meta.dataset
     ? (officialUrl
       ? `<a href="${esc(officialUrl)}" target="_blank" rel="noopener">${esc(meta.dataset)}</a>`
@@ -185,6 +185,20 @@ async function fetchDatasetMeta() {
     if (!resp.ok) return;
     const ds = (await resp.json()).result;
     if (!ds) return;
+    /* シラサギ系（静岡県等）互換: title無し・nameが名称・textが説明 */
+    if (!ds.title && ds.name && Array.isArray(ds.groups)) {
+      ds.title = ds.name; ds.notes = ds.text || '';
+      ds.metadata_modified = ds.updated || '';
+      meta.officialUrl = safeUrl(ds.url) || meta.officialUrl;
+      const licNames = [...new Set((ds.resources || [])
+        .map((r) => r.license && r.license.name).filter(Boolean))];
+      if (licNames.length) ds.license_title = licNames.join(' / ');
+      for (const r of ds.resources || []) {
+        r.last_modified = r.updated || r.last_modified || '';
+        if (!r.description && r.text) r.description = r.text;
+        if (r.download_url) r.url = r.download_url;
+      }
+    }
     meta.dataset = ds.title || meta.dataset;
     meta.desc = ds.notes || meta.desc;
     meta.license = ds.license_title || meta.license;
