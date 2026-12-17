@@ -1,0 +1,54 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。八峰町が公開しているオープンデータを八峰町オープンデータカタログからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogAllFq": "organization:happo",
+  "catalogDatasetUrl": "https://all-mina-ckan.ayanami-service.jp/dataset/",
+  "catalogFq": "organization:happo",
+  "center": [
+   40.3186,
+   140.0386
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "八峰町",
+  "useProxy": true,
+  "zoom": 12
+ },
+ "catalogName": "八峰町オープンデータカタログ",
+ "catalogUrl": "https://all-mina-ckan.ayanami-service.jp/dataset/?organization=happo",
+ "dataSourceNote": "データは<a href=\"https://all-mina-ckan.ayanami-service.jp/dataset/?organization=happo\" target=\"_blank\" rel=\"noopener\">八峰町オープンデータカタログ</a>で公開されている八峰町のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "八峰町",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "八峰町オープンデータカタログ（all-mina-ckan.ayanami-service.jp、CKAN、全1件）。地図形式のリソースはないため地図一覧は空でカタログのみ。ライセンスはCC BY 4.0。",
+ "readmeIntro": "八峰町オープンデータカタログで公開されている八峰町のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "八峰町オープンデータカタログはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "八峰町オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、八峰町とは関係がありません。",
+ "unofficialNote": "八峰町および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "all-mina-ckan.ayanami-service.jp",
+  "dataHost": "all-mina-ckan.ayanami-service.jp",
+  "dataHosts": [
+   "all-mina-ckan.ayanami-service.jp"
+  ],
+  "userAgent": "happo-open-data-map"
+ },
+ "zipPath": "happo-open-data-map.zip"
+}

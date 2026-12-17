@@ -110,7 +110,8 @@ SITES = ['himeji', 'oita', 'minato', 'manazuru', 'chino', 'takamatsu', 'wakayama
          'hokkaido', 'asahikawa', 'muroran', 'ashibetsu', 'mikasa', 'noboribetsu', 'matsumae', 'morihokkaido', 'yakumo', 'iwanai', 'minamifurano', 'horokanai', 'mashike', 'esashi', 'rebun', 'rishirifuji', 'shari', 'samani', 'memuro', 'niigatashi',
          'iwateken', 'morioka', 'miyakoshi', 'tono', 'kamaishi', 'ninohe', 'hachimantai', 'oshu', 'takizawa', 'yahaba', 'sumita', 'otsuchi', 'hirono', 'ichinohe',
          'fukuiken', 'fukuishi', 'tsuruga', 'obama', 'onofukui', 'katsuyama', 'sabae', 'awara', 'echizenshi', 'sakaifukui', 'eiheiji', 'ikedafukui', 'minamiechizen', 'echizencho', 'mihamafukui', 'takahama', 'ohi', 'wakasa', 'kamakura', 'toyohashi', 'anjo', 'owariasahi', 'nagakute', 'toyoyama', 'myoko', 'narashi', 'daisen',
-         'yamanashiken', 'kofu', 'hokuto', 'nanbuyamanashi', 'ohtawara', 'nasushiobara', 'nasu', 'nakagawatochigi', 'utsunomiya', 'aizuwakamatsu']
+         'yamanashiken', 'kofu', 'hokuto', 'nanbuyamanashi', 'ohtawara', 'nasushiobara', 'nasu', 'nakagawatochigi', 'utsunomiya', 'aizuwakamatsu',
+         'shinshiro', 'gamagori', 'tahara', 'toyokawa', 'toei', 'toyone', 'shitara', 'happo']
 
 GA_TAG = """
 <!-- Google tag (gtag.js) -->
@@ -540,6 +541,8 @@ def build_unified():
             worker_sites[key]['apiSuffix'] = w['apiSuffix']
         if w.get('apiScheme'):
             worker_sites[key]['apiScheme'] = w['apiScheme']
+        if w.get('apiFile'):
+            worker_sites[key]['apiFile'] = w['apiFile']
 
     # 単一ワーカー（パス先頭キーで自治体判別）
     tmpl = open(os.path.join(BASE, 'common', 'worker-unified.template.js'), encoding='utf-8').read()

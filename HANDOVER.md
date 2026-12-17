@@ -1,6 +1,6 @@
 # まちジオポータル／オープンデータマップ 引き継ぎ
 
-最終更新：2026-12-17 22:25 JST
+最終更新：2026-12-18 00:10 JST
 
 **このファイルは常に最新版を保つこと。** サイトの保守・修正・公開・自治体追加などの作業をしたら、作業の最後に必ずこの HANDOVER.md を更新すること（最終更新日時、公開状況、変更点、未決事項）。別のAIが文脈ゼロでこのファイルだけ読んで作業を続けられる状態を維持する。
 
@@ -15,7 +15,7 @@
 
 | サイト | URL | Pagesプロジェクト | 公開状況 |
 |---|---|---|---|
-| まちジオポータル（hub／統合版） | https://open-data-map-hub.pages.dev | open-data-map-hub | 公開中。統合版818自治体（2026-12-17 22:23第18バッチ公開、デプロイ2020616d）。自治体は `/<key>/`（マップ）・`/<key>/catalog.html`・`/<key>/preview.html`、共通CSS/JSは `/assets/` に集約。トップは地方＞都道府県＞自治体階層。毎時自治体追加継続中（詳細は末尾指示ログと work-nonbodik/PROGRESS.md） |
+| まちジオポータル（hub／統合版） | https://open-data-map-hub.pages.dev | open-data-map-hub | 公開中。統合版826自治体（2026-12-17 23:55第19バッチ公開、デプロイ2f614bd3）。自治体は `/<key>/`（マップ）・`/<key>/catalog.html`・`/<key>/preview.html`、共通CSS/JSは `/assets/` に集約。トップは地方＞都道府県＞自治体階層。毎時自治体追加継続中（詳細は末尾指示ログと work-nonbodik/PROGRESS.md） |
 | 大分県 | https://oita-open-data-map.pages.dev | oita-open-data-map | 公開中 |
 | 港区 | https://minato-open-data-map.pages.dev | minato-open-data-map | 公開中 |
 | 真鶴町 | https://manazuru-open-data-map.pages.dev | manazuru-open-data-map | 公開中 |
@@ -48,7 +48,7 @@
 | 姫路市 | https://himeji-open-data-map.pages.dev | himeji-open-data-map | 公開中。**hubには載せない**（伊藤さん指示）。共通化版は生成済みだが未再公開。公開版は伊藤さんがGoogle Driveに置いたZIP_8由来で、GPL-3.0 LICENSE・連絡先・「このサイトについて」文面入り。ダッシュボード https://himeji-open-data-map.pages.dev/himeji-dashboard.html あり |
 | 相生市 | （未公開） | （未作成） | 公開準備版ZIPあり（`~/workspace/proactivity/aioi-open-data-map-pages.zip`、姫路版UI反映、実ブラウザ未確認、スマホ圧縮未適用）。2026-12-15朝に伊藤さんが「公開はあとで」と判断。**伊藤さんが言い出すまで公開しない・蒸し返さない。hubにも載せない** |
 
-正規導線は統合版（818自治体、姫路・相生を除く）。下表の個別プロジェクト行は旧状態の記録で、竹田〜香美の10件は個別プロジェクト作成済み、それ以外は統合版配下のみで公開中（新規自治体に個別プロジェクトは作らない）。大分県個別版は元の版を残す指示で触らない。姫路・相生は統合版に含めない。
+正規導線は統合版（826自治体、姫路・相生を除く）。下表の個別プロジェクト行は旧状態の記録で、竹田〜香美の10件は個別プロジェクト作成済み、それ以外は統合版配下のみで公開中（新規自治体に個別プロジェクトは作らない）。大分県個別版は元の版を残す指示で触らない。姫路・相生は統合版に含めない。
 
 各マップサイトには地図ページ（index.html）とカタログページ（catalog.html、全データセット一覧）がある。hubのカードには「マップを開く」「カタログを開く」の2ボタンがあり、カタログは各サイトの catalog.html へつながる（外部の公式カタログではない）。
 
@@ -537,3 +537,7 @@ BODIK系の公式カタログ組織ページ（全件一覧）は `https://data.
 - 2026-12-17 23:49 Google Search Console登録完了。GAタグで所有権自動確認済み。sitemap送信は未実施（次に実施）。
 - 2026-12-17 23:51 sitemap.xmlをSearch Consoleへ送信済み。直後は「取得できませんでした」表示（処理待ちの可能性）。数日後にステータス確認。
 - 2026-12-18 00:05 まちジオポータルAPI公開（伊藤さん「APIから作って」）: https://machi-geo-portal-api.chaton-rw.workers.dev/ 。Cloudflare Workers（machi-geo-portal-api）＋KV索引（machi-geo-portal-api-index）。D1は現行APIトークンに権限が無く401のためKVで代替（Workers/KVは同トークンで作成・公開できた）。自治体一覧・横断検索（キーワード/形式/分野/自治体/都道府県/シリーズ/地図データのみ）・分野一覧・シリーズ一覧・CKAN互換package_search/package_show/organization_list/organization_show/group_listを提供。階層（分野→シリーズ→データセット）はcommon/catalog.jsの判定ロジックを抽出して索引時に付与し、サイト表示とずれない。初回索引: 826自治体・48,784データセット・470,098リソース・3,135シリーズ（収集中に毎時追加で818→826に増えた分も取り込み、東三河DCAT data.json 7自治体含む全自治体索引成功）。データ本体は複製せずリソースURLは公開先そのまま。大きい自治体シャード（東京都・島根県）はKV値上限25MBのためidハッシュ分割。索引更新は毎日03:40頃のcron（machi-geo-portal-api-index-daily、goal-5所有）で collect.mjs→deploy.py index（変更分のみKV投入）→実URL検証。詳細は api/README.md。残課題: QGIS CKAN-Browser実機確認、専用QGISプラグイン（HTTP参照/ダウンロード）、APIドキュメントのポータル内掲載、D1移行要否（トークン権限追加が必要）。
+
+
+- 第19バッチ（2026-12-17 23:05-12-18 00:10、毎時追加10回目）: デジタル庁一覧2026-06-30版と既収録818自治体を突合（未収録876団体）し掲載サイト658ホストをCKAN/シラサギ/dataeye経路で走査。新規APIは東三河オープンデータ（DKAN/DCAT data.json全273件）と八峰町（all-mina CKAN全1件）のみ。共通にDCAT互換正規化（app/catalog/preview）とworker apiFile対応を追加し、新城市73・蒲郡市38・田原市25・豊川市13・東栄町2・豊根村2・設楽町2・八峰町1の計8自治体（全てカタログのみ）を追加し統合826自治体。ZIP 13,482,547バイト・4,148ファイル。test-hub-group 26合格・test-unified 50合格・test-catalog-filter 31/4（既存分）。API経由で公開済み（デプロイ2f614bd3、トップ全826件・地方8グループ、新城市カタログ実画面ファイル209件、八峰町カタログ・プロキシ応答確認済み）。未公開だったスマホUI修正（レイヤチップ非表示・属性パネル左下小型化等）も本デプロイに含まれるがスマホ幅の実画面目視確認は未完了。詳細はwork-nonbodik/PROGRESS.md。
+- 2026-12-18 00:11 伊藤さん: 「このサイトについて」を別ページに分け、その中にAPI仕様へのリンクを追加。API仕様は別ページ。よくある質問は不要。

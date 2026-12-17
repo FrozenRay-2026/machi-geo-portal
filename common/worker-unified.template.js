@@ -46,7 +46,10 @@ export default {
       if (!site) return new Response('Not Found', { status: 404 });
       if (request.method !== 'GET') return new Response('Method Not Allowed', { status: 405 });
       if (m[3]) {
-        const target = `${site.apiScheme || 'https'}://${site.apiHost}/${site.apiPath || 'api/3/action'}/${m[3]}${site.apiSuffix || ''}${url.search}`;
+        /* apiFile指定時（DCAT data.json等）はactionによらずそのファイルを返す */
+        const target = site.apiFile
+          ? `${site.apiScheme || 'https'}://${site.apiHost}/${site.apiFile}`
+          : `${site.apiScheme || 'https'}://${site.apiHost}/${site.apiPath || 'api/3/action'}/${m[3]}${site.apiSuffix || ''}${url.search}`;
         return relay(site, target);
       }
       const raw = url.searchParams.get('url');

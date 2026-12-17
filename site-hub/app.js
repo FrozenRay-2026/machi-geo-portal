@@ -9820,6 +9820,102 @@ const SITES = [
     summary: '地図データなし（カタログのみ）',
     catalog: 'DATA for CITIZEN（会津若松市）',
     catalogUrl: 'https://data.data4citizen.jp/'
+  },
+  {
+    name: '新城市',
+    key: 'shinshiro',
+    code: '232211',
+    pref: '愛知県',
+    url: 'https://shinshiro-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 73,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東三河オープンデータ',
+    catalogUrl: 'https://opendata-east-mikawa.jp/'
+  },
+  {
+    name: '蒲郡市',
+    key: 'gamagori',
+    code: '232149',
+    pref: '愛知県',
+    url: 'https://gamagori-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 38,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東三河オープンデータ',
+    catalogUrl: 'https://opendata-east-mikawa.jp/'
+  },
+  {
+    name: '田原市',
+    key: 'tahara',
+    code: '232319',
+    pref: '愛知県',
+    url: 'https://tahara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 25,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東三河オープンデータ',
+    catalogUrl: 'https://opendata-east-mikawa.jp/'
+  },
+  {
+    name: '豊川市',
+    key: 'toyokawa',
+    code: '232076',
+    pref: '愛知県',
+    url: 'https://toyokawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 13,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東三河オープンデータ',
+    catalogUrl: 'https://opendata-east-mikawa.jp/'
+  },
+  {
+    name: '東栄町',
+    key: 'toei',
+    code: '235628',
+    pref: '愛知県',
+    url: 'https://toei-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東三河オープンデータ',
+    catalogUrl: 'https://opendata-east-mikawa.jp/'
+  },
+  {
+    name: '豊根村',
+    key: 'toyone',
+    code: '235636',
+    pref: '愛知県',
+    url: 'https://toyone-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東三河オープンデータ',
+    catalogUrl: 'https://opendata-east-mikawa.jp/'
+  },
+  {
+    name: '設楽町',
+    key: 'shitara',
+    code: '235610',
+    pref: '愛知県',
+    url: 'https://shitara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東三河オープンデータ',
+    catalogUrl: 'https://opendata-east-mikawa.jp/'
+  },
+  {
+    name: '八峰町',
+    key: 'happo',
+    code: '053490',
+    pref: '秋田県',
+    url: 'https://happo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 1,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '八峰町オープンデータカタログ',
+    catalogUrl: 'https://all-mina-ckan.ayanami-service.jp/dataset/?organization=happo'
   }
 ];
 

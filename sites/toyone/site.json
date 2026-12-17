@@ -1,0 +1,54 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。豊根村が公開しているオープンデータを東三河オープンデータからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogDatasetUrl": "",
+  "center": [
+   35.1465,
+   137.7199
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": "豊根村",
+  "orgName": "豊根村",
+  "useProxy": true,
+  "zoom": 12
+ },
+ "catalogName": "東三河オープンデータ",
+ "catalogUrl": "https://opendata-east-mikawa.jp/",
+ "dataSourceNote": "データは<a href=\"https://opendata-east-mikawa.jp/\" target=\"_blank\" rel=\"noopener\">東三河オープンデータ</a>で公開されている豊根村のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "豊根村",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "東三河オープンデータ（opendata-east-mikawa.jp、DKAN、全273件）のうち豊根村の2件。カタログはDCAT（data.json）をリアルタイム参照する。地図形式のリソースはないため地図一覧は空でカタログのみ。ライセンスはCC BY 4.0中心（一部CC BY-NC等、各データセットの表示に従う）。",
+ "readmeIntro": "東三河オープンデータで公開されている豊根村のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "東三河オープンデータはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "豊根村オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、豊根村とは関係がありません。",
+ "unofficialNote": "豊根村および関係機関の公式サイトではありません",
+ "worker": {
+  "apiFile": "data.json",
+  "apiHost": "opendata-east-mikawa.jp",
+  "dataHost": "opendata-east-mikawa.jp",
+  "dataHosts": [
+   "opendata-east-mikawa.jp"
+  ],
+  "userAgent": "toyone-open-data-map"
+ },
+ "zipPath": "toyone-open-data-map.zip"
+}

@@ -185,7 +185,27 @@ async function fetchDatasetMeta() {
     const resp = await fetch(
       SITE.apiBase + 'package_show?id=' + encodeURIComponent(meta.dsname));
     if (!resp.ok) return;
-    const ds = (await resp.json()).result;
+    const json = await resp.json();
+    let ds = json.result;
+    /* DCATカタログ（data.json）互換: 全件からidentifierで探す */
+    if (!ds && Array.isArray(json.dataset)) {
+      const hit = json.dataset.find((x) => String(x.identifier) === meta.dsname);
+      if (hit) {
+        ds = { title: hit.title,
+          notes: String(hit.description || '').replace(/<[^>]+>/g, ''),
+          metadata_modified: hit.modified || '',
+          license_url: hit.license || '',
+          resources: (hit.distribution || []).map((r, i) => ({
+            id: String(hit.identifier) + '-' + i, name: r.title || hit.title || '',
+            description: String(r.description || '').replace(/<[^>]+>/g, ''),
+            format: String(r.format || '').trim(), url: r.downloadURL || r.accessURL || '',
+            size: Number(r.byteSize) || 0, last_modified: r.modified || hit.modified || '' })) };
+        const m = String(hit.license || '').match(/licenses\/([a-z-]+)\/([0-9.]+)/)
+          || String(hit.license || '').match(/publicdomain\/(zero)\/([0-9.]+)/);
+        if (m) ds.license_title = m[1] === 'zero' ? 'CC0 ' + m[2]
+          : 'CC ' + m[1].toUpperCase() + ' ' + m[2];
+      }
+    }
     if (!ds) return;
     /* シラサギ系（静岡県等）互換: title無し・nameが名称・textが説明 */
     if (!ds.title && ds.name && Array.isArray(ds.groups)) {

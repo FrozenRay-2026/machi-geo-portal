@@ -1296,6 +1296,33 @@ function normalizeDataset(ds) {
       .map((r) => r.license && r.license.name).filter(Boolean))];
     if (licNames.length) ds.license_title = licNames.join(' / ');
   }
+  /* DCATカタログ（東三河オープンデータ data.json）互換:
+     publisherが組織、distributionがリソース、licenseはURL */
+  if (Array.isArray(ds.distribution) && ds.publisher) {
+    ds.name = String(ds.identifier || '');
+    ds.notes = String(ds.description || '').replace(/<[^>]+>/g, '');
+    ds.metadata_modified = ds.modified || '';
+    ds.metadata_created = (ds.issued && ds.issued !== '1970-01-01') ? ds.issued : '';
+    const pub = (ds.publisher && ds.publisher.name) || '';
+    ds.organization = { id: pub, name: pub, title: pub, names: [pub] };
+    ds.resources = ds.distribution.map((r, i) => ({
+      id: ds.name + '-' + i,
+      name: r.title || ds.title || '',
+      description: String(r.description || '').replace(/<[^>]+>/g, ''),
+      format: String(r.format || '').trim(),
+      url: r.downloadURL || r.accessURL || '',
+      size: Number(r.byteSize) || 0,
+      last_modified: r.modified || ds.modified || '',
+      created: '',
+    })).filter((r) => r.url);
+    if (ds.license) {
+      ds.license_url = ds.license;
+      const m = String(ds.license).match(/licenses\/([a-z-]+)\/([0-9.]+)/)
+        || String(ds.license).match(/publicdomain\/(zero)\/([0-9.]+)/);
+      ds.license_title = m ? (m[1] === 'zero' ? 'CC0 ' + m[2]
+        : 'CC ' + m[1].toUpperCase() + ' ' + m[2]) : ds.license;
+    }
+  }
   if (ds.name != null) ds.name = String(ds.name);
   if (!ds.license_title) {
     const ids = [...new Set((ds.resources || [])
@@ -1335,9 +1362,11 @@ async function init() {
       const resp = await fetch(`${API_BASE}package_search?rows=${API_PAGE_SIZE}&start=${start}${fq}${q}`);
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       const json = await resp.json();
-      const page = (json.result && json.result.results) || [];
+      const page = Array.isArray(json.dataset) ? json.dataset
+        : ((json.result && json.result.results) || []);
       all.push(...page);
-      const count = (json.result && json.result.count) || all.length;
+      const count = Array.isArray(json.dataset) ? json.dataset.length
+        : ((json.result && json.result.count) || all.length);
       countEl.textContent = `取得中… ${all.length}件` + (count > all.length ? `（全${count}件）` : '');
       if (!page.length || all.length >= count) break;
     }
