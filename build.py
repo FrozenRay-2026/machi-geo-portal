@@ -105,7 +105,8 @@ SITES = ['himeji', 'oita', 'minato', 'manazuru', 'chino', 'takamatsu', 'wakayama
          'shimaneken', 'matsue', 'ohda', 'yasugi', 'gotsu', 'unnan', 'okuizumo', 'tsuwano', 'nishinoshima', 'chibu', 'okinoshima',
          'chibaken', 'chibashi', 'choshi', 'ichikawa', 'tateyama', 'kisarazu', 'matsudo', 'noda', 'mobara', 'narita', 'sakura', 'asahi', 'narashino', 'kashiwa', 'katsuura', 'ichihara', 'nagareyama', 'yachiyo', 'abiko', 'kamogawa', 'kimitsu', 'futtsu', 'yotsukaido', 'sodegaura', 'yachimata', 'inzai', 'shiroi', 'tomisato', 'minamiboso', 'sosa', 'katori', 'sammu', 'isumi', 'oamishirasato', 'sakae', 'tako', 'tonosho', 'shibayama', 'yokoshibahikari', 'chonan', 'otaki', 'kyonan', 'tokyo',
          'shizuokaken', 'numazu', 'mishima', 'fujinomiya', 'shimada', 'fuji', 'iwata', 'yaizu', 'kakegawa', 'fujieda', 'gotemba', 'fukuroi', 'shimoda', 'susono', 'kosai', 'omaezaki', 'kikugawa', 'izunokuni', 'makinohara', 'kawazu', 'matsuzaki', 'nagaizumi', 'kawanehon', 'morishizuoka', 'kanagawaken', 'kobe',
-         'aomoriken', 'kagawaken', 'ehimeken', 'tottoriken', 'tottorishi', 'chizu', 'tokushimaken', 'tokushimashi', 'miyoshitokushima', 'minami']
+         'aomoriken', 'kagawaken', 'ehimeken', 'tottoriken', 'tottorishi', 'chizu', 'tokushimaken', 'tokushimashi', 'miyoshitokushima', 'minami',
+         'sapporo', 'chitose', 'ishikari', 'otaru', 'akitaken', 'kanazawa', 'tsubata', 'hakusan', 'uchinada', 'kahoku', 'nonoichi']
 
 GA_TAG = """
 <!-- Google tag (gtag.js) -->
@@ -531,6 +532,8 @@ def build_unified():
                              'userAgent': w['userAgent']}
         if w.get('apiPath'):
             worker_sites[key]['apiPath'] = w['apiPath']
+        if w.get('apiSuffix'):
+            worker_sites[key]['apiSuffix'] = w['apiSuffix']
 
     # 単一ワーカー（パス先頭キーで自治体判別）
     tmpl = open(os.path.join(BASE, 'common', 'worker-unified.template.js'), encoding='utf-8').read()

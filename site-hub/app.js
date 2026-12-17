@@ -7908,10 +7908,10 @@ const SITES = [
     pref: '千葉県',
     url: 'https://chibashi-open-data-map.pages.dev',
     datasets: 0,
-    catalogTotal: 2,
+    catalogTotal: 2271,
     summary: '地図データなし（カタログのみ）',
-    catalog: '千葉県オープンデータサイト',
-    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+    catalog: '千葉市オープンデータ',
+    catalogUrl: 'https://www.city.chiba.jp/opendata/'
   },
   {
     name: '銚子市',
@@ -8836,6 +8836,138 @@ const SITES = [
     summary: '地図データなし（カタログのみ）',
     catalog: '徳島県オープンデータカタログ',
     catalogUrl: 'https://opendata.pref.tokushima.lg.jp/'
+  },
+  {
+    name: '札幌市',
+    key: 'sapporo',
+    code: '011002',
+    pref: '北海道',
+    url: 'https://sapporo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 232,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '札幌市ICT活用プラットフォーム DATA-SMART CITY SAPPORO',
+    catalogUrl: 'https://ckan.pf-sapporo.jp/'
+  },
+  {
+    name: '千歳市',
+    key: 'chitose',
+    code: '012246',
+    pref: '北海道',
+    url: 'https://chitose-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '札幌市ICT活用プラットフォーム DATA-SMART CITY SAPPORO',
+    catalogUrl: 'https://ckan.pf-sapporo.jp/'
+  },
+  {
+    name: '石狩市',
+    key: 'ishikari',
+    code: '012351',
+    pref: '北海道',
+    url: 'https://ishikari-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 1,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '札幌市ICT活用プラットフォーム DATA-SMART CITY SAPPORO',
+    catalogUrl: 'https://ckan.pf-sapporo.jp/'
+  },
+  {
+    name: '小樽市',
+    key: 'otaru',
+    code: '012033',
+    pref: '北海道',
+    url: 'https://otaru-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 1,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '札幌市ICT活用プラットフォーム DATA-SMART CITY SAPPORO',
+    catalogUrl: 'https://ckan.pf-sapporo.jp/'
+  },
+  {
+    name: '秋田県',
+    key: 'akitaken',
+    code: '050008',
+    pref: '秋田県',
+    url: 'https://akitaken-open-data-map.pages.dev',
+    datasets: 2,
+    catalogTotal: 267,
+    summary: '地図データ2件（GeoJSON）',
+    catalog: '秋田県オープンデータポータルサイト',
+    catalogUrl: 'https://ckan.pref.akita.lg.jp/'
+  },
+  {
+    name: '金沢市',
+    key: 'kanazawa',
+    code: '172014',
+    pref: '石川県',
+    url: 'https://kanazawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 197,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '金沢市オープンデータポータル',
+    catalogUrl: 'https://catalog-data.city.kanazawa.ishikawa.jp/'
+  },
+  {
+    name: '津幡町',
+    key: 'tsubata',
+    code: '173614',
+    pref: '石川県',
+    url: 'https://tsubata-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 42,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '金沢市オープンデータポータル',
+    catalogUrl: 'https://catalog-data.city.kanazawa.ishikawa.jp/'
+  },
+  {
+    name: '白山市',
+    key: 'hakusan',
+    code: '172103',
+    pref: '石川県',
+    url: 'https://hakusan-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 25,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '金沢市オープンデータポータル',
+    catalogUrl: 'https://catalog-data.city.kanazawa.ishikawa.jp/'
+  },
+  {
+    name: '内灘町',
+    key: 'uchinada',
+    code: '173657',
+    pref: '石川県',
+    url: 'https://uchinada-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 14,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '金沢市オープンデータポータル',
+    catalogUrl: 'https://catalog-data.city.kanazawa.ishikawa.jp/'
+  },
+  {
+    name: 'かほく市',
+    key: 'kahoku',
+    code: '172090',
+    pref: '石川県',
+    url: 'https://kahoku-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '金沢市オープンデータポータル',
+    catalogUrl: 'https://catalog-data.city.kanazawa.ishikawa.jp/'
+  },
+  {
+    name: '野々市市',
+    key: 'nonoichi',
+    code: '172120',
+    pref: '石川県',
+    url: 'https://nonoichi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '金沢市オープンデータポータル',
+    catalogUrl: 'https://catalog-data.city.kanazawa.ishikawa.jp/'
   }
 ];
 

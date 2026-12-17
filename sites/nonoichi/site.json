@@ -1,0 +1,56 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。野々市市が公開しているオープンデータを金沢市オープンデータポータルからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogDatasetUrl": "https://catalog-data.city.kanazawa.ishikawa.jp/dataset/",
+  "center": [
+   36.5197,
+   136.6097
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": [
+   "nonoichi"
+  ],
+  "orgName": "野々市市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "金沢市オープンデータポータル",
+ "catalogUrl": "https://catalog-data.city.kanazawa.ishikawa.jp/",
+ "dataSourceNote": "データは<a href=\"https://catalog-data.city.kanazawa.ishikawa.jp/\" target=\"_blank\" rel=\"noopener\">金沢市オープンデータポータル</a>で公開されている野々市市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "野々市市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "金沢市オープンデータポータル（全319件、石川中央都市圏の市町共同カタログ）で野々市市組織の12件。地図形式はKMLのみ（白山市）のため地図一覧は空でカタログのみ。ライセンスCC BY中心。",
+ "readmeIntro": "金沢市オープンデータポータルで公開されている野々市市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "金沢市オープンデータポータルはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "野々市市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、野々市市とは関係がありません。",
+ "unofficialNote": "野々市市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "catalog-data.city.kanazawa.ishikawa.jp",
+  "dataHost": "catalog-data.city.kanazawa.ishikawa.jp",
+  "dataHosts": [
+   "catalog-data.city.kanazawa.ishikawa.jp",
+   "www.geospatial.jp"
+  ],
+  "userAgent": "nonoichi-open-data-map"
+ },
+ "zipPath": "nonoichi-open-data-map.zip"
+}

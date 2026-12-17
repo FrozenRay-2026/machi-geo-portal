@@ -1,0 +1,58 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。札幌市が公開しているオープンデータを札幌市ICT活用プラットフォーム DATA-SMART CITY SAPPOROからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogDatasetUrl": "https://ckan.pf-sapporo.jp/dataset/",
+  "center": [
+   43.0621,
+   141.3544
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": [
+   "org-0100"
+  ],
+  "orgName": "札幌市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "札幌市ICT活用プラットフォーム DATA-SMART CITY SAPPORO",
+ "catalogUrl": "https://ckan.pf-sapporo.jp/",
+ "dataSourceNote": "データは<a href=\"https://ckan.pf-sapporo.jp/\" target=\"_blank\" rel=\"noopener\">札幌市ICT活用プラットフォーム DATA-SMART CITY SAPPORO</a>で公開されている札幌市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "札幌市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "全262件中札幌市組織の232件。SHP3件（認定路線網図・公園緑地）は平面直角12系実測のため地図登録見送り、カタログのみ。ライセンスCC-BY-4.0中心（一部CC-BY-ND等）。",
+ "readmeIntro": "札幌市ICT活用プラットフォーム DATA-SMART CITY SAPPOROで公開されている札幌市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "札幌市ICT活用プラットフォーム DATA-SMART CITY SAPPOROはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "札幌市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、札幌市とは関係がありません。",
+ "unofficialNote": "札幌市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "ckan.pf-sapporo.jp",
+  "dataHost": "ckan.pf-sapporo.jp",
+  "dataHosts": [
+   "ckan.pf-sapporo.jp",
+   "www.city.sapporo.jp",
+   "www.sapporo-market.gr.jp",
+   "kosodate.city.sapporo.jp"
+  ],
+  "userAgent": "sapporo-open-data-map"
+ },
+ "zipPath": "sapporo-open-data-map.zip"
+}

@@ -1,0 +1,66 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。秋田県が公開しているオープンデータを秋田県オープンデータポータルサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogDatasetUrl": "https://ckan.pref.akita.lg.jp/dataset/",
+  "center": [
+   39.72,
+   140.1035
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgId": [
+   "akitamiraisouzoubu",
+   "kankoubunkasupo-tubu",
+   "keisatuhonbu",
+   "kenkouhukusibu",
+   "kensetubu",
+   "kikakusinkoubu",
+   "kyouikutyou",
+   "nourinsuisanbu",
+   "sangyouroudoubu",
+   "seikatukankyoubu",
+   "soumubu",
+   "suitoukyoku"
+  ],
+  "orgName": "秋田県",
+  "useProxy": true,
+  "zoom": 8
+ },
+ "catalogName": "秋田県オープンデータポータルサイト",
+ "catalogUrl": "https://ckan.pref.akita.lg.jp/",
+ "dataSourceNote": "データは<a href=\"https://ckan.pref.akita.lg.jp/\" target=\"_blank\" rel=\"noopener\">秋田県オープンデータポータルサイト</a>で公開されている秋田県のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "秋田県",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "全267件（県部局12組織）。地図登録はGeoJSON2件（県の公共施設等の見える化・市町村別人口、緯度経度実測）。ライセンスCC-BY-4.0中心。",
+ "readmeIntro": "秋田県オープンデータポータルサイトで公開されている秋田県のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "秋田県オープンデータポータルサイトはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "秋田県オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、秋田県とは関係がありません。",
+ "unofficialNote": "秋田県および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "ckan.pref.akita.lg.jp",
+  "dataHost": "ckan.pref.akita.lg.jp",
+  "dataHosts": [
+   "ckan.pref.akita.lg.jp"
+  ],
+  "userAgent": "akitaken-open-data-map"
+ },
+ "zipPath": "akitaken-open-data-map.zip"
+}
