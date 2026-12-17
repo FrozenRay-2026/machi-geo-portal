@@ -108,7 +108,8 @@ SITES = ['himeji', 'oita', 'minato', 'manazuru', 'chino', 'takamatsu', 'wakayama
          'aomoriken', 'kagawaken', 'ehimeken', 'tottoriken', 'tottorishi', 'chizu', 'tokushimaken', 'tokushimashi', 'miyoshitokushima', 'minami',
          'sapporo', 'chitose', 'ishikari', 'otaru', 'akitaken', 'kanazawa', 'tsubata', 'hakusan', 'uchinada', 'kahoku', 'nonoichi',
          'hokkaido', 'asahikawa', 'muroran', 'ashibetsu', 'mikasa', 'noboribetsu', 'matsumae', 'morihokkaido', 'yakumo', 'iwanai', 'minamifurano', 'horokanai', 'mashike', 'esashi', 'rebun', 'rishirifuji', 'shari', 'samani', 'memuro', 'niigatashi',
-         'iwateken', 'morioka', 'miyakoshi', 'tono', 'kamaishi', 'ninohe', 'hachimantai', 'oshu', 'takizawa', 'yahaba', 'sumita', 'otsuchi', 'hirono', 'ichinohe']
+         'iwateken', 'morioka', 'miyakoshi', 'tono', 'kamaishi', 'ninohe', 'hachimantai', 'oshu', 'takizawa', 'yahaba', 'sumita', 'otsuchi', 'hirono', 'ichinohe',
+         'fukuiken', 'fukuishi', 'tsuruga', 'obama', 'onofukui', 'katsuyama', 'sabae', 'awara', 'echizenshi', 'sakaifukui', 'eiheiji', 'ikedafukui', 'minamiechizen', 'echizencho', 'mihamafukui', 'takahama', 'ohi', 'wakasa', 'kamakura', 'toyohashi', 'anjo', 'owariasahi', 'nagakute', 'toyoyama', 'myoko', 'narashi', 'daisen']
 
 GA_TAG = """
 <!-- Google tag (gtag.js) -->

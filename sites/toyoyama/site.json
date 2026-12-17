@@ -1,0 +1,57 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。豊山町が公開しているオープンデータをオープンデータプラットフォームからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogAllFq": "organization:jp-aichi-toyoyama",
+  "catalogDatasetUrl": "https://ckan.odp.jig.jp/dataset/",
+  "catalogFq": "organization:jp-aichi-toyoyama",
+  "center": [
+   35.2505,
+   136.9121
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "豊山町",
+  "useProxy": true,
+  "zoom": 12
+ },
+ "catalogName": "オープンデータプラットフォーム",
+ "catalogUrl": "https://ckan.odp.jig.jp/",
+ "dataSourceNote": "データは<a href=\"https://ckan.odp.jig.jp/\" target=\"_blank\" rel=\"noopener\">オープンデータプラットフォーム</a>で公開されている豊山町のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "豊山町",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "オープンデータプラットフォーム（ckan.odp.jig.jp、全1,405件）で豊山町の1件。地図形式のリソースはないため地図一覧は空でカタログのみ。ライセンスはCC BY 2.1中心（各データセットの表示に従う）。",
+ "readmeIntro": "オープンデータプラットフォームで公開されている豊山町のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "オープンデータプラットフォームはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "豊山町オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、豊山町とは関係がありません。",
+ "unofficialNote": "豊山町および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "ckan.odp.jig.jp",
+  "dataHost": "data.odp.jig.jp",
+  "dataHosts": [
+   "data.odp.jig.jp",
+   "ckan.odp.jig.jp",
+   "www.city.sabae.fukui.jp",
+   "www3.city.sabae.fukui.jp"
+  ],
+  "userAgent": "toyoyama-open-data-map"
+ },
+ "zipPath": "toyoyama-open-data-map.zip"
+}

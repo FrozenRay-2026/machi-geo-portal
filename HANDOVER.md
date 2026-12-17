@@ -1,6 +1,6 @@
 # まちジオポータル／オープンデータマップ 引き継ぎ
 
-最終更新：2026-12-17 20:20 JST
+最終更新：2026-12-17 21:45 JST
 
 **このファイルは常に最新版を保つこと。** サイトの保守・修正・公開・自治体追加などの作業をしたら、作業の最後に必ずこの HANDOVER.md を更新すること（最終更新日時、公開状況、変更点、未決事項）。別のAIが文脈ゼロでこのファイルだけ読んで作業を続けられる状態を維持する。
 
@@ -15,7 +15,7 @@
 
 | サイト | URL | Pagesプロジェクト | 公開状況 |
 |---|---|---|---|
-| まちジオポータル（hub／統合版） | https://open-data-map-hub.pages.dev | open-data-map-hub | 公開中。統合版781自治体（2026-12-17 20:16第16バッチ公開、デプロイ7e6dabe2）。自治体は `/<key>/`（マップ）・`/<key>/catalog.html`・`/<key>/preview.html`、共通CSS/JSは `/assets/` に集約。トップは地方＞都道府県＞自治体階層。毎時自治体追加継続中（詳細は末尾指示ログと work-nonbodik/PROGRESS.md） |
+| まちジオポータル（hub／統合版） | https://open-data-map-hub.pages.dev | open-data-map-hub | 公開中。統合版808自治体（2026-12-17 21:40第17バッチ公開、デプロイ907502a3）。自治体は `/<key>/`（マップ）・`/<key>/catalog.html`・`/<key>/preview.html`、共通CSS/JSは `/assets/` に集約。トップは地方＞都道府県＞自治体階層。毎時自治体追加継続中（詳細は末尾指示ログと work-nonbodik/PROGRESS.md） |
 | 大分県 | https://oita-open-data-map.pages.dev | oita-open-data-map | 公開中 |
 | 港区 | https://minato-open-data-map.pages.dev | minato-open-data-map | 公開中 |
 | 真鶴町 | https://manazuru-open-data-map.pages.dev | manazuru-open-data-map | 公開中 |
@@ -48,7 +48,7 @@
 | 姫路市 | https://himeji-open-data-map.pages.dev | himeji-open-data-map | 公開中。**hubには載せない**（伊藤さん指示）。共通化版は生成済みだが未再公開。公開版は伊藤さんがGoogle Driveに置いたZIP_8由来で、GPL-3.0 LICENSE・連絡先・「このサイトについて」文面入り。ダッシュボード https://himeji-open-data-map.pages.dev/himeji-dashboard.html あり |
 | 相生市 | （未公開） | （未作成） | 公開準備版ZIPあり（`~/workspace/proactivity/aioi-open-data-map-pages.zip`、姫路版UI反映、実ブラウザ未確認、スマホ圧縮未適用）。2026-12-15朝に伊藤さんが「公開はあとで」と判断。**伊藤さんが言い出すまで公開しない・蒸し返さない。hubにも載せない** |
 
-正規導線は統合版（781自治体、姫路・相生を除く）。下表の個別プロジェクト行は旧状態の記録で、竹田〜香美の10件は個別プロジェクト作成済み、それ以外は統合版配下のみで公開中（新規自治体に個別プロジェクトは作らない）。大分県個別版は元の版を残す指示で触らない。姫路・相生は統合版に含めない。
+正規導線は統合版（808自治体、姫路・相生を除く）。下表の個別プロジェクト行は旧状態の記録で、竹田〜香美の10件は個別プロジェクト作成済み、それ以外は統合版配下のみで公開中（新規自治体に個別プロジェクトは作らない）。大分県個別版は元の版を残す指示で触らない。姫路・相生は統合版に含めない。
 
 各マップサイトには地図ページ（index.html）とカタログページ（catalog.html、全データセット一覧）がある。hubのカードには「マップを開く」「カタログを開く」の2ボタンがあり、カタログは各サイトの catalog.html へつながる（外部の公式カタログではない）。
 
@@ -504,3 +504,4 @@ BODIK系の公式カタログ組織ページ（全件一覧）は `https://data.
 - 2026-12-17 プレビュー監査不適合を全修正（伊藤さん「全部直して」、未公開・次バッチ公開に相乗り）: (1)Excel系PC幅TDZバグ修正（loadSheetのshowSheet定義をmountPreviewSections前に移動。実xlsx＋実SheetJSでPC/スマホ両幅の表表示を確認）(2)エラー時メタデータ統一（previewErrorがshowMetaSection＋再試行ボタンを表示。全経路で失敗時もメタデータ＋公開先/ダウンロード導線＋再試行）(3)CSV地図の二段階操作解消（「座標・地図」セクションを開くと自動判別結果で地図をすぐ表示、手動変更で再描画。内側detailsと「地図表示」ボタン廃止、「系／ゾーン」→「系」。自動判別不可時は手動設定後に表示。再描画時の古い属性パネル除去・drawSeq競合防止）(4)上限の取得前/取得中判定（fetchArrayBufferはContent-Length超過で取得前打ち切り、無ければストリーム読み取り中に上限で打ち切り。sheet32MB/zip64MB。genericは先頭512KBのみRange取得し16進/テキスト表示、全量取得しない）(5)形式名表記ゆれ（catalog formatOfにFORMAT_ALIASES: Microsoft Excel→XLSX、Word→DOCX、PowerPoint→PPTX等。KNOWN_EXTSにODP追加でバッジ「その他」解消。preview側もformat表記ゆれ判定。KMZはZIP内doc.kmlを展開してKML地図表示に対応。DXFはテキスト表示。旧Office DOC/PPTはOLE判定でUTF-16LE文字列抽出表示＋案内［本文の完全抽出は不可］）(6)GA preview_open二重発火解消（catalog側の発火を削除しプレビュー画面側で1回、format付き）(7)その他（mountPreviewSectionsにpreserve追加: 文字コード切替・続き取得で開閉/タブ状態維持、画面幅768px境界跨ぎでタブ/折りたたみ切替。ポップアップ関連CSS・未使用attrPopupOptions・旧仕様コメント削除。フッター区切り「｜」を出典/運営/不具合報告の間に統一）。検証: node --check OK、新規work-improve/verify-preview-fixes.mjs 28合格（Excel PC/エラー時メタデータ/Content-Length・ストリーム上限/generic先頭取得/CSV自動地図/表記ゆれ/KMZ/旧Office/GA）、実xlsx検証PC・スマホ両幅OK、test-csv-coordを新仕様に更新し28合格/1不合格（マップ側ポップアップ旧期待値）、test-preview 38/8・test-fgb-shp 108/11（いずれもポップアップ廃止・生成物site-oita陳腐化に伴う既存分）。site-unified再生成・公開・GitHub pushは未実施（毎時追加cron実行中のため次バッチに相乗り。公開後に実画面目視確認すること）。
 - 第16バッチ（2026-12-17 20:05-20:20、毎時追加7回目。岩手県オープンデータポータルサイト［iwate.dataeye.jp、dataeye系ckan_api、全270件］から岩手県146［本体135＋県部局6組織11をorgId配列で束ね］＋13市町［盛岡35・奥州31・一戸20・宮古14・二戸7・釜石3・遠野/八幡平/滝沢/矢巾/住田/大槌/洋野各2］、計14自治体を追加し統合781自治体。地図登録はイヌワシ生息地Shapefile ZIP 1件［平面直角10系、マップ側で緯度経度変換］、遺跡地図ZIP約11MBは大容量で見送り、他はカタログのみ。ライセンスCC BY中心）。ZIP 12,808,776バイト・3,923ファイル。node --check OK・test-hub-group 26合格・test-unified 50合格・test-catalog-filter 31/4（既存分）。API経由で公開済み（デプロイ31e92492、トップ781件・岩手県/盛岡市/一戸町到達・プロキシcount=270確認済み）。未公開だった軽微4件修正とプレビュー監査修正も本デプロイに含まれる。石川県CKAN（ckan.opendata.pref.ishikawa.lg.jp）は403で未検証、茨城・高知・山梨・福井・奈良・愛知・新潟県・群馬・福島・山形・兵庫・三重・松山・奈良市・川崎・浜松はAPI経路JSON応答なしを実測。次候補は渋谷区ArcGIS Hub、富山・石川CKAN 403、茨城・高知等の特定等（PROGRESS.md参照）。
 - 第16バッチ実画面確認（2026-12-17 20:20-20:35）: トップ全781件・岩手県カタログ全146件・Excelプレビュー（PC幅、表とメタデータ表示）を目視確認。イヌワシSHPは変換成功（16,457地物）でも実画面描画されなかったため地図登録を取り下げカタログのみとし再公開（デプロイ7e6dabe2）。
+- 第17バッチ（2026-12-17 21:05-21:45、毎時追加8回目。オープンデータプラットフォーム odp CKAN［ckan.odp.jig.jp、全1,405件］から福井県30＋県内17市町［鯖江1,086・池田16・南越前7・大野/若狭/越前市/福井市/高浜/敦賀各6・美浜5・あわら/小浜/勝山/坂井/おおい/永平寺/越前町各3］、鎌倉3、安城/長久手/尾張旭/豊橋/豊山/妙高/奈良各1［総務省統計局・公共クラウド・jig.jpは非自治体除外、既収録12組織除外］と大仙市159［www.city.daisen.lg.jp/open-data CKAN、CC BY中心］、計27自治体を追加し統合808自治体。地図形式は鯖江市域地図Shape ZIPのみだが配信元接続切断で実測できず見送り、全てカタログのみ。ライセンスCC BY 2.1中心［odp］）。ZIP 13,240,399バイト・4,058ファイル。node --check OK・test-hub-group 26合格（781→808）・test-unified 50合格・test-catalog-filter 31/4（既存分）。API経由で公開済み（デプロイ907502a3、トップ808件・鯖江/福井県/大仙/奈良カタログ・鎌倉マップ到達・プロキシcount=鯖江1086/大仙159/福井県30確認済み）。東三河DKANはpackage_searchがHTML応答で未対応、富山・石川CKAN 403、山口接続切断のまま。次候補は渋谷区ArcGIS Hub、東三河DKAN対応、富山・石川403、茨城・高知等の特定等（PROGRESS.md参照）。

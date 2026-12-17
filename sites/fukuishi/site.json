@@ -1,0 +1,57 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。福井市が公開しているオープンデータをオープンデータプラットフォームからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogAllFq": "organization:jp-fukui-fukui",
+  "catalogDatasetUrl": "https://ckan.odp.jig.jp/dataset/",
+  "catalogFq": "organization:jp-fukui-fukui",
+  "center": [
+   36.0641,
+   136.2196
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "福井市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "オープンデータプラットフォーム",
+ "catalogUrl": "https://ckan.odp.jig.jp/",
+ "dataSourceNote": "データは<a href=\"https://ckan.odp.jig.jp/\" target=\"_blank\" rel=\"noopener\">オープンデータプラットフォーム</a>で公開されている福井市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "福井市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "オープンデータプラットフォーム（ckan.odp.jig.jp、全1,405件）で福井市の6件。地図形式のリソースはないため地図一覧は空でカタログのみ。ライセンスはCC BY 2.1中心（各データセットの表示に従う）。",
+ "readmeIntro": "オープンデータプラットフォームで公開されている福井市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "オープンデータプラットフォームはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "福井市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、福井市とは関係がありません。",
+ "unofficialNote": "福井市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "ckan.odp.jig.jp",
+  "dataHost": "data.odp.jig.jp",
+  "dataHosts": [
+   "data.odp.jig.jp",
+   "ckan.odp.jig.jp",
+   "www.city.sabae.fukui.jp",
+   "www3.city.sabae.fukui.jp"
+  ],
+  "userAgent": "fukuishi-open-data-map"
+ },
+ "zipPath": "fukuishi-open-data-map.zip"
+}
