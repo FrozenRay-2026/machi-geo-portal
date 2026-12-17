@@ -7894,6 +7894,19 @@ const SITES = [
 // 都道府県の並び（コード順＝北から南）
 const PREF_ORDER = ['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
 
+// 地方区分（都道府県→地方。自治体追加時はSITESに足すだけで自動追随）
+const REGIONS = [
+  { name: '北海道', prefs: ['北海道'] },
+  { name: '東北', prefs: ['青森県','岩手県','宮城県','秋田県','山形県','福島県'] },
+  { name: '関東', prefs: ['茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県'] },
+  { name: '中部', prefs: ['新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県'] },
+  { name: '近畿', prefs: ['滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県'] },
+  { name: '中国', prefs: ['鳥取県','島根県','岡山県','広島県','山口県'] },
+  { name: '四国', prefs: ['徳島県','香川県','愛媛県','高知県'] },
+  { name: '九州・沖縄', prefs: ['福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'] }
+];
+
+
 // 原則、市町村コード順（都道府県自体は xx000x で県内先頭）
 const SORTED_SITES = SITES.slice().sort(function (a, b) {
   return a.code < b.code ? -1 : (a.code > b.code ? 1 : 0);
@@ -7917,7 +7930,7 @@ function buildCard(s) {
   const h = document.createElement('h3');
   const a = document.createElement('a');
   a.href = s.url;
-  a.textContent = s.name + 'オープンデータマップ';
+  a.textContent = s.name;
   a.addEventListener('click', function () { trackClick(s, 'map'); });
   h.appendChild(a);
   card.appendChild(h);
@@ -7941,7 +7954,7 @@ function buildCard(s) {
 
   const cat = document.createElement('p');
   cat.className = 'card-catalog';
-  cat.appendChild(document.createTextNode('データ源：'));
+  cat.appendChild(document.createTextNode('データソース：'));
   const ca = document.createElement('a');
   ca.href = s.catalogUrl;
   ca.target = '_blank';
@@ -7975,65 +7988,85 @@ function normalize(text) {
   return text.toLowerCase().replace(/[\s　]+/g, '');
 }
 
-const PAGE_SIZE = 60;
 let currentList = SORTED_SITES;
-let shownCount = PAGE_SIZE;
-const collapsedPrefs = new Set(PREF_ORDER); // 最初は市町村を都道府県グループの中に隠す
+const collapsedRegions = new Set(REGIONS.map(function (r) { return r.name; })); // 最初は地方見出しだけ
+const collapsedPrefs = new Set(PREF_ORDER); // 都道府県を開くまで自治体カードは隠す
 
 function render(list) {
   currentList = list;
-  shownCount = PAGE_SIZE;
   drawCards();
+}
+
+function groupToggle(className, name, count, collapsed, onClick) {
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = className;
+  toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  const nameSpan = document.createElement('span');
+  nameSpan.className = className === 'region-toggle' ? 'region-name' : 'pref-name';
+  nameSpan.textContent = name;
+  toggle.appendChild(nameSpan);
+  const countSpan = document.createElement('span');
+  countSpan.className = className === 'region-toggle' ? 'region-count' : 'pref-count';
+  countSpan.textContent = count + '自治体';
+  toggle.appendChild(countSpan);
+  const chev = document.createElement('span');
+  chev.className = className === 'region-toggle' ? 'region-chev' : 'pref-chev';
+  chev.textContent = collapsed ? '▸' : '▾';
+  toggle.appendChild(chev);
+  toggle.addEventListener('click', onClick);
+  return toggle;
 }
 
 function drawCards() {
   const wrap = document.getElementById('cards');
   wrap.textContent = '';
-  const shown = currentList.slice(0, shownCount);
-  // 都道府県グループ（コード順）ごとに階層表示
-  PREF_ORDER.forEach(function (pref) {
-    const groupAll = currentList.filter(function (s) { return s.pref === pref; });
-    if (!groupAll.length) return;
-    const groupShown = shown.filter(function (s) { return s.pref === pref; });
-    if (!groupShown.length) return;
+  // 地方 ＞ 都道府県 ＞ 自治体（都道府県内は市町村コード順）の階層表示。全件描画
+  REGIONS.forEach(function (region) {
+    const regionAll = currentList.filter(function (s) { return region.prefs.indexOf(s.pref) !== -1; });
+    if (!regionAll.length) return;
 
     const section = document.createElement('section');
-    section.className = 'pref-group';
-    section.dataset.pref = pref;
+    section.className = 'region-group';
+    section.dataset.region = region.name;
 
     const heading = document.createElement('h3');
-    heading.className = 'pref-heading';
-    const toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.className = 'pref-toggle';
-    const collapsed = collapsedPrefs.has(pref);
-    toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-    const nameSpan = document.createElement('span');
-    nameSpan.className = 'pref-name';
-    nameSpan.textContent = pref;
-    toggle.appendChild(nameSpan);
-    const countSpan = document.createElement('span');
-    countSpan.className = 'pref-count';
-    countSpan.textContent = groupAll.length + '自治体'
-      + (groupShown.length < groupAll.length ? '中' + groupShown.length + '件表示' : '');
-    toggle.appendChild(countSpan);
-    const chev = document.createElement('span');
-    chev.className = 'pref-chev';
-    chev.textContent = collapsed ? '▸' : '▾';
-    toggle.appendChild(chev);
-    toggle.addEventListener('click', function () {
-      if (collapsedPrefs.has(pref)) collapsedPrefs.delete(pref);
-      else collapsedPrefs.add(pref);
+    heading.className = 'region-heading';
+    const regionCollapsed = collapsedRegions.has(region.name);
+    heading.appendChild(groupToggle('region-toggle', region.name, regionAll.length, regionCollapsed, function () {
+      if (collapsedRegions.has(region.name)) collapsedRegions.delete(region.name);
+      else collapsedRegions.add(region.name);
       drawCards();
-    });
-    heading.appendChild(toggle);
+    }));
     section.appendChild(heading);
 
-    if (!collapsed) {
-      const grid = document.createElement('div');
-      grid.className = 'cards';
-      groupShown.forEach(function (s) { grid.appendChild(buildCard(s)); });
-      section.appendChild(grid);
+    if (!regionCollapsed) {
+      region.prefs.forEach(function (pref) {
+        const groupAll = regionAll.filter(function (s) { return s.pref === pref; });
+        if (!groupAll.length) return;
+
+        const prefSection = document.createElement('section');
+        prefSection.className = 'pref-group';
+        prefSection.dataset.pref = pref;
+
+        const prefHeading = document.createElement('h4');
+        prefHeading.className = 'pref-heading';
+        const prefCollapsed = collapsedPrefs.has(pref);
+        prefHeading.appendChild(groupToggle('pref-toggle', pref, groupAll.length, prefCollapsed, function () {
+          if (collapsedPrefs.has(pref)) collapsedPrefs.delete(pref);
+          else collapsedPrefs.add(pref);
+          drawCards();
+        }));
+        prefSection.appendChild(prefHeading);
+
+        if (!prefCollapsed) {
+          const grid = document.createElement('div');
+          grid.className = 'cards';
+          groupAll.forEach(function (s) { grid.appendChild(buildCard(s)); });
+          prefSection.appendChild(grid);
+        }
+        section.appendChild(prefSection);
+      });
     }
     wrap.appendChild(section);
   });
@@ -8045,11 +8078,6 @@ function drawCards() {
   }
   const empty = document.getElementById('noResult');
   if (empty) empty.hidden = currentList.length !== 0;
-  const more = document.getElementById('showMore');
-  if (more) {
-    more.hidden = shownCount >= currentList.length;
-    more.textContent = 'もっと表示（残り' + (currentList.length - shownCount) + '件）';
-  }
 }
 
 function applyFilter() {
@@ -8061,7 +8089,14 @@ function applyFilter() {
     const haystack = normalize([s.name, s.pref, s.key, s.code, s.summary, s.catalog].join(' '));
     return haystack.indexOf(q) !== -1;
   });
-  collapsedPrefs.clear();
+  if (q || pref) {
+    // 該当する地方・都道府県を自動で開いて全件表示
+    collapsedRegions.clear();
+    collapsedPrefs.clear();
+  } else {
+    REGIONS.forEach(function (r) { collapsedRegions.add(r.name); });
+    PREF_ORDER.forEach(function (p) { collapsedPrefs.add(p); });
+  }
   render(list);
 }
 
@@ -8087,10 +8122,6 @@ function initFilter() {
 }
 
 initFilter();
-document.getElementById('showMore').addEventListener('click', function () {
-  shownCount += PAGE_SIZE;
-  drawCards();
-});
 render(SORTED_SITES);
 
 // 「このサイトについて」：右下の小さいリンクからモーダルを開く

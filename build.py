@@ -296,9 +296,10 @@ def seo_values(key, cfg, entry):
             'seoHeadCatalog': _seo_head(cat_title, cat_desc, cat_url, ld(cat_title, cat_desc, cat_url))}
 
 
-def hub_seo_values(entries, link_prefix=''):
-    """トップのSEO head断片と静的自治体一覧HTML。
-    link_prefix は一覧リンクの接頭辞（統合版は相対 ''、hub単体版は絶対URL）。"""
+def hub_seo_values(entries):
+    """トップのSEO head断片。静的自治体一覧は伊藤さん指示
+    （2026-12-17「静的html出力はいまの形であればやらないほうがまし」）で撤去。
+    クローラー向け導線はsitemap.xmlで担う。"""
     n = len(entries)
     total = sum(e['catalogTotal'] for e in entries)
     desc = (f'全国{n}自治体のオープンデータ（全{total:,}データセット）を、公式カタログから'
@@ -307,24 +308,8 @@ def hub_seo_values(entries, link_prefix=''):
     ld = {'@context': 'https://schema.org', '@type': 'WebSite',
           'name': 'まちジオポータル', 'url': SITE_ORIGIN + '/',
           'description': desc, 'inLanguage': 'ja'}
-    # 静的一覧：都道府県グループ順（市町村コード順＝JIS順）に全自治体リンク
-    groups = {}
-    for e in sorted(entries, key=lambda e: e['code']):
-        groups.setdefault(e['pref'], []).append(e)
-    parts = ['<section class="static-site-list" aria-label="自治体一覧">',
-             f'<h2>自治体一覧（全{n}件）</h2>']
-    for pref, es in groups.items():
-        parts.append(f'<h3>{_esc(pref)}（{len(es)}件）</h3>')
-        parts.append('<ul>')
-        for e in es:
-            parts.append(
-                f'<li><a href="{link_prefix}{e["key"]}/">{_esc(e["name"])}オープンデータマップ</a>'
-                f'（<a href="{link_prefix}{e["key"]}/catalog.html">データカタログ</a>）</li>')
-        parts.append('</ul>')
-    parts.append('</section>')
     return {'hubTitle': HUB_TITLE,
-            'seoHeadHub': _seo_head(HUB_TITLE, desc, SITE_ORIGIN + '/', ld),
-            'staticSiteList': '\n'.join(parts)}
+            'seoHeadHub': _seo_head(HUB_TITLE, desc, SITE_ORIGIN + '/', ld)}
 
 
 def sitemap_and_robots(entries):
@@ -456,7 +441,7 @@ def build_hub():
     entries = hub_sites_data()
     files['index.html'] = fill(
         open(os.path.join(BASE, 'site-hub', 'index.html'), encoding='utf-8').read(),
-        hub_seo_values(entries, link_prefix=SITE_ORIGIN + '/')).encode('utf-8')
+        hub_seo_values(entries)).encode('utf-8')
     sitemap, robots = sitemap_and_robots(entries)
     files['sitemap.xml'] = sitemap.encode('utf-8')
     files['robots.txt'] = robots.encode('utf-8')
