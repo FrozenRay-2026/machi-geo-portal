@@ -9215,9 +9215,9 @@ const SITES = [
     code: '030007',
     pref: '岩手県',
     url: 'https://iwateken-open-data-map.pages.dev',
-    datasets: 1,
+    datasets: 0,
     catalogTotal: 146,
-    summary: '地図データ1件（SHP）',
+    summary: '地図データなし（カタログのみ）',
     catalog: '岩手県オープンデータポータルサイト',
     catalogUrl: 'https://iwate.dataeye.jp/'
   },

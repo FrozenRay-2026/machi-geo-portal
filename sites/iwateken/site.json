@@ -41,7 +41,7 @@
  "orgName": "岩手県",
  "osmExtra": "",
  "portalUrl": "https://open-data-map-hub.pages.dev",
- "readmeData": "岩手県オープンデータポータルサイト（iwate.dataeye.jp、全270件）で岩手県の146件。地図登録はイヌワシの重要な生息地等Shapefile ZIP 1件（平面直角10系、表示時に緯度経度へ変換）。いわて遺跡地図shapefile ZIP約11MBは大容量のため地図登録見送り。ライセンスはリソース単位でCC BY中心（CC BY-ND・other-closed等含む、各データセットの表示に従う）。",
+ "readmeData": "岩手県オープンデータポータルサイト（iwate.dataeye.jp、全270件）で岩手県の146件。イヌワシ生息地Shapefile（平面直角10系、16,457地物）は実画面で描画できなかったため地図登録見送り、いわて遺跡地図shapefile ZIP約11MBも大容量のため見送り、カタログのみ。ライセンスはリソース単位でCC BY中心（CC BY-ND・other-closed等含む、各データセットの表示に従う）。",
  "readmeIntro": "岩手県オープンデータポータルサイトで公開されている岩手県のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
  "readmeProxy": "岩手県オープンデータポータルサイトはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
  "searchExamples": "避難、施設",
