@@ -1,0 +1,55 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。会津若松市が公開しているオープンデータをDATA for CITIZEN（会津若松市）からリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogAllFq": "organization:user1*",
+  "catalogDatasetUrl": "https://data.data4citizen.jp/dataset/",
+  "catalogFq": "organization:user1*",
+  "center": [
+   37.4944,
+   139.9296
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "会津若松市",
+  "useProxy": true,
+  "zoom": 11
+ },
+ "catalogName": "DATA for CITIZEN（会津若松市）",
+ "catalogUrl": "https://data.data4citizen.jp/",
+ "dataSourceNote": "データは<a href=\"https://data.data4citizen.jp/\" target=\"_blank\" rel=\"noopener\">DATA for CITIZEN（会津若松市）</a>で公開されている会津若松市のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "会津若松市",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "DATA for CITIZEN（data.data4citizen.jp、全421件）のうち会津若松市の組織（user1*）393件。市民・個人・団体の組織28件は除外。地図形式のリソースはないため地図一覧は空でカタログのみ。ライセンスは全件CC BY。",
+ "readmeIntro": "DATA for CITIZEN（会津若松市）で公開されている会津若松市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "DATA for CITIZEN（会津若松市）はCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "会津若松市オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、会津若松市とは関係がありません。",
+ "unofficialNote": "会津若松市および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "data.data4citizen.jp",
+  "dataHost": "data.data4citizen.jp",
+  "dataHosts": [
+   "data.data4citizen.jp",
+   "www.city.aizuwakamatsu.fukushima.jp"
+  ],
+  "userAgent": "aizuwakamatsu-open-data-map"
+ },
+ "zipPath": "aizuwakamatsu-open-data-map.zip"
+}

@@ -415,3 +415,36 @@ a.res-name { color: var(--cat-accent); }
   .res-item .res-meta { flex: 0 1 auto; }
   .res-item .res-buttons { margin-left: auto; }
 }
+
+/* スマホ版で形式タグがリソース／データセット名称に押されて潰れないよう、
+   タグ1つ分（GeoJSONが改行なしで収まる幅）を最低限確保する（伊藤さん指示 2026-12-17）。
+   名称側が縮んで省略表示になる。長い形式名はタグ内で折り返す。 */
+.catalog-card .ds-formats { min-width: 64px; }
+.catalog-card .ds-formats .badge {
+  flex: none; max-width: 100%;
+  white-space: normal; word-break: normal; overflow-wrap: anywhere;
+}
+.res-item > .badge {
+  flex: none; min-width: 52px; max-width: min(160px, 40vw); text-align: center;
+  white-space: normal; word-break: normal; overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  /* バッジ幅が想定より広くても名称側が縮む（2行目レイアウトは維持） */
+  .res-item .res-info { flex: 1 1 0; min-width: 0; }
+}
+
+/* 分野・シリーズ見出しの件数は「ファイル○件」のみ。スマホ版では
+   左寄せ（名称のすぐ右）にし、枠からはみ出さない（伊藤さん指示 2026-12-17）。
+   文字サイズはそのまま（12px）。 */
+@media (max-width: 600px) {
+  .catalog-field .sec-head, .catalog-series .sec-head { flex-wrap: wrap; row-gap: 2px; }
+  .catalog-field .sec-title, .catalog-series .sec-title {
+    overflow-wrap: anywhere; word-break: break-word;
+  }
+  .catalog-field .sec-count, .catalog-series .sec-count {
+    margin-left: 6px; text-align: left; white-space: nowrap;
+  }
+  .catalog-field .sec-head .ds-toggle, .catalog-series .sec-head .ds-toggle {
+    margin-left: auto;
+  }
+}

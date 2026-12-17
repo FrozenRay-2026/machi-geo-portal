@@ -1,0 +1,55 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。那珂川町が公開しているオープンデータを那須地域定住自立圏オープンデータカタログからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogAllFq": "organization:nakagawa-*",
+  "catalogDatasetUrl": "https://opendata-nasu.opendatastack.jp/dataset/",
+  "catalogFq": "organization:nakagawa-*",
+  "center": [
+   36.7363,
+   140.1723
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "那珂川町",
+  "useProxy": true,
+  "zoom": 12
+ },
+ "catalogName": "那須地域定住自立圏オープンデータカタログ",
+ "catalogUrl": "https://opendata-nasu.opendatastack.jp/",
+ "dataSourceNote": "データは<a href=\"https://opendata-nasu.opendatastack.jp/\" target=\"_blank\" rel=\"noopener\">那須地域定住自立圏オープンデータカタログ</a>で公開されている那珂川町のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "那珂川町",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "那須地域定住自立圏オープンデータカタログ（opendata-nasu.opendatastack.jp、全488件）で那珂川町の13件。地図登録は実測確認済みのGeoJSON 10データセット（那珂川町「公園 商工観光」のGeoJSONはJSON構文エラーのため地図登録見送り）。ライセンスは全件CC BY。",
+ "readmeIntro": "那須地域定住自立圏オープンデータカタログで公開されている那珂川町のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "那須地域定住自立圏オープンデータカタログはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "那珂川町オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、那珂川町とは関係がありません。",
+ "unofficialNote": "那珂川町および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "opendata-nasu.opendatastack.jp",
+  "dataHost": "nasu-ckan.s3.amazonaws.com",
+  "dataHosts": [
+   "nasu-ckan.s3.amazonaws.com",
+   "opendata-nasu.opendatastack.jp"
+  ],
+  "userAgent": "nakagawatochigi-open-data-map"
+ },
+ "zipPath": "nakagawatochigi-open-data-map.zip"
+}

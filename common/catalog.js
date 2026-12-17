@@ -970,7 +970,7 @@ function renderNodes(container, nodes, parentKey) {
     if (node.series) {
       return collapsibleSection(
         'catalog-series', node.series,
-        `${node.datasets.length}件・ファイル${fileCountOf(node.datasets)}件`,
+        `ファイル${fileCountOf(node.datasets)}件`,
         (body) => renderLazy(body, sortDatasets(node.datasets), datasetCard),
         `${parentKey}/series:${node.series}`, freshDotOfDatasets(node.datasets));
     }
@@ -1000,8 +1000,6 @@ function renderHierarchy(hierarchy, keep) {
     })
     .filter((entry) => entry.nodes.length);
   const shownCount = fields.reduce((n, e) => n + e.count, 0);
-  const seriesCount = fields.reduce(
-    (n, e) => n + e.nodes.filter((node) => node.series).length, 0);
   const files = fields.reduce((n, e) => n + e.files, 0);
   listEl.innerHTML = '';
   moreBtn.hidden = true;
@@ -1009,16 +1007,11 @@ function renderHierarchy(hierarchy, keep) {
     countEl.textContent = '該当するデータセットがありません';
     return;
   }
-  const parts = [`${fields.length}分野`];
-  if (seriesCount) parts.push(`シリーズ${seriesCount}組`);
-  parts.push(`ファイル${files}件`);
-  countEl.textContent = shownCount === total
-    ? `全 ${total} 件（${parts.join('、')}）`
-    : `${shownCount} 件（全 ${total} 件中、${parts.join('、')}）`;
+  countEl.textContent = `ファイル${files}件`;
   for (const entry of fields) {
     const key = 'field:' + entry.field;
     listEl.appendChild(collapsibleSection(
-      'catalog-field', entry.field, `${entry.count}件・ファイル${entry.files}件`,
+      'catalog-field', entry.field, `ファイル${entry.files}件`,
       (body) => renderNodes(body, entry.nodes, key), key,
       freshDotOfDatasets(entry.nodes.flatMap((n) => n.datasets))));
   }
@@ -1062,17 +1055,15 @@ function renderMore(count) {
     for (const unit of next) listEl.appendChild(unitCard(unit));
     shown += next.length;
     moreBtn.hidden = shown >= flatUnits.length;
-    countEl.textContent = `最小単位 ${flatUnits.length} 件（データセット${filtered.length}件、${shown} 件表示中）`;
+    const unitFiles = flatUnits.reduce((n, u) => n + u.resources.length, 0);
+    countEl.textContent = `ファイル${unitFiles}件`;
     return;
   }
   const next = filtered.slice(shown, shown + (count || PAGE_RENDER));
   for (const ds of next) listEl.appendChild(datasetCard(ds));
   shown += next.length;
   moreBtn.hidden = shown >= filtered.length;
-  const files = fileCountOf(filtered);
-  countEl.textContent = filtered.length === allDatasets.length
-    ? `全 ${allDatasets.length} 件（ファイル${files}件、${shown} 件表示中）`
-    : `${filtered.length} 件（全 ${allDatasets.length} 件中、ファイル${files}件、${shown} 件表示中）`;
+  countEl.textContent = `ファイル${fileCountOf(filtered)}件`;
 }
 
 const findCard = (key) => [...listEl.querySelectorAll('.catalog-card')]

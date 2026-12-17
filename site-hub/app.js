@@ -9700,6 +9700,126 @@ const SITES = [
     summary: '地図データなし（カタログのみ）',
     catalog: '大仙市オープンデータサイト',
     catalogUrl: 'https://www.city.daisen.lg.jp/open-data/'
+  },
+  {
+    name: '山梨県',
+    key: 'yamanashiken',
+    code: '190004',
+    pref: '山梨県',
+    url: 'https://yamanashiken-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 297,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'やまなしデータプラットフォーム',
+    catalogUrl: 'https://dataplatform-yamanashi.jp/'
+  },
+  {
+    name: '甲府市',
+    key: 'kofu',
+    code: '192015',
+    pref: '山梨県',
+    url: 'https://kofu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 3,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'やまなしデータプラットフォーム',
+    catalogUrl: 'https://dataplatform-yamanashi.jp/'
+  },
+  {
+    name: '北杜市',
+    key: 'hokuto',
+    code: '192091',
+    pref: '山梨県',
+    url: 'https://hokuto-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 1,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'やまなしデータプラットフォーム',
+    catalogUrl: 'https://dataplatform-yamanashi.jp/'
+  },
+  {
+    name: '南部町',
+    key: 'nanbuyamanashi',
+    code: '193666',
+    pref: '山梨県',
+    url: 'https://nanbuyamanashi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'やまなしデータプラットフォーム',
+    catalogUrl: 'https://dataplatform-yamanashi.jp/'
+  },
+  {
+    name: '大田原市',
+    key: 'ohtawara',
+    code: '092100',
+    pref: '栃木県',
+    url: 'https://ohtawara-open-data-map.pages.dev',
+    datasets: 52,
+    catalogTotal: 245,
+    summary: 'GeoJSONの地図データ',
+    catalog: '那須地域定住自立圏オープンデータカタログ',
+    catalogUrl: 'https://opendata-nasu.opendatastack.jp/'
+  },
+  {
+    name: '那須塩原市',
+    key: 'nasushiobara',
+    code: '092134',
+    pref: '栃木県',
+    url: 'https://nasushiobara-open-data-map.pages.dev',
+    datasets: 49,
+    catalogTotal: 206,
+    summary: 'GeoJSONの地図データ',
+    catalog: '那須地域定住自立圏オープンデータカタログ',
+    catalogUrl: 'https://opendata-nasu.opendatastack.jp/'
+  },
+  {
+    name: '那須町',
+    key: 'nasu',
+    code: '094072',
+    pref: '栃木県',
+    url: 'https://nasu-open-data-map.pages.dev',
+    datasets: 7,
+    catalogTotal: 24,
+    summary: 'GeoJSONの地図データ',
+    catalog: '那須地域定住自立圏オープンデータカタログ',
+    catalogUrl: 'https://opendata-nasu.opendatastack.jp/'
+  },
+  {
+    name: '那珂川町',
+    key: 'nakagawatochigi',
+    code: '094111',
+    pref: '栃木県',
+    url: 'https://nakagawatochigi-open-data-map.pages.dev',
+    datasets: 10,
+    catalogTotal: 13,
+    summary: 'GeoJSONの地図データ',
+    catalog: '那須地域定住自立圏オープンデータカタログ',
+    catalogUrl: 'https://opendata-nasu.opendatastack.jp/'
+  },
+  {
+    name: '宇都宮市',
+    key: 'utsunomiya',
+    code: '092011',
+    pref: '栃木県',
+    url: 'https://utsunomiya-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 295,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '宇都宮市オープンデータカタログ',
+    catalogUrl: 'https://catalog.city.utsunomiya.tochigi.jp/'
+  },
+  {
+    name: '会津若松市',
+    key: 'aizuwakamatsu',
+    code: '072028',
+    pref: '福島県',
+    url: 'https://aizuwakamatsu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 393,
+    summary: '地図データなし（カタログのみ）',
+    catalog: 'DATA for CITIZEN（会津若松市）',
+    catalogUrl: 'https://data.data4citizen.jp/'
   }
 ];
 
@@ -9740,6 +9860,10 @@ function buildCard(s) {
   card.className = 'card';
 
   const h = document.createElement('h3');
+  const pref = document.createElement('span');
+  pref.className = 'pref';
+  pref.textContent = s.pref;
+  h.appendChild(pref);
   const a = document.createElement('a');
   a.href = s.url;
   a.textContent = s.name;
@@ -9757,10 +9881,6 @@ function buildCard(s) {
   badgeMap.className = 'badge badge-map';
   badgeMap.textContent = '地図データ' + s.datasets + '件';
   meta.appendChild(badgeMap);
-  const pref = document.createElement('span');
-  pref.className = 'pref';
-  pref.textContent = s.pref;
-  meta.appendChild(pref);
   card.appendChild(meta);
 
   if (s.summary && s.summary !== '地図データなし（カタログのみ）') {

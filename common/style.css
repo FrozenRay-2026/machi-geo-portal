@@ -167,6 +167,10 @@ footer .foot-about { margin-left: auto; white-space: nowrap; }
   display: block; border-radius: 50%; border: 2px solid #fff;
   box-shadow: 0 0 3px rgba(0,0,0,.5); width: 14px; height: 14px;
 }
+.dot-icon.dot-selected .dot {
+  width: 20px; height: 20px;
+  box-shadow: 0 0 8px rgba(230,0,18,.95);
+}
 .leaflet-popup-content { font-size: 13px; max-height: 300px; overflow-y: auto; }
 .popup-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
 .popup-table { border-collapse: collapse; width: 100%; }
@@ -404,7 +408,6 @@ footer .foot-about { margin-left: auto; white-space: nowrap; }
   background: #fff; color: #222; border: 0; padding: 8px 10px;
   cursor: pointer; font-size: 13px; min-height: 40px;
 }
-.opacity-label { font-size: 12px; color: #666; }
 .leaflet-popup-content-wrapper { max-width: 85vw; }
 .leaflet-popup-content {
   max-width: calc(85vw - 24px); max-height: 55dvh; margin: 12px 14px;
@@ -495,7 +498,7 @@ footer .foot-about { margin-left: auto; white-space: nowrap; }
   .dataset-card.on { background: #22344a; border-color: #4a90d9; }
   .dataset-card .ds-meta, .dataset-card .ds-org, .resource-item .rsize,
   .layer-count, .cat-hint, .empty-note, .loading-note, .dl-note, .dl-sub,
-  .opacity-label, .num-filter { color: #a8adb5; }
+  .num-filter { color: #a8adb5; }
   .dataset-card .ds-show { background: transparent; color: #9ec7f2; border-color: #4a90d9; }
   .dataset-card .ds-show:hover { background: #22344a; }
   .dataset-card .ds-show.on { background: #1f5fa8; color: #fff; }
@@ -583,3 +586,8 @@ footer .foot-about { margin-left: auto; white-space: nowrap; }
   #attrPanel { background: #22262c; color: #e8eaed; border-color: #3a4a5c; }
   .attr-panel-table th, .attr-panel-table td { border-color: #3a3f46; }
 }
+
+/* 形式タグ（バッジ）は名称に押されて潰れないよう改行なし・縮小なしにする
+   （伊藤さん指示 2026-12-17。カタログ側の詳細は catalog.css） */
+.badge { flex: none; white-space: nowrap; }
+.dataset-card .ds-title > span { min-width: 0; }

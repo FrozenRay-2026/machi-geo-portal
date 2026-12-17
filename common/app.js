@@ -172,7 +172,7 @@ map.on('locationerror', () => showStatus('現在地を取得できませんで�
 
 /* ---------- 状態 ---------- */
 const datasets = new Map();   // title -> {meta, cfg}
-const active = new Map();     // key -> {group, title, resName, catMap, catField, gj, filter, opacity}
+const active = new Map();     // key -> {group, title, resName, catMap, catField, gj, filter}
 const dataCache = new Map();  // key -> GeoJSON object
 const loadingKeys = new Set();  // 読み込み中のレイヤー（二度押し防止）
 const keyOf = (title, resId) => title + '::' + resId;
@@ -267,6 +267,70 @@ function passNumFilters(props, numFilters) {
   return true;
 }
 
+/* 選択した地物の赤ハイライト（伊藤さん指示 2026-12-17「選択した図形は赤く光ってほしい」）。
+   元スタイルを保持し、解除時に正確に戻す（カテゴリ色分け・クラスタ点含む）。
+   ポリゴン=赤輪郭＋薄い赤塗り、線=赤く太く、点=赤い円。最前面に表示する */
+const HIGHLIGHT_COLOR = '#e60012';
+let selectedParts = []; // [{layer, orig, origRadius, origIcon, origZ}]
+function clearSelection() {
+  for (const p of selectedParts) {
+    try {
+      if (p.origIcon) {
+        p.layer.setIcon(p.origIcon);
+        if (p.layer.setZIndexOffset) p.layer.setZIndexOffset(p.origZ || 0);
+      } else if (p.layer.setStyle) {
+        p.layer.setStyle(p.orig);
+        if (p.origRadius != null && p.layer.setRadius) p.layer.setRadius(p.origRadius);
+      }
+    } catch (e) { /* 既に地図から外れている等は無視 */ }
+  }
+  selectedParts = [];
+}
+function highlightLayer(layer) {
+  clearSelection();
+  if (!layer) return;
+  const leaves = [];
+  const collect = (l) => {
+    if (!l) return;
+    if (l.setIcon && l.options && l.options.icon) { leaves.push(l); return; }
+    if (l.setStyle && (l.getLatLngs || l.getLatLng)) { leaves.push(l); return; }
+    if (l.eachLayer) l.eachLayer(collect);
+  };
+  collect(layer);
+  for (const l of leaves) {
+    if (l.setIcon && l.options && l.options.icon) {
+      selectedParts.push({ layer: l, origIcon: l.options.icon, origZ: l.options.zIndexOffset || 0 });
+      l.setIcon(L.divIcon({
+        className: 'dot-icon dot-selected',
+        html: '<span class="dot" style="background:' + HIGHLIGHT_COLOR + '"></span>',
+        iconSize: [20, 20], iconAnchor: [10, 10],
+      }));
+      if (l.setZIndexOffset) l.setZIndexOffset(1000);
+      continue;
+    }
+    const o = l.options || {};
+    const orig = { color: o.color, weight: o.weight, opacity: o.opacity,
+      fillColor: o.fillColor, fillOpacity: o.fillOpacity };
+    const gt = l.feature && l.feature.geometry && l.feature.geometry.type;
+    const isPoint = !!l.getRadius;
+    const isPoly = gt ? gt.includes('Polygon')
+      : (!isPoint && o.fillOpacity != null && o.fillOpacity > 0);
+    const origRadius = isPoint ? l.getRadius() : null;
+    selectedParts.push({ layer: l, orig, origRadius });
+    if (isPoint) {
+      l.setStyle({ color: HIGHLIGHT_COLOR, weight: 3, opacity: 1,
+        fillColor: HIGHLIGHT_COLOR, fillOpacity: 0.9 });
+      if (l.setRadius) l.setRadius(origRadius + 3);
+    } else if (isPoly) {
+      l.setStyle({ color: HIGHLIGHT_COLOR, weight: 3, opacity: 1,
+        fillColor: HIGHLIGHT_COLOR, fillOpacity: 0.35 });
+    } else {
+      l.setStyle({ color: HIGHLIGHT_COLOR, weight: 5, opacity: 1 });
+    }
+    if (l.bringToFront) l.bringToFront();
+  }
+}
+
 /* filter: null=全件 / Set=そのカテゴリ値だけ表示。numFiltersは数値範囲（AND）。
    paneName指定時は専用Paneに入れて重なり順を制御する。
    catMapは絞り込み前から引き継いで色を固定する */
@@ -288,7 +352,7 @@ function buildLayer(title, resName, gj, filter, prevCatMap, numFilters, paneName
   // ポップアップは不要。クリックした地物の属性は地図下部の属性パネルに出す
   const popupFn = (feature, layer) => {
     if (layer && layer.on) {
-      layer.on('click', () => showAttrPanel(feature && feature.properties));
+      layer.on('click', () => { highlightLayer(layer); showAttrPanel(feature && feature.properties); });
     }
   };
 
@@ -1038,7 +1102,7 @@ function setLayerVisible(key, visible) {
   if (!cur || cur.visible === visible) return;
   cur.visible = visible;
   if (visible) { cur.group.addTo(map); applyLayerOrder(); gaEvent('layer_show', cur.title); }
-  else map.removeLayer(cur.group);
+  else { clearSelection(); map.removeLayer(cur.group); }
   syncCardStates();
   renderLayers(); renderChips(); syncHash();
 }
@@ -1077,7 +1141,7 @@ async function toggleLayer(title, resName, opts, toggleBtn) {
     group.addTo(map);
     active.set(key, { group, title, resName, catMap, catField, gj, filter: null,
       numFilters: {}, numFields: detectNumFields(gj, catField), pane,
-      opacity: 1, shown, total, excluded, visible: true });
+      shown, total, excluded, visible: true });
     applyLayerOrder();
     gaEvent('layer_show', title);
     showStatus('');
@@ -1093,29 +1157,14 @@ async function toggleLayer(title, resName, opts, toggleBtn) {
   renderLayers(); renderChips(); syncHash();
 }
 
-function applyOpacity(cur) {
-  const value = cur.opacity;
-  cur.group.eachLayer((l) => {
-    if (l.setStyle) l.setStyle({ opacity: value, fillOpacity: value * 0.45 });
-    if (l.setOpacity) l.setOpacity(value);
-    if (l.eachLayer) l.eachLayer((sub) => { if (sub.setOpacity) sub.setOpacity(value); });
-  });
-}
-function setOpacity(key, value) {
-  const cur = active.get(key);
-  if (!cur) return;
-  cur.opacity = value;
-  applyOpacity(cur);
-}
-
 /* 絞り込み（区分＋数値範囲、AND）を反映してレイヤーを作り直す */
 function rebuildLayer(cur) {
+  clearSelection();
   if (cur.visible) map.removeLayer(cur.group);
   const built = buildLayer(cur.title, cur.resName, cur.gj, cur.filter, cur.catMap, cur.numFilters, cur.pane);
   cur.group = built.group;
   cur.shown = built.shown;
   if (cur.visible) cur.group.addTo(map);
-  applyOpacity(cur);
   applyLayerOrder();
   renderLayers();
 }
@@ -1148,6 +1197,7 @@ function setNumFilter(key, field, bound, raw) {
 function removeLayerByKey(key) {
   const cur = active.get(key);
   if (!cur) return;
+  clearSelection();
   if (cur.visible) map.removeLayer(cur.group);
   active.delete(key);
   syncCardStates();
@@ -1263,8 +1313,7 @@ function renderLayers() {
       <button type="button" class="layer-remove">削除</button></div>
       <p class="layer-count">${esc(countNote)}</p>
       ${cats}
-      ${numRows}
-      <label class="opacity-label">透過度<input type="range" min="0.1" max="1" step="0.05" value="${cur.opacity}"></label>`;
+      ${numRows}`;
     const layerEye = box.querySelector('.layer-eye');
     setEyeState(layerEye, cur.visible, label);
     layerEye.addEventListener('click', () => setLayerVisible(key, !cur.visible));
@@ -1285,7 +1334,6 @@ function renderLayers() {
       cur.numFilters = {};
       rebuildLayer(cur);
     });
-    box.querySelector('input[type="range"]').addEventListener('input', (e) => setOpacity(key, parseFloat(e.target.value)));
     layerListEl.appendChild(box);
   });
 }
@@ -1325,6 +1373,7 @@ function showAttrPanel(props) {
 }
 document.getElementById('attrPanelClose')?.addEventListener('click', () => {
   document.getElementById('attrPanel').hidden = true;
+  clearSelection();
 });
 
 /* ---------- データセット一覧UI ---------- */

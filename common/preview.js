@@ -11,11 +11,13 @@ SPDX-License-Identifier: GPL-3.0-or-later (see LICENSE) */
    作ってください」）。取得・変換に失敗してもメタデータと
    「公開先で開く／ダウンロード」導線・再試行は必ず表示する。
    CSVは座標列・座標系を自動判別（手動設定可）して地図表示もできる。
+   表表示可能な形式（CSV・地図データ・Excel系・JSON・TSV等の区切り
+   テキスト、ZIP/GTFS内CSV/JSON/TXT等）には「表」セクションを付ける。
    PDF・HTML・画像・動画・音声は公開先URL（中継可能なホストは中継経由で
    X-Frame-Options を外す）を埋め込み表示。CSV・テキスト等は先頭部分だけ
    取得して表・テキスト表示する（CSVの続きはRangeで継ぎ足し）。
-   GeoJSON・KML・FGB・SHPはセクション表示（地図［背景切替可・初期は淡色］／
-   先頭地物の属性／文字列／表／メタデータ）。FGB・SHPの文字列は変換後
+   GeoJSON・KML・FGB・SHPはセクション表示（表／地図［背景切替可・初期は
+   淡色］／文字列／メタデータ）。FGB・SHPの文字列は変換後
    GeoJSONの文字列表示。地図の地物はクリックで地図下の属性パネルに表示する
    （ポップアップ・ツールチップは使わない）。
    どれも複製・保存はしない。
@@ -525,6 +527,144 @@ const PLANE_ZONE_ORIGINS = [
   [44, 144.25], [26, 142], [26, 127.5], [26, 124], [26, 131],
   [20, 136], [26, 154],
 ];
+/* ---------- JSON・区切りテキストの表変換（伊藤さん指示 2026-12-17
+   「表での表示が可能なデータ形式はプレビューに表のタブを追加」） ----------
+   JSON配列／オブジェクト、TSV等の区切りテキストを mountTable 用の
+   行配列（先頭行が見出し）に変換する。表にできない場合は null */
+const TABLE_MAX_ROWS = 10000; // 表に載せる行数の上限（超過分は案内）
+const TABLE_MAX_KEYS = 100; // 列キーの上限（表示は mountTable が先頭30列）
+const cellText = (v) => (v != null && typeof v === 'object'
+  ? JSON.stringify(v) : String(v == null ? '' : v));
+function jsonTableRows(value) {
+  // GeoJSON FeatureCollection は地物の属性を表にする
+  if (value && typeof value === 'object' && !Array.isArray(value) &&
+      Array.isArray(value.features) && value.features.length &&
+      value.features.every((f) => f && typeof f === 'object')) {
+    const t = jsonTableRows(value.features.map((f) => f.properties || {}));
+    if (t) { t.note = '地物の属性を表にしています'; return t; }
+  }
+  if (Array.isArray(value)) {
+    if (!value.length) return null;
+    const totalRows = value.length;
+    const items = value.slice(0, TABLE_MAX_ROWS);
+    const capped = totalRows > TABLE_MAX_ROWS;
+    if (items.every((v) => Array.isArray(v))) {
+      const colCount = items.reduce((m, r) => Math.max(m, r.length), 0);
+      if (!colCount) return null;
+      const header = Array.from({ length: Math.min(colCount, TABLE_MAX_KEYS) },
+        (_, i) => '列' + (i + 1));
+      return { rows: [header].concat(items.map((r) =>
+        header.map((_, i) => cellText(r[i])))),
+        colCount, totalRows, capped };
+    }
+    if (items.some((v) => v && typeof v === 'object' && !Array.isArray(v))) {
+      const keys = [];
+      const seen = new Set();
+      let hasPrimitive = false;
+      for (const v of items) {
+        if (v && typeof v === 'object' && !Array.isArray(v)) {
+          for (const k of Object.keys(v)) {
+            if (!seen.has(k)) {
+              seen.add(k);
+              if (keys.length < TABLE_MAX_KEYS) keys.push(k);
+            }
+          }
+        } else hasPrimitive = true;
+      }
+      if (!keys.length && !hasPrimitive) return null;
+      const header = hasPrimitive ? keys.concat(['値']) : keys;
+      return { rows: [header].concat(items.map((v) => {
+        const isObj = v && typeof v === 'object' && !Array.isArray(v);
+        return header.map((k) => (k === '値' && hasPrimitive && !isObj
+          ? cellText(v) : cellText(isObj ? v[k] : '')));
+      })), colCount: seen.size + (hasPrimitive ? 1 : 0), totalRows, capped };
+    }
+    return { rows: [['値']].concat(items.map((v) => [cellText(v)])),
+      colCount: 1, totalRows, capped };
+  }
+  if (value && typeof value === 'object') {
+    const entries = Object.entries(value);
+    if (!entries.length) return null;
+    // 中身に配列があれば、最も長い配列を表にする（{results:[...]} 等）
+    let best = null;
+    for (const [k, v] of entries) {
+      if (Array.isArray(v) && v.length && (!best || v.length > best[1].length)) {
+        best = [k, v];
+      }
+    }
+    if (best) {
+      const t = jsonTableRows(best[1]);
+      if (t) { t.note = '「' + best[0] + '」の中身を表にしています'; return t; }
+    }
+    const totalRows = entries.length;
+    return { rows: [['キー', '値']].concat(
+      entries.slice(0, TABLE_MAX_ROWS).map(([k, v]) => [k, cellText(v)])),
+      colCount: 2, totalRows, capped: totalRows > TABLE_MAX_ROWS };
+  }
+  return null;
+}
+/* 区切りテキスト（TSV・CSV形式のTXT等）か判定して行配列を返す。
+   先頭行だけでなく複数行で区切り数が揃っている場合だけ表にする
+   （通常の文章中の読点・カンマで誤って表にしない） */
+function delimitedTableRows(text) {
+  const lines = text.split(/\r\n|\r|\n/).filter((l) => l.trim() !== '');
+  if (lines.length < 2) return null;
+  const sample = lines.slice(0, 20);
+  let best = null;
+  for (const delim of ['\t', ',', ';']) {
+    const counts = sample.map((l) => l.split(delim).length - 1);
+    const head = counts[0];
+    if (head < 1) continue;
+    const match = counts.filter((c) => c === head).length;
+    if (match >= Math.ceil(sample.length * 0.8) &&
+        (!best || head > best.head)) best = { delim, head };
+  }
+  if (!best) return null;
+  const rows = parseCsv(text);
+  if (rows.length < 2 || Math.max(...rows.slice(0, 20).map((r) => r.length)) < 2) {
+    return null;
+  }
+  const totalRows = rows.length - 1;
+  const capped = rows.length > TABLE_MAX_ROWS + 1;
+  return { rows: capped ? rows.slice(0, TABLE_MAX_ROWS + 1) : rows,
+    colCount: rows.reduce((m, r) => Math.max(m, r.length), 0),
+    totalRows, capped };
+}
+/* テキストから表を作る。JSONとして読めればJSON表、そうでなければ
+   区切りテキスト判定。戻り値 {table, parsed}（どちらも無ければ null） */
+function textTable(text) {
+  const trimmed = text.trim();
+  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      const table = jsonTableRows(parsed);
+      if (table) return { table, parsed };
+      return { table: null, parsed };
+    } catch (e) { /* JSONでなければ区切り判定へ */ }
+  }
+  const table = delimitedTableRows(text);
+  return table ? { table, parsed: null } : null;
+}
+/* 表セクションの構築（mountTable再利用。行数上限・列数・注記の案内付き） */
+function buildTableSection(panel, t) {
+  if (t.note || t.capped) {
+    const p = document.createElement('p');
+    p.className = 'preview-msg';
+    p.textContent = [t.note,
+      t.capped ? '行数が多いため先頭' + TABLE_MAX_ROWS.toLocaleString() +
+        '件のみ表にしています。全量は「ダウンロード」からご覧ください' : '']
+      .filter(Boolean).join('。');
+    panel.appendChild(p);
+  }
+  const div = document.createElement('div');
+  panel.appendChild(div);
+  mountTable(div, t.rows, {
+    colCount: t.colCount,
+    infoText: (shown, total) =>
+      `${(shown - 1).toLocaleString()}件を表示中（全${t.totalRows.toLocaleString()}件）`,
+  });
+}
+
 const CRS_LABELS = {
   wgs84: '緯度経度（WGS84）',
   jgd2011: '緯度経度（JGD2011）',
@@ -803,6 +943,7 @@ function mountCsvCoordPanel(container, rows, state) {
   let csvMap = null;
   let drawSeq = 0;
   async function drawMap() {
+    clearSelection();
     const seq = ++drawSeq;
     // 再描画時は古い属性パネルを残さない
     const oldPanel = mapWrap.querySelector('.preview-attr-panel');
@@ -880,11 +1021,21 @@ function mountCsvCoordPanel(container, rows, state) {
   else mapInfo.textContent = '';
 }
 /* プレビュー表示：PC版は種類ごとにタブ、スマホ版は伸縮式（最初は全部非表示）。
-   メタデータは最後のセクションにする。opts.preserve で再描画前（文字コード
-   切替・続き取得・画面幅の境界跨ぎ）の開閉／選択状態を引き継ぐ */
+   タブの絶対順序（伊藤さん指示 2026-12-17）：表示→再生→表→地図→文字列→
+   構成→メタデータ。あるタブだけをこの順で並べる。呼び出し側の記述順に
+   依存しないよう、mountPreviewSections がキーで必ず並び替える。
+   未知キーは構成の後・メタデータの前に置く（同順位は記述順を維持）。
+   opts.preserve で再描画前（文字コード切替・続き取得・画面幅の境界跨ぎ）の
+   開閉／選択状態を引き継ぐ */
+const PREVIEW_SECTION_ORDER = {
+  display: 0, play: 1, table: 2, map: 3, coord: 3, text: 4, contents: 5, meta: 6,
+};
+const previewSectionRank = (sec) =>
+  (sec.key in PREVIEW_SECTION_ORDER ? PREVIEW_SECTION_ORDER[sec.key] : 5.5);
 let previewSectionsState = null;
 let previewResizeBound = false;
 function mountPreviewSections(sections, opts) {
+  clearSelection(); // 再構築時は選択ハイライトを解除
   const o = opts || {};
   let openKeys = o.openKeys || null;
   let activeKey = o.activeKey || null;
@@ -897,7 +1048,7 @@ function mountPreviewSections(sections, opts) {
   const all = sections.concat([{
     key: 'meta', label: 'メタデータ',
     build: (panel) => { metaPanelEl = panel; panel.innerHTML = metaTableHtml(); },
-  }]);
+  }]).slice().sort((a, b) => previewSectionRank(a) - previewSectionRank(b));
   if (metaEl) metaEl.hidden = true;
   const mode = window.innerWidth <= 768 ? 'narrow' : 'wide';
   previewSectionsState = { sections, mode };
@@ -1018,7 +1169,7 @@ function renderCsv(state) {
         });
       }
     } },
-    { key: 'coord', label: '座標・地図', build: (panel) => {
+    { key: 'map', label: '地図', build: (panel) => {
       mountCsvCoordPanel(panel, rows, state);
     } },
   ], { preserve: true });
@@ -1081,15 +1232,6 @@ function makeMap(L, el) {
 const propText = (v) => (v != null && typeof v === 'object'
   ? JSON.stringify(v) : String(v == null ? '' : v));
 
-/* 先頭地物の属性（キー・値の表） */
-function attrTableHtml(props) {
-  const keys = Object.keys(props || {});
-  if (!keys.length) return '<p class="preview-msg">先頭の地物に属性はありません。</p>';
-  const rows = keys.map((k) =>
-    `<tr><th>${esc(k)}</th><td>${esc(propText(props[k]))}</td></tr>`).join('');
-  return `<table class="preview-attr-table"><tbody>${rows}</tbody></table>`;
-}
-
 /* 地物の属性表示：クリックで地図下の属性パネルに表示する
    （ポップアップ・ツールチップは使わない） */
 function attrBoxHtml(props, limit) {
@@ -1111,9 +1253,73 @@ function attrBoxHtml(props, limit) {
     `<table class="preview-attr-table attr-table"><tbody>${rows}</tbody></table>` +
     `</div>${more}</div>`;
 }
+/* 選択した地物の赤ハイライト（伊藤さん指示 2026-12-17「選択した図形は赤く光ってほしい」）。
+   元スタイルを保持し、解除時に正確に戻す（カテゴリ色分け・クラスタ点含む）。
+   ポリゴン=赤輪郭＋薄い赤塗り、線=赤く太く、点=赤い円。最前面に表示する */
+const HIGHLIGHT_COLOR = '#e60012';
+let selectedParts = []; // [{layer, orig, origRadius, origIcon, origZ}]
+function clearSelection() {
+  for (const p of selectedParts) {
+    try {
+      if (p.origIcon) {
+        p.layer.setIcon(p.origIcon);
+        if (p.layer.setZIndexOffset) p.layer.setZIndexOffset(p.origZ || 0);
+      } else if (p.layer.setStyle) {
+        p.layer.setStyle(p.orig);
+        if (p.origRadius != null && p.layer.setRadius) p.layer.setRadius(p.origRadius);
+      }
+    } catch (e) { /* 既に地図から外れている等は無視 */ }
+  }
+  selectedParts = [];
+}
+function highlightLayer(layer) {
+  clearSelection();
+  if (!layer) return;
+  const leaves = [];
+  const collect = (l) => {
+    if (!l) return;
+    if (l.setIcon && l.options && l.options.icon) { leaves.push(l); return; }
+    if (l.setStyle && (l.getLatLngs || l.getLatLng)) { leaves.push(l); return; }
+    if (l.eachLayer) l.eachLayer(collect);
+  };
+  collect(layer);
+  for (const l of leaves) {
+    if (l.setIcon && l.options && l.options.icon) {
+      selectedParts.push({ layer: l, origIcon: l.options.icon, origZ: l.options.zIndexOffset || 0 });
+      l.setIcon(L.divIcon({
+        className: 'dot-icon dot-selected',
+        html: '<span class="dot" style="background:' + HIGHLIGHT_COLOR + '"></span>',
+        iconSize: [20, 20], iconAnchor: [10, 10],
+      }));
+      if (l.setZIndexOffset) l.setZIndexOffset(1000);
+      continue;
+    }
+    const o = l.options || {};
+    const orig = { color: o.color, weight: o.weight, opacity: o.opacity,
+      fillColor: o.fillColor, fillOpacity: o.fillOpacity };
+    const gt = l.feature && l.feature.geometry && l.feature.geometry.type;
+    const isPoint = !!l.getRadius;
+    const isPoly = gt ? gt.includes('Polygon')
+      : (!isPoint && o.fillOpacity != null && o.fillOpacity > 0);
+    const origRadius = isPoint ? l.getRadius() : null;
+    selectedParts.push({ layer: l, orig, origRadius });
+    if (isPoint) {
+      l.setStyle({ color: HIGHLIGHT_COLOR, weight: 3, opacity: 1,
+        fillColor: HIGHLIGHT_COLOR, fillOpacity: 0.9 });
+      if (l.setRadius) l.setRadius(origRadius + 3);
+    } else if (isPoly) {
+      l.setStyle({ color: HIGHLIGHT_COLOR, weight: 3, opacity: 1,
+        fillColor: HIGHLIGHT_COLOR, fillOpacity: 0.35 });
+    } else {
+      l.setStyle({ color: HIGHLIGHT_COLOR, weight: 5, opacity: 1 });
+    }
+    if (l.bringToFront) l.bringToFront();
+  }
+}
 function bindAttr(lyr, props) {
   if (!lyr || !lyr.on) return;
   lyr.on('click', () => {
+    highlightLayer(lyr);
     const mapEl = lyr._map && lyr._map.getContainer();
     if (!mapEl || !mapEl.parentElement) return;
     let panel = mapEl.parentElement.querySelector('.preview-attr-panel');
@@ -1125,7 +1331,7 @@ function bindAttr(lyr, props) {
     panel.innerHTML = '<div class="attr-panel-head"><strong>属性</strong>' +
       '<button type="button" aria-label="属性を閉じる">×</button></div>' +
       attrBoxHtml(props);
-    panel.querySelector('button').addEventListener('click', () => panel.remove());
+    panel.querySelector('button').addEventListener('click', () => { clearSelection(); panel.remove(); });
   });
 }
 
@@ -1151,10 +1357,10 @@ function stringPanelHtml(o) {
     `<pre class="preview-text">${esc(shown)}</pre>`;
 }
 
-/* GeoJSON・KMLプレビューのタブ表示（伊藤さん指示 2026-12-16）：
-   地図（既定、背景切替可）／先頭地物の属性／文字列／表（全地物の属性表）／メタデータ。
+/* GeoJSON・KMLプレビューのタブ表示：表（全地物の属性表）／地図（背景切替可）／
+   文字列／メタデータ（絶対順序は mountPreviewSections が保証する）。
    opts: {info, propsList, rawText, prettyText, totalBytes, truncated,
-          tooLarge（地図・属性・表は案内のみ、文字列が既定）, renderMap(el)->map|null} */
+          tooLarge（表・地図は案内のみ、文字列が既定）, renderMap(el)->map|null} */
 function mountGeoTabs(o) {
   const tooLargeMsg = '<p class="preview-msg">ファイルが大きいため、この表示はできません。' +
     '「文字列」で冒頭を確認するか、「ダウンロード」からご覧ください。</p>';
@@ -1188,12 +1394,8 @@ function mountGeoTabs(o) {
     }
     if (map) setTimeout(() => map.invalidateSize(), 0);
   };
-  const sections = [
+  let sections = [
     { key: 'map', label: '地図', build: buildMapSection },
-    { key: 'attr', label: '先頭地物の属性', build: (panel) => {
-      panel.innerHTML = o.tooLarge ? tooLargeMsg
-        : attrTableHtml((o.propsList || [])[0] || {});
-    } },
     { key: 'text', label: '文字列', build: (panel) => {
       panel.innerHTML = stringPanelHtml(o);
     } },
@@ -1225,12 +1427,13 @@ function mountGeoTabs(o) {
   ];
   if (o.noMap) {
     // 地図表示できない形式（変換できない投影座標系等）は地図セクションを外し、
-    // 先頭地物の属性・文字列・表・メタデータだけ表示する
-    sections.shift();
+    // 表・文字列・メタデータだけ表示する。案内文は先頭タブ（表）に付ける
+    sections = sections.filter((sec) => sec.key !== 'map');
     if (o.info && sections.length) {
-      const first = sections[0];
+      const idx = sections.findIndex((sec) => sec.key === 'table');
+      const first = sections[idx >= 0 ? idx : 0];
       const origBuild = first.build;
-      sections[0] = { ...first, build: (panel) => {
+      sections[idx >= 0 ? idx : 0] = { ...first, build: (panel) => {
         const p = document.createElement('p');
         p.className = 'preview-msg';
         p.textContent = o.info;
@@ -1241,7 +1444,7 @@ function mountGeoTabs(o) {
       } };
     }
   }
-  mountPreviewSections(sections);
+  mountPreviewSections(sections, o.tooLarge ? { activeKey: 'text' } : undefined);
   return {};
 }
 
@@ -1820,6 +2023,7 @@ async function loadShp() {
         let shpMap = null;
         let drawSeq = 0;
         async function draw() {
+          clearSelection();
           const seq = ++drawSeq;
           const choice = crsSel.value;
           zoneWrap.hidden = choice !== 'plane';
@@ -2016,22 +2220,52 @@ function renderKml(L, rawText, totalBytes, truncated) {
   }
 }
 
-/* GeoJSON/JSON/TXT等：先頭部分をテキスト表示（JSONは整形を試みる） */
+/* JSON/TXT等：先頭部分をテキスト表示（JSONは整形を試みる）。
+   表にできるもの（JSON配列・オブジェクト、TSV等の区切りテキスト）は
+   「表」セクションを先頭に追加する（伊藤さん指示 2026-12-17）。
+   DXFは行ペア形式のため表にしない */
 async function loadText() {
   const loader = startLoading();
   try {
     const { buf, total, truncated } = await fetchHead(fileUrl,
       (rec, tot) => loader.progress(rec, tot));
     setMetaSize(total);
-    let text = decodeText(buf);
-    if (kind === 'json' && !truncated) {
-      try { text = JSON.stringify(JSON.parse(text), null, 2); } catch (e) { /* そのまま表示 */ }
+    const rawText = decodeText(buf);
+    let text = rawText;
+    let table = null;
+    const isDxf = /\.dxf($|[\s?#])/i.test(fileName + ' ' + fileUrl) ||
+      String(meta.format || '').trim().toUpperCase() === 'DXF';
+    if (!isDxf) {
+      // 切り捨てられたJSONは読めないため表にしない（区切りテキストは
+      // 最終行を落として先頭部分だけ表にする）
+      const src = truncated && !/^\s*[[{]/.test(rawText)
+        ? rawText.slice(0, rawText.lastIndexOf('\n') + 1) : rawText;
+      const r = truncated && /^\s*[[{]/.test(rawText) ? null : textTable(src);
+      if (r) {
+        table = r.table;
+        if (r.parsed != null && (kind === 'json' || table)) {
+          text = JSON.stringify(r.parsed, null, 2);
+        }
+      }
     }
     loader.done();
     noteEl.textContent = truncated ? 'ファイルの先頭部分のみ表示しています' : '';
-    mountPreviewSections([{ key: 'text', label: '文字列', build: (panel) => {
+    const sections = [];
+    if (table) {
+      sections.push({ key: 'table', label: '表', build: (panel) => {
+        if (truncated) {
+          const p = document.createElement('p');
+          p.className = 'preview-msg';
+          p.textContent = 'ファイルの先頭部分のみ表にしています。';
+          panel.appendChild(p);
+        }
+        buildTableSection(panel, table);
+      } });
+    }
+    sections.push({ key: 'text', label: '文字列', build: (panel) => {
       panel.innerHTML = `<pre class="preview-text">${esc(text)}</pre>`;
-    } }]);
+    } });
+    mountPreviewSections(sections);
   } catch (e) {
     loader.done();
     showFallback(loadText);
@@ -2098,7 +2332,7 @@ function parseExifDate(buf) {
 
 function loadImage() {
   let root;
-  mountPreviewSections([{ key: 'main', label: '画像', build: (panel) => { root = panel; buildMain(); } }]);
+  mountPreviewSections([{ key: 'display', label: '表示', build: (panel) => { root = panel; buildMain(); } }]);
   if (!root) return;
   function buildMain() {
   noteEl.textContent = 'タップで原寸表示／縮小表示を切り替えます。表示されない場合は「公開先で開く」をご利用ください';
@@ -2145,7 +2379,7 @@ function loadImage() {
 /* PDF・HTML iframe：load検知＋10秒で失敗案内（注記とiframeは残す） */
 function loadFrame() {
   let root;
-  mountPreviewSections([{ key: 'main', label: '表示', build: (panel) => { root = panel; buildMain(); } }]);
+  mountPreviewSections([{ key: 'display', label: '表示', build: (panel) => { root = panel; buildMain(); } }]);
   if (!root) return;
   function buildMain() {
   noteEl.textContent = '表示されない場合は「公開先で開く」をご利用ください';
@@ -2185,7 +2419,7 @@ function loadFrame() {
 
 function loadMedia() {
   let root;
-  mountPreviewSections([{ key: 'main', label: '再生', build: (panel) => { root = panel; buildMain(); } }]);
+  mountPreviewSections([{ key: 'play', label: '再生', build: (panel) => { root = panel; buildMain(); } }]);
   if (!root) return;
   function buildMain() {
   noteEl.textContent = '再生できない場合は「公開先で開く」をご利用ください';
@@ -2282,7 +2516,7 @@ async function loadSheet() {
       bar.querySelectorAll('button').forEach((b) =>
         b.setAttribute('aria-pressed', String(b.dataset.sheet === name)));
     };
-    mountPreviewSections([{ key: 'table', label: '表', build: (panel) => {
+    mountPreviewSections([{ key: 'display', label: '表示', build: (panel) => {
       panel.innerHTML = '<div class="preview-toolbar"></div><div class="preview-sheet-body"></div>';
       bar = panel.querySelector('.preview-toolbar');
       sheetBody = panel.querySelector('.preview-sheet-body');
@@ -2318,20 +2552,20 @@ async function loadZipLike(mode) {
           .map((el) => el.textContent.trim()).filter(Boolean);
         if (parts.length) texts.push(parts.join('\n'));
       }
-      mountPreviewSections([{ key: 'text', label: '本文', build: (panel) => {
+      mountPreviewSections([{ key: 'display', label: '表示', build: (panel) => {
         panel.innerHTML = '<pre class="preview-text"></pre>';
         panel.querySelector('.preview-text').textContent =
-          texts.join('\n\n') || '本文テキストを抽出できませんでした。中身のファイル一覧はダウンロードして確認してください。';
+          texts.join('\n\n') || '本文テキストを抽出できませんでした。ダウンロードして確認してください。';
       } }]);
       return;
     }
     let zipPanel;
-    mountPreviewSections([{ key: 'contents', label: '中身', build: (panel) => { zipPanel = panel; buildZipList(panel); } }]);
+    mountPreviewSections([{ key: 'contents', label: '構成', build: (panel) => { zipPanel = panel; buildZipList(panel); } }]);
     if (!zipPanel) return;
     function buildZipList(panel) {
     panel.innerHTML = '<p class="preview-msg"></p><ul class="res-list"></ul><div class="preview-zip-inner"></div>';
     panel.querySelector('.preview-msg').textContent =
-      'ZIPの中身 ' + names.length + ' ファイル。テキスト系ファイルはクリックで中身を表示します。';
+      'ZIP内のファイル ' + names.length + ' 件。テキスト系ファイルはクリックで中身を表示します。';
     const ul = panel.querySelector('.res-list');
     const inner = panel.querySelector('.preview-zip-inner');
     for (const n of names) {
@@ -2347,12 +2581,45 @@ async function loadZipLike(mode) {
         inner.innerHTML = '<p class="preview-loading">読み込み中…</p>';
         try {
           const data = await zip.files[n].async('arraybuffer');
-          inner.innerHTML = '<h3></h3><pre class="preview-text"></pre>';
+          const truncated = data.byteLength > 512 * 1024;
+          const text = decodeText(data.slice(0, 512 * 1024));
+          /* CSV/TSV/JSON/TXT（GTFSのtxt含む）は表表示もできるようにし、
+             表／文字列を切り替えられるようにする（伊藤さん指示 2026-12-17） */
+          let table = null;
+          if (/\.(csv|tsv|json|geojson|txt)$/i.test(n)) {
+            const src = truncated && !/^\s*[[{]/.test(text)
+              ? text.slice(0, text.lastIndexOf('\n') + 1) : text;
+            const r = truncated && /^\s*[[{]/.test(text) ? null : textTable(src);
+            if (r) table = r.table;
+          }
+          inner.innerHTML = '<h3></h3>' +
+            (truncated
+              ? '<p class="preview-msg">ファイルの先頭部分のみ表示しています。</p>' : '') +
+            (table
+              ? '<div class="preview-toolbar">' +
+                '<button type="button" class="preview-tool-btn" data-inner="table" aria-pressed="true">表</button>' +
+                '<button type="button" class="preview-tool-btn" data-inner="text" aria-pressed="false">文字列</button>' +
+                '</div><div class="preview-zip-table"></div>' : '') +
+            '<pre class="preview-text"></pre>';
           inner.querySelector('h3').textContent = n;
-          inner.querySelector('.preview-text').textContent =
-            decodeText(data.slice(0, 512 * 1024));
+          const pre = inner.querySelector('.preview-text');
+          pre.textContent = text;
+          if (table) {
+            const tableDiv = inner.querySelector('.preview-zip-table');
+            buildTableSection(tableDiv, table);
+            pre.hidden = true;
+            inner.querySelectorAll('[data-inner]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const showTable = btn.dataset.inner === 'table';
+                tableDiv.hidden = !showTable;
+                pre.hidden = showTable;
+                inner.querySelectorAll('[data-inner]').forEach((b) =>
+                  b.setAttribute('aria-pressed', String(b === btn)));
+              });
+            });
+          }
         } catch (e) {
-          inner.innerHTML = '<p class="preview-msg">中身を表示できませんでした。</p>';
+          inner.innerHTML = '<p class="preview-msg">ファイルを表示できませんでした。</p>';
         }
       });
       ul.appendChild(li);
@@ -2377,7 +2644,7 @@ async function loadGeneric() {
       const uni = new TextDecoder('utf-16le').decode(buf);
       const runs = uni.match(/[^\u0000-\u001f\ufffd]{4,}/g) || [];
       const text = runs.join('\n').slice(0, TEXT_TAB_LIMIT);
-      mountPreviewSections([{ key: 'text', label: '文字列', build: (panel) => {
+      mountPreviewSections([{ key: 'display', label: '表示', build: (panel) => {
         panel.innerHTML = '<p class="preview-msg"></p><pre class="preview-text"></pre>';
         panel.querySelector('.preview-msg').textContent =
           '旧Office形式（DOC/PPT等）のため本文の完全な抽出はできません。' +
@@ -2391,12 +2658,29 @@ async function loadGeneric() {
     const text = decodeText(buf);
     const printable = (text.match(/[\u0020-\u007e\u3000-\u30ff\u3400-\u9fff\uff00-\uffef\n\r\t]/g) || []).length;
     if (text.length && printable / text.length > 0.85) {
-      mountPreviewSections([{ key: 'text', label: '文字列', build: (panel) => {
+      // その他形式でも、JSON・区切りテキストとして読めれば表を追加する
+      const src = truncated && !/^\s*[[{]/.test(text)
+        ? text.slice(0, text.lastIndexOf('\n') + 1) : text;
+      const r = truncated && /^\s*[[{]/.test(text) ? null : textTable(src);
+      const sections = [];
+      if (r && r.table) {
+        sections.push({ key: 'table', label: '表', build: (panel) => {
+          if (truncated) {
+            const p = document.createElement('p');
+            p.className = 'preview-msg';
+            p.textContent = 'ファイルの先頭部分のみ表にしています。';
+            panel.appendChild(p);
+          }
+          buildTableSection(panel, r.table);
+        } });
+      }
+      sections.push({ key: 'text', label: '文字列', build: (panel) => {
         panel.innerHTML = (truncated
           ? '<p class="preview-msg">ファイルの先頭部分のみ表示しています。</p>' : '') +
           '<pre class="preview-text"></pre>';
         panel.querySelector('.preview-text').textContent = text;
-      } }]);
+      } });
+      mountPreviewSections(sections);
       return;
     }
     const bytes = head.subarray(0, 64 * 1024);

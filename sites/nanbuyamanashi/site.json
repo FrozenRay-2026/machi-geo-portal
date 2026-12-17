@@ -1,0 +1,54 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。南部町が公開しているオープンデータをやまなしデータプラットフォームからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogAllFq": "organization:town_nanbu",
+  "catalogDatasetUrl": "https://catalog.dataplatform-yamanashi.jp/dataset/",
+  "catalogFq": "organization:town_nanbu",
+  "center": [
+   35.2424,
+   138.4861
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "南部町",
+  "useProxy": true,
+  "zoom": 12
+ },
+ "catalogName": "やまなしデータプラットフォーム",
+ "catalogUrl": "https://dataplatform-yamanashi.jp/",
+ "dataSourceNote": "データは<a href=\"https://dataplatform-yamanashi.jp/\" target=\"_blank\" rel=\"noopener\">やまなしデータプラットフォーム</a>で公開されている南部町のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "南部町",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "やまなしデータプラットフォーム（catalog.dataplatform-yamanashi.jp、全303件）で南部町の2件。地図形式のリソースはないため地図一覧は空でカタログのみ。ライセンスはCC BY中心（一部未指定、各データセットの表示に従う）。",
+ "readmeIntro": "やまなしデータプラットフォームで公開されている南部町のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "やまなしデータプラットフォームはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "南部町オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、南部町とは関係がありません。",
+ "unofficialNote": "南部町および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "catalog.dataplatform-yamanashi.jp",
+  "dataHost": "catalog.dataplatform-yamanashi.jp",
+  "dataHosts": [
+   "catalog.dataplatform-yamanashi.jp"
+  ],
+  "userAgent": "nanbuyamanashi-open-data-map"
+ },
+ "zipPath": "nanbuyamanashi-open-data-map.zip"
+}
