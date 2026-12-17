@@ -1579,11 +1579,13 @@ async function init() {
 
   let results = [];
   try {
-    // 取りこぼしがないよう全ページ取得する
+    // 地図登録が無い自治体（カタログのみ）は一覧に出すものが無いので取得しない
     const all = [];
-    for (let start = 0; ; start += API_PAGE_SIZE) {
+    const hasCfg = Object.keys(window.DATASET_CONFIG || {}).length > 0;
+    for (let start = 0; hasCfg; start += API_PAGE_SIZE) {
       const fq = SITE.catalogFq ? `&fq=${encodeURIComponent(SITE.catalogFq)}` : '';
-      const resp = await fetch(`${API_BASE}package_search?rows=${API_PAGE_SIZE}&start=${start}${fq}`);
+      const q = SITE.catalogQ ? `&q=${encodeURIComponent(SITE.catalogQ)}` : '';
+      const resp = await fetch(`${API_BASE}package_search?rows=${API_PAGE_SIZE}&start=${start}${fq}${q}`);
       const json = await resp.json();
       const page = (json.result && json.result.results) || [];
       all.push(...page);

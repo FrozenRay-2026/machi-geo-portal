@@ -1306,7 +1306,8 @@ async function init() {
     const all = [];
     for (let start = 0; ; start += API_PAGE_SIZE) {
       const fq = SITE.catalogAllFq ? `&fq=${encodeURIComponent(SITE.catalogAllFq)}` : '';
-      const resp = await fetch(`${API_BASE}package_search?rows=${API_PAGE_SIZE}&start=${start}${fq}`);
+      const q = SITE.catalogQ ? `&q=${encodeURIComponent(SITE.catalogQ)}` : '';
+      const resp = await fetch(`${API_BASE}package_search?rows=${API_PAGE_SIZE}&start=${start}${fq}${q}`);
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       const json = await resp.json();
       const page = (json.result && json.result.results) || [];

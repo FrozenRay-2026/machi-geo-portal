@@ -110,6 +110,10 @@ h2 { font-size: 18px; color: var(--accent); margin: 20px 0 8px; }
   min-height: 36px; display: inline-flex; align-items: center;
 }
 .card-open:hover { background: var(--accent-dark); color: var(--on-accent); }
+.card-open.disabled { background: #c9ccd1; color: #6b7078; cursor: not-allowed; pointer-events: none; }
+@media (prefers-color-scheme: dark) {
+  .card-open.disabled { background: #3a3f46; color: #8a9099; }
+}
 @media (prefers-color-scheme: dark) {
   .card-open { background: var(--accent); color: var(--on-accent); }
 }

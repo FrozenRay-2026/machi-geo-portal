@@ -7888,6 +7888,522 @@ const SITES = [
     summary: '地図データなし（カタログのみ）',
     catalog: '島根県オープンデータポータル',
     catalogUrl: 'https://shimane-opendata.jp/'
+  },
+  {
+    name: '千葉県',
+    key: 'chibaken',
+    code: '120006',
+    pref: '千葉県',
+    url: 'https://chibaken-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 1880,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '千葉市',
+    key: 'chibashi',
+    code: '121002',
+    pref: '千葉県',
+    url: 'https://chibashi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '銚子市',
+    key: 'choshi',
+    code: '122025',
+    pref: '千葉県',
+    url: 'https://choshi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 10,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '市川市',
+    key: 'ichikawa',
+    code: '122033',
+    pref: '千葉県',
+    url: 'https://ichikawa-open-data-map.pages.dev',
+    datasets: 3,
+    catalogTotal: 44,
+    summary: '地図データ3件（SHP）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '館山市',
+    key: 'tateyama',
+    code: '122050',
+    pref: '千葉県',
+    url: 'https://tateyama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 17,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '木更津市',
+    key: 'kisarazu',
+    code: '122068',
+    pref: '千葉県',
+    url: 'https://kisarazu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 14,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '松戸市',
+    key: 'matsudo',
+    code: '122076',
+    pref: '千葉県',
+    url: 'https://matsudo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 20,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '野田市',
+    key: 'noda',
+    code: '122084',
+    pref: '千葉県',
+    url: 'https://noda-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 6,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '茂原市',
+    key: 'mobara',
+    code: '122106',
+    pref: '千葉県',
+    url: 'https://mobara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 27,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '成田市',
+    key: 'narita',
+    code: '122114',
+    pref: '千葉県',
+    url: 'https://narita-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '佐倉市',
+    key: 'sakura',
+    code: '122122',
+    pref: '千葉県',
+    url: 'https://sakura-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 22,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '旭市',
+    key: 'asahi',
+    code: '122157',
+    pref: '千葉県',
+    url: 'https://asahi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 9,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '習志野市',
+    key: 'narashino',
+    code: '122165',
+    pref: '千葉県',
+    url: 'https://narashino-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 29,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '柏市',
+    key: 'kashiwa',
+    code: '122173',
+    pref: '千葉県',
+    url: 'https://kashiwa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 24,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '勝浦市',
+    key: 'katsuura',
+    code: '122181',
+    pref: '千葉県',
+    url: 'https://katsuura-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 13,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '市原市',
+    key: 'ichihara',
+    code: '122190',
+    pref: '千葉県',
+    url: 'https://ichihara-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 573,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '流山市',
+    key: 'nagareyama',
+    code: '122203',
+    pref: '千葉県',
+    url: 'https://nagareyama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 244,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '八千代市',
+    key: 'yachiyo',
+    code: '122211',
+    pref: '千葉県',
+    url: 'https://yachiyo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 15,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '我孫子市',
+    key: 'abiko',
+    code: '122220',
+    pref: '千葉県',
+    url: 'https://abiko-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 14,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '鴨川市',
+    key: 'kamogawa',
+    code: '122238',
+    pref: '千葉県',
+    url: 'https://kamogawa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '君津市',
+    key: 'kimitsu',
+    code: '122254',
+    pref: '千葉県',
+    url: 'https://kimitsu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 36,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '富津市',
+    key: 'futtsu',
+    code: '122262',
+    pref: '千葉県',
+    url: 'https://futtsu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 36,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '四街道市',
+    key: 'yotsukaido',
+    code: '122289',
+    pref: '千葉県',
+    url: 'https://yotsukaido-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 21,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '袖ケ浦市',
+    key: 'sodegaura',
+    code: '122297',
+    pref: '千葉県',
+    url: 'https://sodegaura-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 10,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '八街市',
+    key: 'yachimata',
+    code: '122301',
+    pref: '千葉県',
+    url: 'https://yachimata-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 10,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '印西市',
+    key: 'inzai',
+    code: '122319',
+    pref: '千葉県',
+    url: 'https://inzai-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 16,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '白井市',
+    key: 'shiroi',
+    code: '122327',
+    pref: '千葉県',
+    url: 'https://shiroi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 11,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '富里市',
+    key: 'tomisato',
+    code: '122335',
+    pref: '千葉県',
+    url: 'https://tomisato-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 11,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '南房総市',
+    key: 'minamiboso',
+    code: '122343',
+    pref: '千葉県',
+    url: 'https://minamiboso-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 5,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '匝瑳市',
+    key: 'sosa',
+    code: '122351',
+    pref: '千葉県',
+    url: 'https://sosa-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 8,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '香取市',
+    key: 'katori',
+    code: '122360',
+    pref: '千葉県',
+    url: 'https://katori-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 11,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '山武市',
+    key: 'sammu',
+    code: '122378',
+    pref: '千葉県',
+    url: 'https://sammu-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: 'いすみ市',
+    key: 'isumi',
+    code: '122386',
+    pref: '千葉県',
+    url: 'https://isumi-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '大網白里市',
+    key: 'oamishirasato',
+    code: '122394',
+    pref: '千葉県',
+    url: 'https://oamishirasato-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 12,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '栄町',
+    key: 'sakae',
+    code: '123293',
+    pref: '千葉県',
+    url: 'https://sakae-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 129,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '多古町',
+    key: 'tako',
+    code: '123471',
+    pref: '千葉県',
+    url: 'https://tako-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 10,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '東庄町',
+    key: 'tonosho',
+    code: '123498',
+    pref: '千葉県',
+    url: 'https://tonosho-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '芝山町',
+    key: 'shibayama',
+    code: '124095',
+    pref: '千葉県',
+    url: 'https://shibayama-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 7,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '横芝光町',
+    key: 'yokoshibahikari',
+    code: '124109',
+    pref: '千葉県',
+    url: 'https://yokoshibahikari-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '長南町',
+    key: 'chonan',
+    code: '124273',
+    pref: '千葉県',
+    url: 'https://chonan-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '大多喜町',
+    key: 'otaki',
+    code: '124419',
+    pref: '千葉県',
+    url: 'https://otaki-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '鋸南町',
+    key: 'kyonan',
+    code: '124630',
+    pref: '千葉県',
+    url: 'https://kyonan-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 2,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '千葉県オープンデータサイト',
+    catalogUrl: 'https://opendata.pref.chiba.lg.jp/'
+  },
+  {
+    name: '東京都',
+    key: 'tokyo',
+    code: '130001',
+    pref: '東京都',
+    url: 'https://tokyo-open-data-map.pages.dev',
+    datasets: 0,
+    catalogTotal: 4203,
+    summary: '地図データなし（カタログのみ）',
+    catalog: '東京都オープンデータカタログサイト',
+    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/'
   }
 ];
 
@@ -7939,7 +8455,7 @@ function buildCard(s) {
   meta.className = 'card-meta';
   const badge = document.createElement('span');
   badge.className = 'badge';
-  badge.textContent = 'データセット 全' + s.catalogTotal + '件（地図' + s.datasets + '件）';
+  badge.textContent = 'オープンデータ' + s.catalogTotal + '件　地図データ' + s.datasets + '件';
   meta.appendChild(badge);
   const pref = document.createElement('span');
   pref.className = 'pref';
@@ -7947,10 +8463,12 @@ function buildCard(s) {
   meta.appendChild(pref);
   card.appendChild(meta);
 
-  const sum = document.createElement('p');
-  sum.className = 'card-summary';
-  sum.textContent = s.summary;
-  card.appendChild(sum);
+  if (s.summary && s.summary !== '地図データなし（カタログのみ）') {
+    const sum = document.createElement('p');
+    sum.className = 'card-summary';
+    sum.textContent = s.summary;
+    card.appendChild(sum);
+  }
 
   const cat = document.createElement('p');
   cat.className = 'card-catalog';
@@ -7966,11 +8484,15 @@ function buildCard(s) {
   const actions = document.createElement('div');
   actions.className = 'card-actions';
 
-  const open = document.createElement('a');
-  open.className = 'card-open';
-  open.href = s.url;
+  const open = document.createElement(s.datasets > 0 ? 'a' : 'span');
+  open.className = 'card-open' + (s.datasets > 0 ? '' : ' disabled');
+  if (s.datasets > 0) {
+    open.href = s.url;
+    open.addEventListener('click', function () { trackClick(s, 'map'); });
+  } else {
+    open.setAttribute('aria-disabled', 'true');
+  }
   open.textContent = 'マップを開く';
-  open.addEventListener('click', function () { trackClick(s, 'map'); });
   actions.appendChild(open);
 
   const catOpen = document.createElement('a');

@@ -1,0 +1,56 @@
+{
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。東京都が公開しているオープンデータを東京都オープンデータカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "app": {
+  "apiBase": "/proxy/api/",
+  "apiPageSize": 500,
+  "catalogAllFq": "organization:t0000*",
+  "catalogDatasetUrl": "https://catalog.data.metro.tokyo.lg.jp/dataset/",
+  "catalogFq": "organization:t0000*",
+  "center": [
+   35.6939,
+   139.7036
+  ],
+  "groupOrder": [
+   "防災・安全",
+   "子育て・教育",
+   "健康・福祉",
+   "施設・行政",
+   "交通",
+   "観光・文化",
+   "自然・環境",
+   "まちづくり",
+   "その他"
+  ],
+  "keepConfigSize": true,
+  "orgName": "東京都",
+  "useProxy": true,
+  "zoom": 10
+ },
+ "catalogName": "東京都オープンデータカタログサイト",
+ "catalogUrl": "https://catalog.data.metro.tokyo.lg.jp/",
+ "dataSourceNote": "データは<a href=\"https://catalog.data.metro.tokyo.lg.jp/\" target=\"_blank\" rel=\"noopener\">東京都オープンデータカタログサイト</a>で公開されている東京都（都庁各局）のデータセットを、リアルタイムで参照して表示しています。",
+ "ga": "G-EGFEFVFK9Y",
+ "headerLinks": "",
+ "orgName": "東京都",
+ "osmExtra": "",
+ "portalUrl": "https://open-data-map-hub.pages.dev",
+ "readmeData": "都庁各局のデータセット全4,203件（組織コードt0000*、32組織）。GeoJSON保有0件のため地図一覧は空でカタログページのみ全件を閲覧・ダウンロードできる。ライセンスはCC BY中心（各データセットの表示に従う）。",
+ "readmeIntro": "東京都オープンデータカタログで公開されている東京都（都庁各局）のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "東京都オープンデータカタログはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "searchExamples": "避難、施設",
+ "sizeNote": "",
+ "title": "東京都オープンデータマップ",
+ "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、東京都とは関係がありません。",
+ "unofficialNote": "東京都および関係機関の公式サイトではありません",
+ "worker": {
+  "apiHost": "catalog.data.metro.tokyo.lg.jp",
+  "dataHost": "www.opendata.metro.tokyo.lg.jp",
+  "dataHosts": [
+   "www.opendata.metro.tokyo.lg.jp",
+   "catalog.data.metro.tokyo.lg.jp",
+   "ckan.odpt.org"
+  ],
+  "userAgent": "tokyo-open-data-map"
+ },
+ "zipPath": "tokyo-open-data-map.zip"
+}
