@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>まちジオポータル</title>
-<meta name="description" content="自治体のオープンデータカタログのGeoJSONをリアルタイム参照して地図で見て、その場でダウンロードできる公開型GISの入口サイト。個人運営・非公式。">
+<title>{{hubTitle}}</title>
+{{seoHeadHub}}
 <meta name="theme-color" content="#1f5fa8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -49,6 +49,7 @@
     <p id="noResult" class="no-result" hidden>該当する自治体がありません。検索条件を変えてみてください。</p>
     <noscript><p>一覧の表示にはJavaScriptが必要です。</p></noscript>
   </section>
+{{staticSiteList}}
 </main>
 
 <footer>

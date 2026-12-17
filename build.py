@@ -17,6 +17,9 @@ config.js（データセット一覧）、extra/（姫路のダッシュボー�
 公開（Cloudflareへのデプロイ）はこのスクリプトでは行わない。
 """
 import binascii
+import datetime
+import html as html_mod
+import re
 import json
 import os
 import struct
@@ -203,6 +206,142 @@ def hub_pwa_files():
         'その場でダウンロードできる公開型GISの入口サイト。個人運営・非公式。')
 
 
+# --- SEO（タイトル・説明文・OGP・canonical・構造化データ・sitemap） ---------
+# 正規URLは統合版。自治体名・都道府県・カタログ総数は site-hub/app.js の
+# SITES（カード表示用データ）から読むので、自治体追加時はカード追加だけで
+# SEO側も自動追随する。
+SITE_ORIGIN = 'https://open-data-map-hub.pages.dev'
+HUB_TITLE = 'まちジオポータル｜自治体オープンデータを地図で見る・ダウンロードできる公開型GIS'
+
+
+def hub_sites_data():
+    """site-hub/app.js の SITES から name/key/code/pref/catalogTotal を読む。"""
+    src = open(os.path.join(BASE, 'site-hub', 'app.js'), encoding='utf-8').read()
+    pat = re.compile(
+        r"name:\s*'([^']+)',\s*\n\s*key:\s*'([^']+)',\s*\n\s*code:\s*'([^']+)',"
+        r"\s*\n\s*pref:\s*'([^']+)'.*?catalogTotal:\s*(\d+)", re.S)
+    entries = [{'name': m[0], 'key': m[1], 'code': m[2], 'pref': m[3],
+                'catalogTotal': int(m[4])} for m in pat.findall(src)]
+    keys = [e['key'] for e in entries]
+    if sorted(keys) != sorted(HUB_SITES):
+        raise SystemExit('site-hub/app.js の SITES と build.py の HUB_SITES が一致しません')
+    return entries
+
+
+def _esc(text):
+    return html_mod.escape(str(text), quote=True)
+
+
+def _seo_head(title, description, url, json_ld):
+    """meta description・canonical・OGP・構造化データのhead断片。
+    url が None のときは canonical/og:url を出さない（姫路個別版等）。"""
+    lines = [f'<meta name="description" content="{_esc(description)}">']
+    if url:
+        lines.append(f'<link rel="canonical" href="{_esc(url)}">')
+    lines += [
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="まちジオポータル">',
+        f'<meta property="og:title" content="{_esc(title)}">',
+        f'<meta property="og:description" content="{_esc(description)}">',
+    ]
+    if url:
+        lines.append(f'<meta property="og:url" content="{_esc(url)}">')
+        lines.append(f'<meta property="og:image" content="{SITE_ORIGIN}/icon-192.png">')
+    ld = json.dumps(json_ld, ensure_ascii=False).replace('</', '<\\/')
+    lines.append(f'<script type="application/ld+json">{ld}</script>')
+    return '\n'.join(lines)
+
+
+def _breadcrumb(pref, org, url):
+    items = [{'name': 'まちジオポータル', 'item': SITE_ORIGIN + '/'}]
+    if pref and pref != org:
+        items.append({'name': pref})
+    items.append({'name': org, 'item': url})
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        dict({'@type': 'ListItem', 'position': i + 1}, **it)
+        for i, it in enumerate(items)]}
+
+
+def seo_values(key, cfg, entry):
+    """自治体ページ（マップ／カタログ）のタイトルとSEO head断片。
+    entry は hub_sites_data() の1件。統合版に無い自治体（姫路）は
+    従来タイトルのまま canonical なし。"""
+    org = cfg.get('orgName') or cfg['title']
+    if entry is None:
+        desc = f"{cfg['title']}。個人運営・非公式。"
+        head = _seo_head(cfg['title'], desc, None,
+                         {'@context': 'https://schema.org', '@type': 'WebPage',
+                          'name': cfg['title'], 'description': desc})
+        return {'mapTitle': cfg['title'], 'catalogTitle': f'{org}データカタログ｜{cfg["title"]}',
+                'seoHeadMap': head, 'seoHeadCatalog': head}
+    total = f"{entry['catalogTotal']:,}"
+    map_title = f'{org}オープンデータマップ｜まちジオポータル'
+    map_desc = (f'{org}が公開するオープンデータ全{total}件を地図で表示・ダウンロード。'
+                '公式カタログをリアルタイム参照。個人運営・非公式。')
+    map_url = f"{SITE_ORIGIN}/{key}/"
+    cat_title = f'{org}データカタログ｜まちジオポータル'
+    cat_desc = (f'{org}が公開するオープンデータ全{total}件のデータセット一覧。'
+                '検索・プレビュー・ダウンロードができ、公式カタログをリアルタイム参照。'
+                '個人運営・非公式。')
+    cat_url = f"{SITE_ORIGIN}/{key}/catalog.html"
+    def ld(title, desc, url):
+        return {'@context': 'https://schema.org', '@graph': [
+            {'@type': 'WebPage', 'name': title, 'description': desc, 'url': url,
+             'inLanguage': 'ja',
+             'isPartOf': {'@type': 'WebSite', 'name': 'まちジオポータル',
+                          'url': SITE_ORIGIN + '/'}},
+            _breadcrumb(entry['pref'], org, url)]}
+    return {'mapTitle': map_title, 'catalogTitle': cat_title,
+            'seoHeadMap': _seo_head(map_title, map_desc, map_url, ld(map_title, map_desc, map_url)),
+            'seoHeadCatalog': _seo_head(cat_title, cat_desc, cat_url, ld(cat_title, cat_desc, cat_url))}
+
+
+def hub_seo_values(entries, link_prefix=''):
+    """トップのSEO head断片と静的自治体一覧HTML。
+    link_prefix は一覧リンクの接頭辞（統合版は相対 ''、hub単体版は絶対URL）。"""
+    n = len(entries)
+    total = sum(e['catalogTotal'] for e in entries)
+    desc = (f'全国{n}自治体のオープンデータ（全{total:,}データセット）を、公式カタログから'
+            'リアルタイム参照して地図で見て、その場でダウンロードできる公開型GIS。'
+            'データは複製せず公開先を直接参照。個人運営・非公式。')
+    ld = {'@context': 'https://schema.org', '@type': 'WebSite',
+          'name': 'まちジオポータル', 'url': SITE_ORIGIN + '/',
+          'description': desc, 'inLanguage': 'ja'}
+    # 静的一覧：都道府県グループ順（市町村コード順＝JIS順）に全自治体リンク
+    groups = {}
+    for e in sorted(entries, key=lambda e: e['code']):
+        groups.setdefault(e['pref'], []).append(e)
+    parts = ['<section class="static-site-list" aria-label="自治体一覧">',
+             f'<h2>自治体一覧（全{n}件）</h2>']
+    for pref, es in groups.items():
+        parts.append(f'<h3>{_esc(pref)}（{len(es)}件）</h3>')
+        parts.append('<ul>')
+        for e in es:
+            parts.append(
+                f'<li><a href="{link_prefix}{e["key"]}/">{_esc(e["name"])}オープンデータマップ</a>'
+                f'（<a href="{link_prefix}{e["key"]}/catalog.html">データカタログ</a>）</li>')
+        parts.append('</ul>')
+    parts.append('</section>')
+    return {'hubTitle': HUB_TITLE,
+            'seoHeadHub': _seo_head(HUB_TITLE, desc, SITE_ORIGIN + '/', ld),
+            'staticSiteList': '\n'.join(parts)}
+
+
+def sitemap_and_robots(entries):
+    today = datetime.date.today().isoformat()
+    urls = [SITE_ORIGIN + '/']
+    for e in sorted(entries, key=lambda e: e['code']):
+        urls.append(f"{SITE_ORIGIN}/{e['key']}/")
+        urls.append(f"{SITE_ORIGIN}/{e['key']}/catalog.html")
+    body = ['<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    body += [f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>' for u in urls]
+    body.append('</urlset>')
+    robots = ('User-agent: *\nAllow: /\n\n'
+              f'Sitemap: {SITE_ORIGIN}/sitemap.xml\n')
+    return '\n'.join(body) + '\n', robots
+
+
 def fill(template, values):
     out = template
     for key, val in values.items():
@@ -213,7 +352,7 @@ def fill(template, values):
     return out
 
 
-def render_files(key, unified=False):
+def render_files(key, unified=False, hub_entry=None):
     site_dir = os.path.join(BASE, 'sites', key)
     cfg = json.load(open(os.path.join(site_dir, 'site.json'), encoding='utf-8'))
     values = {k: v for k, v in cfg.items() if isinstance(v, str)}
@@ -237,6 +376,7 @@ def render_files(key, unified=False):
     else:
         data_hosts = []
     values['siteConfigJson'] = json.dumps(app_cfg, ensure_ascii=False)
+    values.update(seo_values(key, cfg, hub_entry))
 
     files = {}
 
@@ -311,8 +451,15 @@ def build_hub():
     """hub単体版：site-hub/ のファイル＋PWA（manifest・アイコン）で
     open-data-map-hub.zip を生成する（従来の手動ZIP再生成を置き換え）。"""
     files = {}
-    for name in ['index.html', 'app.js', 'style.css', 'LICENSE', 'README.md']:
+    for name in ['app.js', 'style.css', 'LICENSE', 'README.md']:
         files[name] = open(os.path.join(BASE, 'site-hub', name), 'rb').read()
+    entries = hub_sites_data()
+    files['index.html'] = fill(
+        open(os.path.join(BASE, 'site-hub', 'index.html'), encoding='utf-8').read(),
+        hub_seo_values(entries, link_prefix=SITE_ORIGIN + '/')).encode('utf-8')
+    sitemap, robots = sitemap_and_robots(entries)
+    files['sitemap.xml'] = sitemap.encode('utf-8')
+    files['robots.txt'] = robots.encode('utf-8')
     files.update(hub_pwa_files())
     zip_path = os.path.join(BASE, 'open-data-map-hub.zip')
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
@@ -345,7 +492,14 @@ def build_unified():
         hub_app = hub_app.replace(f"https://{key}-open-data-map.pages.dev", key)
     if 'pages.dev' in hub_app:
         raise SystemExit('hub app.js に未置換の pages.dev リンクがあります')
-    put('index.html', open(os.path.join(BASE, 'site-hub', 'index.html'), 'rb').read())
+    entries = hub_sites_data()
+    entry_by_key = {e['key']: e for e in entries}
+    put('index.html', fill(
+        open(os.path.join(BASE, 'site-hub', 'index.html'), encoding='utf-8').read(),
+        hub_seo_values(entries)))
+    sitemap, robots = sitemap_and_robots(entries)
+    put('sitemap.xml', sitemap)
+    put('robots.txt', robots)
     put('app.js', hub_app)
     put('style.css', open(os.path.join(BASE, 'site-hub', 'style.css'), 'rb').read())
     put('LICENSE', open(os.path.join(BASE, 'common', 'LICENSE'), 'rb').read())
@@ -355,7 +509,7 @@ def build_unified():
     # 各自治体
     worker_sites = {}
     for key in HUB_SITES:
-        cfg, files, data_hosts = render_files(key, unified=True)
+        cfg, files, data_hosts = render_files(key, unified=True, hub_entry=entry_by_key[key])
         for name, content in files.items():
             put(f'{key}/{name}', content)
         w = cfg['worker']
