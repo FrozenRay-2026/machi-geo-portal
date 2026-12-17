@@ -13,8 +13,8 @@
 <link rel="preconnect" href="{{catalogUrl}}">
 <link rel="preconnect" href="https://data.bodik.jp">
 <link rel="preconnect" href="https://www.googletagmanager.com">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="catalog.css">{{gaTag}}
+<link rel="stylesheet" href="{{assetBase}}style.css">
+<link rel="stylesheet" href="{{assetBase}}catalog.css">{{gaTag}}
 </head>
 <body class="catalog-page">
 <header>
@@ -77,10 +77,11 @@
   <span class="foot-sep">｜</span>
   <span>運営：個人（非公式）</span>
     <a href="https://github.com/FrozenRay-2026/machi-geo-portal/issues" target="_blank" rel="noopener">不具合報告（GitHub）</a>
-  <a class="foot-about" href="index.html#about">このサイトについて</a>
+  <a id="aboutBtn" class="foot-about" href="#about">このサイトについて</a>
 </footer>
 
+{{aboutModal}}
 <script>window.SITE_CONFIG = {{siteConfigJson}};</script>
-<script src="catalog.js"></script>
+<script src="{{assetBase}}catalog.js"></script>
 </body>
 </html>

@@ -1,0 +1,63 @@
+<!-- 「このサイトについて」モーダル（マップ／カタログ／プレビュー共通。本文はここだけを直す） -->
+<div id="aboutModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">このサイトについて</h2>
+    <div class="modal-body">
+      <p class="about-lead">地図でデータを眺めて、<br class="sp-br">気になったらそのままダウンロード。</p>
+      <p>{{aboutLead}}</p>
+
+      <h3>使い方</h3>
+      <ol class="about-steps">
+        <li>
+          <span class="step-num" aria-hidden="true">1</span>
+          <div><strong>データを探す</strong>
+          <p>「データセット」タブに、地図に表示できるデータが並んでいます。上の検索欄にキーワード（例：{{searchExamples}}）を入れると絞り込めます。</p></div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">2</span>
+          <div><strong>地図に表示する</strong>
+          <p>データ名の左の <span class="ui-chip">表示</span> を押すと、地図に表示されます。もう一度押すと消えます。いくつでも重ねて表示できます。{{sizeNote}}</p></div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">3</span>
+          <div><strong>見やすく調整する</strong>
+          <p>「レイヤ」タブでは、表示中のデータごとに次のことができます。</p>
+          <ul class="about-mini">
+            <li>目のマーク：表示／非表示の切り替え</li>
+            <li>区分の項目：押すとその区分だけに絞り込み</li>
+            <li>透過度：つまみで透け具合を調整</li>
+            <li><span class="ui-chip">削除</span>：レイヤから外す</li>
+          </ul></div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">4</span>
+          <div><strong>くわしく見る・入手する</strong>
+          <p><span class="ui-chip">詳細</span> でカタログサイトのデータページが開きます。<span class="ui-chip">ダウンロード</span> で表示中のデータをその場で保存できます。</p></div>
+        </li>
+      </ol>
+
+      <h3>データと出典</h3>
+      <ul>
+        <li>{{dataSourceNote}}</li>
+        <li>データのライセンスなどの利用条件は、各データの <span class="ui-chip">詳細</span> からカタログサイトでご確認ください。</li>
+        <li>背景地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（国土地理院）、<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>（© OpenStreetMap contributors{{osmExtra}}）</li>
+        <li>使用ライブラリ：<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>（BSD 2-Clause）、<a href="https://github.com/Leaflet/Leaflet.markercluster" target="_blank" rel="noopener">Leaflet.markercluster</a>（MIT License）、<a href="https://github.com/flatgeobuf/flatgeobuf" target="_blank" rel="noopener">FlatGeobuf</a>（BSD 2-Clause）、<a href="https://github.com/Stuk/jszip" target="_blank" rel="noopener">JSZip</a>（MIT License）、<a href="https://github.com/mbostock/shapefile" target="_blank" rel="noopener">shapefile</a>（BSD 3-Clause）、<a href="https://github.com/proj4js/proj4js" target="_blank" rel="noopener">proj4js</a>（MIT License）</li>
+      </ul>
+
+      <h3>このサイトのライセンス</h3>
+      <p>このサイトのプログラム（HTML・CSS・JavaScript）は、<a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU General Public License v3.0</a>（GPL-3.0-or-later）のもとで公開しています。表示しているデータや背景地図は対象外で、それぞれの提供元の利用条件に従います。</p>
+
+      <h3>ご注意</h3>
+      <ul>
+        <li>{{unofficialLi}}</li>
+        <li>データの正確性・最新性は保証できません。大切な用途では、カタログサイトの元データもあわせてご確認ください。</li>
+        <li>アクセス解析（Googleアナリティクス）を使用しています。現在地の位置情報はお使いのブラウザの中だけで使われ、送信・保存されることはありません。</li>
+      </ul>
+
+      <h3>連絡先</h3>
+      <p>不具合の報告やご意見は、GitHubのIssuesへお願いします。<br>
+      <a href="https://github.com/FrozenRay-2026/machi-geo-portal/issues" target="_blank" rel="noopener">https://github.com/FrozenRay-2026/machi-geo-portal/issues</a></p>
+    </div>
+    <button id="aboutClose" type="button">閉じる</button>
+  </div>
+</div>

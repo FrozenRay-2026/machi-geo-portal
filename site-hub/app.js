@@ -8885,10 +8885,14 @@ function buildCard(s) {
 
   const meta = document.createElement('p');
   meta.className = 'card-meta';
-  const badge = document.createElement('span');
-  badge.className = 'badge';
-  badge.textContent = 'オープンデータ' + s.catalogTotal + '件　地図データ' + s.datasets + '件';
-  meta.appendChild(badge);
+  const badgeOpen = document.createElement('span');
+  badgeOpen.className = 'badge badge-open';
+  badgeOpen.textContent = 'オープンデータ' + s.catalogTotal + '件';
+  meta.appendChild(badgeOpen);
+  const badgeMap = document.createElement('span');
+  badgeMap.className = 'badge badge-map';
+  badgeMap.textContent = '地図データ' + s.datasets + '件';
+  meta.appendChild(badgeMap);
   const pref = document.createElement('span');
   pref.className = 'pref';
   pref.textContent = s.pref;

@@ -11,6 +11,8 @@ config.js（データセット一覧）、extra/（姫路のダッシュボー�
   python3 build.py hub        # hub単体版を生成（open-data-map-hub.zip）
   python3 build.py unified    # 統合版を生成（site-unified/ と machi-geo-portal-unified.zip）
                               # トップ=hub、各自治体は /<key>/ 配下。姫路・相生は含めない。
+                              # 共通CSS/JS・LICENSE・アイコンは /assets/ に1部だけ置く
+                              # （2026-12-17集約。自治体フォルダはHTML3枚+config.js+manifestのみ）
                               # 公開先は既存 open-data-map-hub プロジェクト想定
 
 生成先は従来どおり site-<key>/ と各ZIP（姫路は from-drive/himeji-deploy.zip）。
@@ -170,10 +172,12 @@ def _icon_png(size):
     return png
 
 
-def pwa_files(name, short_name, description):
+def pwa_files(name, short_name, description, icon_prefix='', include_icons=True):
     """manifest.webmanifest とアイコン2種を {ファイル名: bytes} で返す。
     start_url/scope は相対（"."）なので、個別版（ドメイン直下）でも
-    統合版（/<key>/ 配下）でもそのまま効く。"""
+    統合版（/<key>/ 配下）でもそのまま効く。統合版の自治体manifestは
+    icon_prefix='../assets/' で共通アイコンを参照し、include_icons=False
+    でアイコン本体を自治体フォルダに置かない。"""
     manifest = {
         'name': name,
         'short_name': short_name,
@@ -187,19 +191,19 @@ def pwa_files(name, short_name, description):
         'theme_color': '#1f5fa8',
         'categories': ['utilities'],
         'icons': [
-            {'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png',
+            {'src': icon_prefix + 'icon-192.png', 'sizes': '192x192', 'type': 'image/png',
              'purpose': 'any'},
-            {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png',
+            {'src': icon_prefix + 'icon-512.png', 'sizes': '512x512', 'type': 'image/png',
              'purpose': 'any'},
-            {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png',
+            {'src': icon_prefix + 'icon-512.png', 'sizes': '512x512', 'type': 'image/png',
              'purpose': 'maskable'},
         ],
     }
-    return {
-        'manifest.webmanifest': json.dumps(manifest, ensure_ascii=False, indent=1).encode('utf-8'),
-        'icon-192.png': _icon_png(192),
-        'icon-512.png': _icon_png(512),
-    }
+    files = {'manifest.webmanifest': json.dumps(manifest, ensure_ascii=False, indent=1).encode('utf-8')}
+    if include_icons:
+        files['icon-192.png'] = _icon_png(192)
+        files['icon-512.png'] = _icon_png(512)
+    return files
 
 
 def hub_pwa_files():
@@ -345,6 +349,10 @@ def render_files(key, unified=False, hub_entry=None):
     cfg = json.load(open(os.path.join(site_dir, 'site.json'), encoding='utf-8'))
     values = {k: v for k, v in cfg.items() if isinstance(v, str)}
     values['gaTag'] = GA_TAG.format(ga=cfg['ga']) if cfg.get('ga') else ''
+    # 共通CSS/JSの参照先。統合版はルート /assets/ に集約（自治体ページは
+    # /<key>/ 配下なので ../assets/）、個別版は従来どおり同フォルダ。
+    # 自治体追加バッチで旧構成（自治体フォルダへ複製）に戻さないこと
+    values['assetBase'] = '../assets/' if unified else ''
     # カタログページの「ポータルに戻る」導線（hub掲載サイトのみ。姫路は非表示）
     portal_href = '../' if unified else cfg.get('portalUrl')
     values['portalLink'] = (f'<a id="portalLink" href="{portal_href}">ポータルに戻る</a>'
@@ -365,6 +373,13 @@ def render_files(key, unified=False, hub_entry=None):
         data_hosts = []
     values['siteConfigJson'] = json.dumps(app_cfg, ensure_ascii=False)
     values.update(seo_values(key, cfg, hub_entry))
+    # 「このサイトについて」モーダルはマップ／カタログ／プレビュー共通の断片
+    # （common/about.template.html）。カタログ・プレビューでも遷移せずその場で開く
+    # （伊藤さん指摘 2026-12-17「クリックするとデータマップが開くのはどういう仕様?」）。
+    # 断片内の変数（aboutLead等）は site.json の文字列値で置換される
+    values['aboutModal'] = fill(
+        open(os.path.join(BASE, 'common', 'about.template.html'), encoding='utf-8').read(),
+        values)
 
     files = {}
 
@@ -373,19 +388,22 @@ def render_files(key, unified=False, hub_entry=None):
             content = content.encode('utf-8')
         files[name] = content
 
-    # 共通コア
-    put('app.js', open(os.path.join(BASE, 'common', 'app.js'), 'rb').read())
-    put('style.css', open(os.path.join(BASE, 'common', 'style.css'), 'rb').read())
-    put('LICENSE', open(os.path.join(BASE, 'common', 'LICENSE'), 'rb').read())
+    # 共通コア（統合版では /assets/ に1部だけ置くため自治体フォルダには入れない）
+    if not unified:
+        put('app.js', open(os.path.join(BASE, 'common', 'app.js'), 'rb').read())
+        put('style.css', open(os.path.join(BASE, 'common', 'style.css'), 'rb').read())
+        put('LICENSE', open(os.path.join(BASE, 'common', 'LICENSE'), 'rb').read())
     # テンプレート生成
     put('index.html', fill(open(os.path.join(BASE, 'common', 'index.template.html'), encoding='utf-8').read(), values))
     # カタログページ（全データセット一覧。hubの「カタログを開く」先）
     put('catalog.html', fill(open(os.path.join(BASE, 'common', 'catalog.template.html'), encoding='utf-8').read(), values))
-    put('catalog.js', open(os.path.join(BASE, 'common', 'catalog.js'), 'rb').read())
-    put('catalog.css', open(os.path.join(BASE, 'common', 'catalog.css'), 'rb').read())
+    if not unified:
+        put('catalog.js', open(os.path.join(BASE, 'common', 'catalog.js'), 'rb').read())
+        put('catalog.css', open(os.path.join(BASE, 'common', 'catalog.css'), 'rb').read())
     # ファイルプレビューページ（カタログのリソース行「プレビュー」先）
     put('preview.html', fill(open(os.path.join(BASE, 'common', 'preview.template.html'), encoding='utf-8').read(), values))
-    put('preview.js', open(os.path.join(BASE, 'common', 'preview.js'), 'rb').read())
+    if not unified:
+        put('preview.js', open(os.path.join(BASE, 'common', 'preview.js'), 'rb').read())
     if cfg.get('worker') and not unified:
         wv = dict(values)
         wv.update({k: v for k, v in cfg['worker'].items() if isinstance(v, str)})
@@ -397,7 +415,9 @@ def render_files(key, unified=False, hub_entry=None):
     org = cfg.get('orgName')
     for name, content in pwa_files(
             cfg['title'], f'{org}マップ' if org else cfg['title'],
-            f"{cfg['title']}。個人運営・非公式。").items():
+            f"{cfg['title']}。個人運営・非公式。",
+            icon_prefix='../assets/' if unified else '',
+            include_icons=not unified).items():
         put(name, content)
     # サイト固有
     put('config.js', open(os.path.join(site_dir, 'config.js'), 'rb').read())
@@ -493,6 +513,12 @@ def build_unified():
     put('LICENSE', open(os.path.join(BASE, 'common', 'LICENSE'), 'rb').read())
     for name, content in hub_pwa_files().items():
         put(name, content)
+
+    # 共通アセット（全自治体ページが ../assets/ で参照する。1部だけ置く）
+    for name in ['app.js', 'catalog.js', 'preview.js', 'style.css', 'catalog.css', 'LICENSE']:
+        put(f'assets/{name}', open(os.path.join(BASE, 'common', name), 'rb').read())
+    put('assets/icon-192.png', _icon_png(192))
+    put('assets/icon-512.png', _icon_png(512))
 
     # 各自治体
     worker_sites = {}

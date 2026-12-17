@@ -8,10 +8,10 @@
 <title>ファイルプレビュー｜{{title}}</title>
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="catalog.css">{{gaTag}}
+<link rel="icon" type="image/png" sizes="192x192" href="{{assetBase}}icon-192.png">
+<link rel="apple-touch-icon" href="{{assetBase}}icon-192.png">
+<link rel="stylesheet" href="{{assetBase}}style.css">
+<link rel="stylesheet" href="{{assetBase}}catalog.css">{{gaTag}}
 <style>
 /* プレビューページ追加分（catalog.cssは共通のためここに置く） */
 .preview-loading {
@@ -258,10 +258,11 @@ audio.preview-media { background: none; }
   <span class="foot-sep">｜</span>
   <span>運営：個人（非公式）</span>
     <a href="https://github.com/FrozenRay-2026/machi-geo-portal/issues" target="_blank" rel="noopener">不具合報告（GitHub）</a>
-  <a class="foot-about" href="index.html#about">このサイトについて</a>
+  <a id="aboutBtn" class="foot-about" href="#about">このサイトについて</a>
 </footer>
 
+{{aboutModal}}
 <script>window.SITE_CONFIG = {{siteConfigJson}};</script>
-<script src="preview.js"></script>
+<script src="{{assetBase}}preview.js"></script>
 </body>
 </html>

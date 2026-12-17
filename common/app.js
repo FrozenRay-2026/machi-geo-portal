@@ -1682,7 +1682,7 @@ document.getElementById('aboutBtn').addEventListener('click', (e) => {
   e.preventDefault();
   openModal();
 });
-// カタログ／プレビューの出典欄リンク（index.html#about）から来たら開く
+// #about で開かれたらモーダルを開く
 if (location.hash === '#about') openModal();
 document.getElementById('aboutClose').addEventListener('click', closeModal);
 modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });

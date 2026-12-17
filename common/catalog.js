@@ -1443,4 +1443,39 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+/* ---------- このサイトについて（その場でモーダル表示。マップページと同挙動） ---------- */
+(function () {
+  const modal = document.getElementById('aboutModal');
+  const btn = document.getElementById('aboutBtn');
+  if (!modal || !btn) return;
+  let returnFocus = null;
+  function openModal() {
+    returnFocus = document.activeElement;
+    modal.hidden = false;
+    document.getElementById('aboutClose').focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    if (returnFocus && returnFocus.focus) returnFocus.focus();
+    returnFocus = null;
+  }
+  btn.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
+  if (location.hash === '#about') openModal();
+  document.getElementById('aboutClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key !== 'Tab') return;
+    // フォーカストラップ: モーダル内のフォーカス可能要素で循環させる
+    const focusables = [...modal.querySelectorAll('a[href], button:not([disabled])')]
+      .filter((el) => el.getClientRects().length);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+})();
+
 init();
