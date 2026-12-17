@@ -485,13 +485,131 @@ function shpEntryBase(name) {
   const drop = /\.(shp|dbf|shx|prj|cpg)$/i.test(name) ? ext.length : 3;
   return String(name).slice(0, -drop).toLowerCase();
 }
+/* 投影座標系（平面直角・Webメルカトル）のSHPを緯度経度へ変換する。
+   .prjが無い平面直角SHPが実在し（大津市・鹿児島市で実測）、従来は
+   緯度経度として描くため地図に出なかった。.prjがあれば系を読み、
+   無ければ変換後の中心がサイト中心に最も近い系を選ぶ。
+   戻り値: {}=緯度経度のまま / {note}=変換した / {unconvertible:true} */
+function shpSampleCoords(features, limit) {
+  const out = [];
+  const walk = (coords) => {
+    if (out.length >= limit || !Array.isArray(coords)) return;
+    if (typeof coords[0] === 'number' && typeof coords[1] === 'number') {
+      out.push(coords);
+      return;
+    }
+    for (const c of coords) walk(c);
+  };
+  for (const f of features) {
+    if (out.length >= limit) break;
+    const g = f && f.geometry;
+    if (!g) continue;
+    if (g.type === 'GeometryCollection') {
+      for (const sub of g.geometries || []) walk(sub && sub.coordinates);
+    } else walk(g.coordinates);
+  }
+  return out;
+}
+function shpPlaneZoneFromPrj(prj) {
+  const t = String(prj || '');
+  const epsg = t.match(/AUTHORITY\s*\[\s*"EPSG"\s*,\s*"?(\d+)"?\s*\]\s*\]?\s*$/i) ||
+    t.match(/EPSG[:\s]*(\d{4,5})/i);
+  if (epsg) {
+    const code = Number(epsg[1]);
+    if (code >= 6669 && code <= 6687) return code - 6668; // JGD2011平面直角1〜19系
+    if (code >= 2443 && code <= 2461) return code - 2442; // JGD2000平面直角
+    if (code >= 30161 && code <= 30179) return code - 30160; // Tokyo Datum平面直角
+  }
+  const cm = t.match(/Central_Meridian"\s*,\s*(-?[\d.]+)/i);
+  const lo = t.match(/Latitude_Of_Origin"\s*,\s*(-?[\d.]+)/i);
+  if (cm && lo) {
+    for (let z = 1; z <= 19; z++) {
+      const o = PLANE_ZONE_ORIGINS[z];
+      if (Math.abs(o[0] - Number(lo[1])) < 0.01 &&
+          Math.abs(o[1] - Number(cm[1])) < 0.01) return z;
+    }
+  }
+  return null;
+}
+function convertShpProjected(features, prj, proj4lib) {
+  const samples = shpSampleCoords(features, 200)
+    .filter((c) => Number.isFinite(c[0]) && Number.isFinite(c[1]));
+  if (!samples.length) return {};
+  const projected = samples.some((c) => Math.abs(c[0]) > 180 || Math.abs(c[1]) > 90);
+  if (!projected) return {};
+  const cx = samples.reduce((s, c) => s + c[0], 0) / samples.length;
+  const cy = samples.reduce((s, c) => s + c[1], 0) / samples.length;
+  let convert = null;
+  let note = '';
+  if (Math.abs(cx) > 1000000 || Math.abs(cy) > 1000000) {
+    const R = 6378137;
+    convert = (x, y) => [(x / R) * 180 / Math.PI,
+      (2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * 180 / Math.PI];
+    note = 'Webメルカトル座標を緯度経度に変換して表示しています';
+  } else {
+    const proj4 = proj4lib || (typeof window !== 'undefined' && window.proj4);
+    if (!proj4) return { unconvertible: true };
+    const prjZone = shpPlaneZoneFromPrj(prj);
+    const zones = prjZone ? [prjZone]
+      : Array.from({ length: 19 }, (_, i) => i + 1);
+    const center = (typeof SITE !== 'undefined' && Array.isArray(SITE.center))
+      ? SITE.center : null;
+    let best = null;
+    for (const zone of zones) {
+      const origin = PLANE_ZONE_ORIGINS[zone];
+      const def = `+proj=tmerc +lat_0=${origin[0]} +lon_0=${origin[1]} ` +
+        '+k=0.9999 +x_0=0 +y_0=0 +ellps=GRS80 +units=m +no_defs';
+      let inv;
+      try { inv = proj4(def).inverse; } catch (e) { continue; }
+      // 通常はx=東・y=北。x=北・y=東で格納されたSHPも候補にする
+      for (const swapped of [false, true]) {
+        let ll;
+        try { ll = swapped ? inv([cy, cx]) : inv([cx, cy]); } catch (e) { continue; }
+        const [lon, lat] = ll;
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+        if (lat < 18 || lat > 46.5 || lon < 122 || lon > 154.5) continue;
+        const d = center
+          ? (lat - center[0]) ** 2 +
+            ((lon - center[1]) * Math.cos(center[0] * Math.PI / 180)) ** 2
+          : (lat - origin[0]) ** 2 + (lon - origin[1]) ** 2;
+        if (!best || d < best.d) best = { zone, swapped, inv, d, lat, lon };
+      }
+    }
+    if (!best || (center && best.d > 64)) return { unconvertible: true };
+    const inv = best.inv;
+    const swapped = best.swapped;
+    convert = swapped ? (x, y) => inv([y, x]) : (x, y) => inv([x, y]);
+    note = `平面直角座標系${best.zone}系を緯度経度に変換して表示しています` +
+      (prjZone ? '' : '（系は位置から推定）');
+  }
+  const mapCoords = (coords) => {
+    if (!Array.isArray(coords)) return coords;
+    if (typeof coords[0] === 'number' && typeof coords[1] === 'number') {
+      const ll = convert(coords[0], coords[1]);
+      return coords.length > 2 ? [ll[0], ll[1], ...coords.slice(2)] : ll;
+    }
+    return coords.map(mapCoords);
+  };
+  for (const f of features) {
+    const g = f && f.geometry;
+    if (!g) continue;
+    if (g.type === 'GeometryCollection') {
+      for (const sub of g.geometries || []) {
+        if (sub) sub.coordinates = mapCoords(sub.coordinates);
+      }
+    } else if (g.coordinates) g.coordinates = mapCoords(g.coordinates);
+  }
+  return { note };
+}
 async function shpToGeoJson(buf, isZip, libs) {
   const JSZipLib = (libs && libs.JSZip) || window.JSZip;
   const shapefileLib = (libs && libs.shapefile) || window.shapefile;
   if (!shapefileLib) throw new Error('シェープファイル変換ライブラリが読み込まれていません');
   if (!isZip) {
     const features = await readShapefileFeatures(buf, null, null, shapefileLib);
-    return { type: 'FeatureCollection', features };
+    const conv = convertShpProjected(features, null, libs && libs.proj4);
+    return { type: 'FeatureCollection', features,
+      crsNote: conv.note || '', mapUnavailable: !!conv.unconvertible };
   }
   if (!JSZipLib) throw new Error('ZIP展開ライブラリが読み込まれていません');
   let zip;
@@ -512,16 +630,11 @@ async function shpToGeoJson(buf, isZip, libs) {
       shpEntryExt(e.name) === ext) || null;
   };
   const features = [];
+  const crsNotes = [];
+  let mapUnavailable = false;
   for (const shpEntry of shpEntries) {
     const prjEntry = sibling(shpEntry.name, '.prj');
-    if (prjEntry) {
-      const prj = await prjEntry.async('string');
-      // 平面直角・Webメルカトル等の投影座標系は経緯度として表示できない
-      if (/^\s*PROJCS/i.test(prj) || /Transverse_Mercator|平面直角/i.test(prj)) {
-        throw new Error('経緯度座標系ではないため表示できません（' +
-          shpEntry.name.split('/').pop() + ' は投影座標系です）');
-      }
-    }
+    const prjText = prjEntry ? await prjEntry.async('string') : null;
     const shpBuf = await shpEntry.async('arraybuffer');
     const dbfEntry = sibling(shpEntry.name, '.dbf');
     const dbfBuf = dbfEntry ? await dbfEntry.async('arraybuffer') : null;
@@ -536,6 +649,9 @@ async function shpToGeoJson(buf, isZip, libs) {
       const retry = await readShapefileFeatures(shpBuf, dbfBuf, 'shift_jis', shapefileLib);
       if (!looksMojibake(retry)) feats = retry;
     }
+    const conv = convertShpProjected(feats, prjText, libs && libs.proj4);
+    if (conv.note && !crsNotes.includes(conv.note)) crsNotes.push(conv.note);
+    if (conv.unconvertible) mapUnavailable = true;
     for (const feat of feats) {
       if (shpEntries.length > 1) {
         feat.properties = { ...(feat.properties || {}),
@@ -544,7 +660,8 @@ async function shpToGeoJson(buf, isZip, libs) {
       features.push(feat);
     }
   }
-  return { type: 'FeatureCollection', features };
+  return { type: 'FeatureCollection', features,
+    crsNote: crsNotes.join('。'), mapUnavailable };
 }
 /* ---------- 座標付きCSV→GeoJSON（伊藤さん指示 2026-12-16） ----------
    configに登録されたCSVリソースをレイヤ表示できるようにする。
@@ -815,7 +932,17 @@ async function fetchGeoJson(url, format, name) {
     await libPromise;
     const head = new Uint8Array(buf.slice(0, 2));
     const isZip = head[0] === 0x50 && head[1] === 0x4B; // 'PK'
-    return shpToGeoJson(buf, isZip);
+    let gj = await shpToGeoJson(buf, isZip);
+    if (gj.mapUnavailable && !window.proj4) {
+      // 平面直角等の投影座標系だった場合だけproj4を読み込んで変換し直す
+      await loadScriptOnce(PROJ4_CDN, () => !!window.proj4).catch(() => null);
+      if (window.proj4) gj = await shpToGeoJson(buf, isZip);
+    }
+    if (gj.mapUnavailable) {
+      throw new Error('経緯度座標系ではないため地図表示できません' +
+        '（投影座標系の変換に失敗しました。カタログのプレビューで属性を確認できます）');
+    }
+    return gj;
   }
   let text;
   try {
