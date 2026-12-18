@@ -1,9 +1,9 @@
 {
- "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。室蘭市が公開しているオープンデータを北海道オープンデータプラットフォームからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。室蘭市が公開しているオープンデータを室蘭市オープンデータサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
  "app": {
   "apiBase": "/proxy/api/",
-  "apiPageSize": 500,
-  "catalogDatasetUrl": "https://ckan.hoda.jp/dataset/",
+  "apiPageSize": 1000,
+  "catalogDatasetUrl": "https://murorancity-opendata-muroran.hub.arcgis.com/datasets/",
   "center": [
    42.3152,
    140.9738
@@ -20,34 +20,33 @@
    "その他"
   ],
   "keepConfigSize": true,
-  "orgId": [
-   "muroran"
-  ],
   "orgName": "室蘭市",
   "useProxy": true,
   "zoom": 11
  },
- "catalogName": "北海道オープンデータプラットフォーム",
- "catalogUrl": "https://pf.hoda.jp/",
- "dataSourceNote": "データは<a href=\"https://pf.hoda.jp/\" target=\"_blank\" rel=\"noopener\">北海道オープンデータプラットフォーム</a>で公開されている室蘭市のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogName": "室蘭市オープンデータサイト",
+ "catalogUrl": "https://murorancity-opendata-muroran.hub.arcgis.com/",
+ "dataSourceNote": "データは<a href=\"https://murorancity-opendata-muroran.hub.arcgis.com/\" target=\"_blank\" rel=\"noopener\">室蘭市オープンデータサイト</a>で公開されている室蘭市のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "室蘭市",
  "osmExtra": "",
  "portalUrl": "https://open-data-map-hub.pages.dev",
- "readmeData": "北海道オープンデータプラットフォーム（ckan.hoda.jp、全461件）で室蘭市組織の1件。地図形式のリソースはないため地図一覧は空でカタログのみ。ライセンスはCC BY中心（一部CC0等、各データセットの表示に従う）。",
- "readmeIntro": "北海道オープンデータプラットフォームで公開されている室蘭市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
- "readmeProxy": "北海道オープンデータプラットフォームはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "readmeData": "室蘭市オープンデータサイト（murorancity-opendata-muroran.hub.arcgis.com、ArcGIS Hub、全38件）。地図登録は実測確認済みのGeoJSON 31データセット（7件は複数レイヤ・大容量・地物なし等のため地図登録見送り、カタログのみ）。ライセンスはPDL1.0中心・CC BY 2.1 JP 1件（各データセットの表示に従う）。2026-12-18に北海道オープンデータプラットフォーム（室蘭市組織1件）から切替。",
+ "readmeIntro": "室蘭市オープンデータサイトで公開されている室蘭市のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "室蘭市オープンデータサイトはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
  "searchExamples": "避難、施設",
  "sizeNote": "",
  "title": "室蘭市オープンデータマップ",
  "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、室蘭市とは関係がありません。",
  "unofficialNote": "室蘭市および関係機関の公式サイトではありません",
  "worker": {
-  "apiHost": "ckan.hoda.jp",
-  "dataHost": "ckan.hoda.jp",
+  "apiFile": "api/search/v1/collections/dataset/items?limit=1000",
+  "apiHost": "murorancity-opendata-muroran.hub.arcgis.com",
+  "dataHost": "murorancity-opendata-muroran.hub.arcgis.com",
   "dataHosts": [
-   "ckan.hoda.jp"
+   "murorancity-opendata-muroran.hub.arcgis.com",
+   "services.arcgis.com"
   ],
   "userAgent": "muroran-open-data-map"
  },

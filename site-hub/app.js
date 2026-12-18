@@ -8999,11 +8999,11 @@ const SITES = [
     code: '012050',
     pref: '北海道',
     url: 'https://muroran-open-data-map.pages.dev',
-    datasets: 0,
-    catalogTotal: 1,
-    summary: '地図データなし（カタログのみ）',
-    catalog: '北海道オープンデータプラットフォーム',
-    catalogUrl: 'https://pf.hoda.jp/'
+    datasets: 31,
+    catalogTotal: 38,
+    summary: 'GeoJSONの地図データ',
+    catalog: '室蘭市オープンデータサイト',
+    catalogUrl: 'https://murorancity-opendata-muroran.hub.arcgis.com/'
   },
   {
     name: '芦別市',

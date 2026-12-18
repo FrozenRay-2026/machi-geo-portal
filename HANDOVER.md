@@ -1,6 +1,6 @@
 # まちジオポータル／オープンデータマップ 引き継ぎ
 
-最終更新：2026-12-18 00:10 JST
+最終更新：2026-12-18 16:10 JST
 
 **このファイルは常に最新版を保つこと。** サイトの保守・修正・公開・自治体追加などの作業をしたら、作業の最後に必ずこの HANDOVER.md を更新すること（最終更新日時、公開状況、変更点、未決事項）。別のAIが文脈ゼロでこのファイルだけ読んで作業を続けられる状態を維持する。
 
@@ -15,7 +15,7 @@
 
 | サイト | URL | Pagesプロジェクト | 公開状況 |
 |---|---|---|---|
-| まちジオポータル（hub／統合版） | https://open-data-map-hub.pages.dev | open-data-map-hub | 公開中。統合版831自治体（2026-12-18 00:40第20バッチ公開、デプロイce499cf9）。自治体は `/<key>/`（マップ）・`/<key>/catalog.html`・`/<key>/preview.html`、共通CSS/JSは `/assets/` に集約。トップは地方＞都道府県＞自治体階層。毎時自治体追加継続中（詳細は末尾指示ログと work-nonbodik/PROGRESS.md） |
+| まちジオポータル（hub／統合版） | https://open-data-map-hub.pages.dev | open-data-map-hub | 公開中。統合版831自治体（2026-12-18 16:05第21バッチ公開、デプロイ7da7dfb7。室蘭市をArcGIS Hub 38件へ切替）。自治体は `/<key>/`（マップ）・`/<key>/catalog.html`・`/<key>/preview.html`、共通CSS/JSは `/assets/` に集約。トップは地方＞都道府県＞自治体階層。毎時自治体追加継続中（詳細は末尾指示ログと work-nonbodik/PROGRESS.md） |
 | 大分県 | https://oita-open-data-map.pages.dev | oita-open-data-map | 公開中 |
 | 港区 | https://minato-open-data-map.pages.dev | minato-open-data-map | 公開中 |
 | 真鶴町 | https://manazuru-open-data-map.pages.dev | manazuru-open-data-map | 公開中 |
@@ -546,3 +546,4 @@ BODIK系の公式カタログ組織ページ（全件一覧）は `https://data.
 - 2026-12-18 00:19-00:23 伊藤さん: QGISプラグイン「OpenData Direct Connect」開始（オープンデータをダウンロードせずダイレクトに参照できる点を推す名前）。暫くGoogle Driveフォルダ opendata-direct-connect をワークフォルダ（正本）とし、ローカル ~/workspace/opendata-direct-connect/ は作業用コピー。GitHubリポジトリ作成は承認カードで否認されたため未作成（再試行は伊藤さんの指示待ち）。
 - 2026-12-18 00:25 伊藤さん: OpenData Direct Connectプラグイン「ほかに、使いやすくするための工夫して」。v0.2.0として非同期検索+中止、自治体名補完、分野件数、並び順、結果2行表示+もっと表示、詳細パネル（ライセンス/容量/更新日/プレビュー・カタログ・公式リンク/URLコピー）、座標CSV緯度経度列自動判定、レイヤ名自治体名+形式、初期半透明、参照失敗時ダウンロード提案、お気に入り/最近使った（QSettings）、Enter検索/ダブルクリック/ツールチップ/平易な日本語エラーを実装。Drive正本（opendata-direct-connectフォルダ）へ反映済み。実QGIS確認は未実施。
 - 第20バッチ（2026-12-18 00:05-00:45、毎時追加11回目）: ArcGIS Hubカタログの双葉町22・弥彦村13・柏崎市55・岡谷市6・佐渡市35の計5自治体131データセットを追加し統合831自治体。共通にArcGIS Hub互換正規化（common/app.js・catalog.js・preview.js、worker apiFileでitems?limit=1000中継、リソースはHubダウンロードGeoJSON/CSV/SHP、レイヤID実測表arcgisLayers、弥彦村のみFeatureServer直接クエリarcgisQuery）とapi/collect.mjsのfeatures対応を追加。地図登録125件（大容量3件・地物0の1件・Hub生成待ち2件はカタログのみ）。ZIP 9,418,733バイト・4,175ファイル。test-hub-group 26・test-unified 50・test-catalog-filter 31/4（既存分）・test-about 42合格。API経由で公開済み（デプロイce499cf9、トップ831件・about/api到達・5自治体マップ/カタログ到達・プロキシnumberMatched一致確認）。未公開だったabout/api別ページも本デプロイに含まれる。詳細はwork-nonbodik/PROGRESS.md。
+- 第21バッチ（2026-12-18 15:35-16:10、自治体追加1日1回化後1回目）: 新規自治体候補をくまなく探索（接続切断・403再試行、ArcGIS Hub全体検索、data.go.jp組織、search.ckan.jp、awesome-japan-opendata、千葉県11市町村、BODIK/odp/dataeye組織再確認）するも追加可能な新規自治体なし（南牧村43・飯豊町10・須坂市21はライセンス未確認で見送り）。室蘭市を北海道CKAN（1件）から室蘭市オープンデータサイト（ArcGIS Hub、全38件、PDL1.0中心）へ切替し地図31件登録（複数レイヤ2件・大容量5件は地図登録見送り）。統合831自治体のまま。ZIP 9,420,998バイト・4,175ファイル。test-hub-group 26・test-unified 50・test-catalog-filter 31/4（既存分）・test-about 42合格。API経由で公開済み（デプロイ7da7dfb7、トップ831件・室蘭マップ/カタログ到達・プロキシnumberMatched=38確認）。弥彦村AED CSVはHub生成完了を確認。詳細はwork-nonbodik/PROGRESS.md。
