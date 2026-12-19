@@ -971,6 +971,38 @@ function csvToGeoJson(text, proj4lib) {
   return { type: 'FeatureCollection', features };
 }
 
+
+/* Webメルカトル（EPSG:3857）座標のGeoJSONを緯度経度へ変換する。
+   ArcGIS HubダウンロードGeoJSONが3857で出る自治体（渋谷区で実測）があり、
+   そのままでは座標不正として全地物が除外され地図に出なかった。
+   crs表記か座標値（絶対値100万超）で判定し、該当時のみ変換する */
+function convertWebMercatorGeoJson(gj) {
+  const crsName = String((gj && gj.crs && gj.crs.properties && gj.crs.properties.name) || '');
+  const sample = shpSampleCoords(gj.features || [], 20);
+  const mercator = /3857|900913/.test(crsName)
+    || sample.some((c) => Math.abs(c[0]) > 1000000 || Math.abs(c[1]) > 1000000);
+  if (!mercator) return gj;
+  const R = 6378137;
+  const conv = (coords) => {
+    if (!Array.isArray(coords)) return coords;
+    if (typeof coords[0] === 'number' && typeof coords[1] === 'number') {
+      return [(coords[0] / R) * 180 / Math.PI,
+        (2 * Math.atan(Math.exp(coords[1] / R)) - Math.PI / 2) * 180 / Math.PI,
+        ...coords.slice(2)];
+    }
+    return coords.map(conv);
+  };
+  const convGeom = (g) => {
+    if (!g) return g;
+    if (g.type === 'GeometryCollection') {
+      return { ...g, geometries: (g.geometries || []).map(convGeom) };
+    }
+    return { ...g, coordinates: conv(g.coordinates) };
+  };
+  return { ...gj, crs: { type: 'name', properties: { name: 'EPSG:4326' } },
+    features: (gj.features || []).map((f) => ({ ...f, geometry: convGeom(f.geometry) })) };
+}
+
 /* 地図データ取得。GeoJSONはUTF-8 BOM付きやShift_JISがあり得るため
    文字コードを判定して読む。FGB/SHPは全体を取得して変換する
    （サイズ警告は表示前の確認ダイアログで既存仕組みに乗る） */
@@ -1026,7 +1058,7 @@ async function fetchGeoJson(url, format, name) {
   }
   const gj = JSON.parse(text);
   if (!gj || gj.type !== 'FeatureCollection') throw new Error('GeoJSON形式ではありません');
-  return gj;
+  return convertWebMercatorGeoJson(gj);
 }
 
 

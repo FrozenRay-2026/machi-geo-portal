@@ -1,11 +1,9 @@
 {
- "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。渋谷区が公開しているオープンデータを東京都オープンデータカタログサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。渋谷区が公開しているオープンデータを渋谷区オープンデータサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
  "app": {
   "apiBase": "/proxy/api/",
-  "apiPageSize": 500,
-  "catalogAllFq": "organization:t131130",
-  "catalogDatasetUrl": "https://catalog.data.metro.tokyo.lg.jp/dataset/",
-  "catalogFq": "organization:t131130",
+  "apiPageSize": 100,
+  "catalogDatasetUrl": "https://city-shibuya-data.opendata.arcgis.com/datasets/",
   "center": [
    35.6637,
    139.6977
@@ -26,28 +24,29 @@
   "useProxy": true,
   "zoom": 12
  },
- "catalogName": "東京都オープンデータカタログサイト",
- "catalogUrl": "https://catalog.data.metro.tokyo.lg.jp/",
- "dataSourceNote": "データは<a href=\"https://catalog.data.metro.tokyo.lg.jp/\" target=\"_blank\" rel=\"noopener\">東京都オープンデータカタログサイト</a>で公開されている渋谷区のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogName": "渋谷区オープンデータサイト",
+ "catalogUrl": "https://city-shibuya-data.opendata.arcgis.com/",
+ "dataSourceNote": "データは<a href=\"https://city-shibuya-data.opendata.arcgis.com/\" target=\"_blank\" rel=\"noopener\">渋谷区オープンデータサイト</a>で公開されている渋谷区のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "渋谷区",
  "osmExtra": "",
  "portalUrl": "https://open-data-map-hub.pages.dev",
- "readmeData": "地図形式（GeoJSON等）のデータセットはないため、地図一覧は空でカタログページのみ全17件を閲覧・ダウンロードできる。CC BY 4.0。",
- "readmeIntro": "東京都オープンデータカタログで公開されている渋谷区のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
- "readmeProxy": "東京都オープンデータカタログはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "readmeData": "渋谷区オープンデータサイト（city-shibuya-data.opendata.arcgis.com、ArcGIS Hub、全113件）。地図登録は実測確認済みのGeoJSON 19データセット（94件は複数レイヤ・大容量・地物なし等のため地図登録見送り、カタログのみ）。ライセンスはCC BY 4.0中心（113件中112件、1件はライセンス欄空。各データセットの表示に従う）。2026-12-19に東京都オープンデータカタログサイト（渋谷区組織17件・地図なし）から切替。",
+ "readmeIntro": "渋谷区オープンデータサイトで公開されている渋谷区のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "渋谷区オープンデータサイトはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
  "searchExamples": "避難、施設",
  "sizeNote": "",
  "title": "渋谷区オープンデータマップ",
  "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、渋谷区とは関係がありません。",
  "unofficialNote": "渋谷区および関係機関の公式サイトではありません",
  "worker": {
-  "apiHost": "catalog.data.metro.tokyo.lg.jp",
-  "dataHost": "www.opendata.metro.tokyo.lg.jp",
+  "apiFile": "api/search/v1/collections/dataset/items?limit=100&startindex={startindex}",
+  "apiHost": "city-shibuya-data.opendata.arcgis.com",
+  "dataHost": "city-shibuya-data.opendata.arcgis.com",
   "dataHosts": [
-   "www.opendata.metro.tokyo.lg.jp",
-   "city-shibuya-data.opendata.arcgis.com"
+   "city-shibuya-data.opendata.arcgis.com",
+   "services3.arcgis.com"
   ],
   "userAgent": "shibuya-open-data-map"
  },

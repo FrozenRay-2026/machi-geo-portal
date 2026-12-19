@@ -76,6 +76,19 @@ async function fetchJson(url, tries = 3) {
 
 async function fetchCatalogAll(apiUrl, params = {}, rows = 500) {
   if (apiUrl.endsWith('.json') || apiUrl.includes('?')) { // DCAT data.json / ArcGIS Hub items 等の静的カタログ
+    if (apiUrl.includes('{startindex}')) { // ArcGIS Hub のページング（1始まり）
+      const all = [];
+      for (let startindex = 1; ; ) {
+        const json = await fetchJson(apiUrl.replace('{startindex}', String(startindex)));
+        const page = Array.isArray(json.features)
+          ? json.features.map((f) => f.properties || {}) : [];
+        all.push(...page);
+        const count = json.numberMatched || all.length;
+        if (!page.length || all.length >= count) return { datasets: all, count };
+        startindex += page.length;
+        await sleep(150);
+      }
+    }
     const json = await fetchJson(apiUrl);
     const datasets = Array.isArray(json.features)
       ? json.features.map((f) => f.properties || {})

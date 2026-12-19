@@ -5087,11 +5087,11 @@ const SITES = [
     code: '131130',
     pref: '東京都',
     url: 'https://shibuya-open-data-map.pages.dev',
-    datasets: 0,
-    catalogTotal: 17,
-    summary: '地図データなし（カタログのみ）',
-    catalog: '東京都オープンデータカタログサイト',
-    catalogUrl: 'https://catalog.data.metro.tokyo.lg.jp/organization/t131130'
+    datasets: 19,
+    catalogTotal: 113,
+    summary: 'GeoJSONの地図データ',
+    catalog: '渋谷区オープンデータサイト',
+    catalogUrl: 'https://city-shibuya-data.opendata.arcgis.com/'
   },
   {
     name: '武蔵村山市',

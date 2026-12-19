@@ -1501,6 +1501,34 @@ function mountGeoTabs(o) {
   return {};
 }
 
+
+/* Webメルカトル（EPSG:3857）座標のGeoJSON地物を緯度経度へ変換する
+   （common/app.jsと同じ判定・変換。ArcGIS HubダウンロードGeoJSON対策） */
+function convertWebMercatorFeatures(features, crsName) {
+  const sample = shpSampleCoords(features, 20);
+  const mercator = /3857|900913/.test(String(crsName || ''))
+    || sample.some((c) => Math.abs(c[0]) > 1000000 || Math.abs(c[1]) > 1000000);
+  if (!mercator) return features;
+  const R = 6378137;
+  const conv = (coords) => {
+    if (!Array.isArray(coords)) return coords;
+    if (typeof coords[0] === 'number' && typeof coords[1] === 'number') {
+      return [(coords[0] / R) * 180 / Math.PI,
+        (2 * Math.atan(Math.exp(coords[1] / R)) - Math.PI / 2) * 180 / Math.PI,
+        ...coords.slice(2)];
+    }
+    return coords.map(conv);
+  };
+  const convGeom = (g) => {
+    if (!g) return g;
+    if (g.type === 'GeometryCollection') {
+      return { ...g, geometries: (g.geometries || []).map(convGeom) };
+    }
+    return { ...g, coordinates: conv(g.coordinates) };
+  };
+  return features.map((f) => ({ ...f, geometry: convGeom(f.geometry) }));
+}
+
 async function loadGeoJson() {
   const loader = startLoading();
   try {
@@ -1526,6 +1554,8 @@ async function loadGeoJson() {
     if (data.type === 'FeatureCollection') features = data.features || [];
     else if (data.type === 'Feature') features = [data];
     else if (data.type) features = [{ type: 'Feature', geometry: data, properties: {} }];
+    features = convertWebMercatorFeatures(features,
+      data.crs && data.crs.properties && data.crs.properties.name);
     if (!features.length) throw new Error('no features');
     const shown = features.slice(0, MAP_FEATURE_LIMIT);
     loader.done();

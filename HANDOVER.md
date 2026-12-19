@@ -1,6 +1,6 @@
 # まちジオポータル／オープンデータマップ 引き継ぎ
 
-最終更新：2026-12-18 16:10 JST
+最終更新：2026-12-19 15:45 JST
 
 **このファイルは常に最新版を保つこと。** サイトの保守・修正・公開・自治体追加などの作業をしたら、作業の最後に必ずこの HANDOVER.md を更新すること（最終更新日時、公開状況、変更点、未決事項）。別のAIが文脈ゼロでこのファイルだけ読んで作業を続けられる状態を維持する。
 
@@ -15,7 +15,7 @@
 
 | サイト | URL | Pagesプロジェクト | 公開状況 |
 |---|---|---|---|
-| まちジオポータル（hub／統合版） | https://open-data-map-hub.pages.dev | open-data-map-hub | 公開中。統合版831自治体（2026-12-18 16:05第21バッチ公開、デプロイ7da7dfb7。室蘭市をArcGIS Hub 38件へ切替）。自治体は `/<key>/`（マップ）・`/<key>/catalog.html`・`/<key>/preview.html`、共通CSS/JSは `/assets/` に集約。トップは地方＞都道府県＞自治体階層。毎時自治体追加継続中（詳細は末尾指示ログと work-nonbodik/PROGRESS.md） |
+| まちジオポータル（hub／統合版） | https://open-data-map-hub.pages.dev | open-data-map-hub | 公開中。統合版831自治体（2026-12-19 15:42第22バッチ公開、デプロイ9f1b8f10（初回cee186d4はHubダウンロードGeoJSONがEPSG:3857座標で地図に出ず、共通GeoJSON読み込みにWebメルカトル→緯度経度変換＋crs表記のEPSG:4326化を追加して再公開）。渋谷区をArcGIS Hub 113件へ切替）。自治体は `/<key>/`（マップ）・`/<key>/catalog.html`・`/<key>/preview.html`、共通CSS/JSは `/assets/` に集約。トップは地方＞都道府県＞自治体階層。毎時自治体追加継続中（詳細は末尾指示ログと work-nonbodik/PROGRESS.md） |
 | 大分県 | https://oita-open-data-map.pages.dev | oita-open-data-map | 公開中 |
 | 港区 | https://minato-open-data-map.pages.dev | minato-open-data-map | 公開中 |
 | 真鶴町 | https://manazuru-open-data-map.pages.dev | manazuru-open-data-map | 公開中 |
@@ -547,3 +547,10 @@ BODIK系の公式カタログ組織ページ（全件一覧）は `https://data.
 - 2026-12-18 00:25 伊藤さん: OpenData Direct Connectプラグイン「ほかに、使いやすくするための工夫して」。v0.2.0として非同期検索+中止、自治体名補完、分野件数、並び順、結果2行表示+もっと表示、詳細パネル（ライセンス/容量/更新日/プレビュー・カタログ・公式リンク/URLコピー）、座標CSV緯度経度列自動判定、レイヤ名自治体名+形式、初期半透明、参照失敗時ダウンロード提案、お気に入り/最近使った（QSettings）、Enter検索/ダブルクリック/ツールチップ/平易な日本語エラーを実装。Drive正本（opendata-direct-connectフォルダ）へ反映済み。実QGIS確認は未実施。
 - 第20バッチ（2026-12-18 00:05-00:45、毎時追加11回目）: ArcGIS Hubカタログの双葉町22・弥彦村13・柏崎市55・岡谷市6・佐渡市35の計5自治体131データセットを追加し統合831自治体。共通にArcGIS Hub互換正規化（common/app.js・catalog.js・preview.js、worker apiFileでitems?limit=1000中継、リソースはHubダウンロードGeoJSON/CSV/SHP、レイヤID実測表arcgisLayers、弥彦村のみFeatureServer直接クエリarcgisQuery）とapi/collect.mjsのfeatures対応を追加。地図登録125件（大容量3件・地物0の1件・Hub生成待ち2件はカタログのみ）。ZIP 9,418,733バイト・4,175ファイル。test-hub-group 26・test-unified 50・test-catalog-filter 31/4（既存分）・test-about 42合格。API経由で公開済み（デプロイce499cf9、トップ831件・about/api到達・5自治体マップ/カタログ到達・プロキシnumberMatched一致確認）。未公開だったabout/api別ページも本デプロイに含まれる。詳細はwork-nonbodik/PROGRESS.md。
 - 第21バッチ（2026-12-18 15:35-16:10、自治体追加1日1回化後1回目）: 新規自治体候補をくまなく探索（接続切断・403再試行、ArcGIS Hub全体検索、data.go.jp組織、search.ckan.jp、awesome-japan-opendata、千葉県11市町村、BODIK/odp/dataeye組織再確認）するも追加可能な新規自治体なし（南牧村43・飯豊町10・須坂市21はライセンス未確認で見送り）。室蘭市を北海道CKAN（1件）から室蘭市オープンデータサイト（ArcGIS Hub、全38件、PDL1.0中心）へ切替し地図31件登録（複数レイヤ2件・大容量5件は地図登録見送り）。統合831自治体のまま。ZIP 9,420,998バイト・4,175ファイル。test-hub-group 26・test-unified 50・test-catalog-filter 31/4（既存分）・test-about 42合格。API経由で公開済み（デプロイ7da7dfb7、トップ831件・室蘭マップ/カタログ到達・プロキシnumberMatched=38確認）。弥彦村AED CSVはHub生成完了を確認。詳細はwork-nonbodik/PROGRESS.md。
+- 2026-12-19 08:04 伊藤さん「まちジオポータルのスマホ版アプリを作って」: スマホ版アプリ化を開始する。方式（PWA／Androidアプリ等）は言語化して承認後に実装。
+- 2026-12-19 08:06 伊藤さん承認: スマホ版アプリはAndroidアプリ（APK）で作る（PWAではなく）。
+- 訂正2026-12-19 08:06 伊藤さん「ごめん、pwaでやって」: スマホ版アプリはAPKではなくPWAで作る。APK作業は中止。
+- 2026-12-19 08:04-08:06 伊藤さん「まちジオポータルのスマホ版アプリを作って」→APK案承認後に訂正「ごめん、pwaでやって」: スマホ版アプリはPWAで作る（APKは取り下げ）。
+- 実装2026-12-19 PWA（未公開・公開は伊藤さん確認後）: 統合版ルートに sw.js（common/sw.template.jsからbuild.py生成、バージョンは骨組み資産の内容ハッシュで自動切替・旧キャッシュ削除）・pwa.js（common/pwa.js、自治体ページは /assets/pwa.js）・offline.html（site-hub/offline.html）・_headers（/sw.js no-cache＋Service-Worker-Allowed、manifest Content-Type）を生成。キャッシュは自サイト骨組み（HTML/CSS/JS/アイコン/config.js）のみ。HTMLはnetwork-firstでオフライン時はキャッシュ済み骨組み、なければoffline.html（「オフラインのためデータを取得できません」）。静的資産はstale-while-revalidate。オープンデータ本体・カタログAPI・/proxy/中継・ダウンロード（download=1）・Range・POST・外部ドメイン（タイル/CDN）はSW素通しでキャッシュしない。manifestはトップにshortcuts（トップ／このサイトについて／API仕様）追加、自治体ページ（マップ/カタログ/プレビュー）はルートmanifest（scope=/・start_url=/）を参照し、どこからインストールしてもポータル全体のアプリになる（自治体フォルダのmanifest.webmanifest生成は従来どおり残置）。全ページ（トップ/about/api/マップ/カタログ/プレビュー）でSW登録、失敗しても通常動作。インストール案内はトップのみ（beforeinstallprompt捕捉＋インストールボタン、iOS Safariは共有→ホーム画面に追加の案内、閉じたらlocalStorageで30日抑制、standalone時は出さない）。個別版（姫路・大分等）はSWなし・従来manifestのまま触っていない。hub単体版ZIPにも同じPWA一式を含む。検証: build.py unified（4,180ファイル・831自治体）＋hub生成、node --check（sw.js/pwa.js）、test-unified 50・test-hub-group 26・test-about 42合格、新規work-improve/verify-pwa.mjs 33合格（SW素通し判定をモック実行：プロキシ/API/ダウンロード/タイル/CDN/Range/POST素通し、オフライン骨組み・案内、precacheにデータ系なし）、jsdomでpwa.js 7合格（SW登録/sw.js scope=/、案内表示・prompt・閉じる記録・自治体ページ案内なし・iOS案内）、ローカル配信でトップ/about/api/offline/sw.js/pwa.js/manifest/大分県マップ・カタログ・プレビュー全て200。未確認: 実ブラウザ（Chrome/Safari実機）でのSW登録・インストール可否・オフライン表示・スマホ幅の案内見た目（この環境にブラウザなし）。公開後に伊藤さんのスマホで確認が必要。自治体追加バッチの再生成でもbuild.py経由でPWA一式が入る。
+- 公開2026-12-19 08:09 PWA（伊藤さん「公開して」）: デプロイ805c6534、統合831自治体。公開URLで /sw.js（text/javascript・no-cache・Service-Worker-Allowed:/）・manifest（shortcuts入り）・トップのpwa.js参照を確認済み（反映直後は旧キャッシュでトップHTMLが返ったが数十秒で正常化）。実機インストール確認は伊藤さん待ち。
+- 第22バッチ（2026-12-19 15:35-15:45、自治体追加1日1回2回目）: 新規候補の接続切断・403再試行（三遠南信・天童・富山県・山口・徳島市・尼崎市・相模原市・石川県・harp・茨城）は全て未検証のまま、南牧村・飯豊町・須坂市はライセンス本文未確認で見送り。渋谷区を東京都カタログ（17件・地図なし）から渋谷区オープンデータサイト（ArcGIS Hub、全113件、CC BY 4.0中心）へ切替し地図19件登録（表形式85件・ジオメトリなし8件・大容量1件はカタログのみ）。Hubのlimit最大100に対応しworker apiFile {startindex}ページングとapi/collect.mjsページングを追加。統合831自治体のまま。ZIP 9,466,602バイト・4,180ファイル。test-hub-group 26・test-unified 50・test-about 42合格、collect --only shibuyaで113件索引確認。API経由で公開済み（デプロイ9f1b8f10（初回cee186d4はHubダウンロードGeoJSONがEPSG:3857座標で地図に出ず、共通GeoJSON読み込みにWebメルカトル→緯度経度変換＋crs表記のEPSG:4326化を追加して再公開）、トップ831件・渋谷区マップ/カタログ到達・プロキシ100+13件=113確認）。詳細はwork-nonbodik/PROGRESS.md。
