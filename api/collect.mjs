@@ -11,6 +11,7 @@
          series.json, ds/<key>.json, report.json
 */
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -56,10 +57,34 @@ function loadClassifier(orgName, hier, appExtra) {
 }
 
 /* ---------- カタログ取得 ---------- */
+/* http のカタログ（新潟市など）は undici fetch で大きな応答が止まる事例があるため
+   node:http で取得する。curl / python urllib では同URLが数秒で返ることを実測済み。 */
+function fetchJsonHttp(url) {
+  return new Promise((resolve, reject) => {
+    const req = http.get(url, { headers: { 'User-Agent': UA, Accept: 'application/json', Connection: 'close' } }, (resp) => {
+      if (resp.statusCode < 200 || resp.statusCode >= 300) {
+        resp.resume();
+        reject(new Error('HTTP ' + resp.statusCode));
+        return;
+      }
+      const chunks = [];
+      resp.on('data', (c) => chunks.push(c));
+      resp.on('end', () => {
+        try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); }
+        catch (e) { reject(e); }
+      });
+      resp.on('error', reject);
+    });
+    req.setTimeout(120000, () => req.destroy(new Error('The operation was aborted due to timeout')));
+    req.on('error', reject);
+  });
+}
+
 async function fetchJson(url, tries = 3) {
   let lastErr;
   for (let t = 0; t < tries; t++) {
     try {
+      if (url.startsWith('http://')) return await fetchJsonHttp(url);
       const resp = await fetch(url, {
         headers: { 'User-Agent': UA, Accept: 'application/json' },
         signal: AbortSignal.timeout(120000),
