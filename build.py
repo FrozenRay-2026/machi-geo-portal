@@ -19,6 +19,7 @@ config.js（データセット一覧）、extra/（姫路のダッシュボー�
 公開（Cloudflareへのデプロイ）はこのスクリプトでは行わない。
 """
 import binascii
+import hashlib
 import datetime
 import html as html_mod
 import re
@@ -113,7 +114,8 @@ SITES = ['himeji', 'oita', 'minato', 'manazuru', 'chino', 'takamatsu', 'wakayama
          'yamanashiken', 'kofu', 'hokuto', 'nanbuyamanashi', 'ohtawara', 'nasushiobara', 'nasu', 'nakagawatochigi', 'utsunomiya', 'aizuwakamatsu',
          'shinshiro', 'gamagori', 'tahara', 'toyokawa', 'toei', 'toyone', 'shitara', 'happo',
          'futaba', 'yahiko', 'kashiwazaki',
-         'okaya', 'sado']
+         'okaya', 'sado',
+         'furano', 'shimukappu', 'obihiro', 'kushirocho', 'numata', 'ikedahokkaido', 'nayoro', 'ashoro', 'akkeshi', 'hamanaka', 'teshikaga', 'setana', 'nemuro', 'toyokoro', 'kitahiroshimashi', 'eniwa', 'naie', 'kimobetsu']
 
 GA_TAG = """
 <!-- Google tag (gtag.js) -->
@@ -180,7 +182,7 @@ def _icon_png(size):
     return png
 
 
-def pwa_files(name, short_name, description, icon_prefix='', include_icons=True):
+def pwa_files(name, short_name, description, icon_prefix='', include_icons=True, shortcuts=False):
     """manifest.webmanifest とアイコン2種を {ファイル名: bytes} で返す。
     start_url/scope は相対（"."）なので、個別版（ドメイン直下）でも
     統合版（/<key>/ 配下）でもそのまま効く。統合版の自治体manifestは
@@ -207,6 +209,16 @@ def pwa_files(name, short_name, description, icon_prefix='', include_icons=True)
              'purpose': 'maskable'},
         ],
     }
+    if shortcuts:
+        manifest['shortcuts'] = [
+            {'name': 'トップ', 'short_name': 'トップ', 'url': '.',
+             'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}]},
+            {'name': 'このサイトについて', 'short_name': 'このサイトについて',
+             'url': 'about.html',
+             'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}]},
+            {'name': 'API仕様', 'short_name': 'API仕様', 'url': 'api.html',
+             'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}]},
+        ]
     files = {'manifest.webmanifest': json.dumps(manifest, ensure_ascii=False, indent=1).encode('utf-8')}
     if include_icons:
         files['icon-192.png'] = _icon_png(192)
@@ -218,7 +230,59 @@ def hub_pwa_files():
     return pwa_files(
         'まちジオポータル', 'まちジオポータル',
         '自治体のオープンデータカタログのGeoJSONをリアルタイム参照して地図で見て、'
-        'その場でダウンロードできる公開型GISの入口サイト。個人運営・非公式。')
+        'その場でダウンロードできる公開型GISの入口サイト。個人運営・非公式。',
+        shortcuts=True)
+
+
+# --- PWA（Service Worker + インストール案内 + オフラインページ） ----------
+# 統合版（とhub単体版）だけに入れる。個別版（姫路・大分等）は触らない。
+# キャッシュするのは自サイトの画面骨組みだけ。データ本体・カタログAPI・
+# プロキシ中継・タイル・外部ドメイン・ダウンロードはSWが素通しする
+# （common/sw.template.js）。自治体ページもルートのmanifestを参照するので、
+# どこからインストールしてもポータル全体（scope=/、start_url=/）のアプリになる。
+PWA_SCRIPT_TAG = '<script src="pwa.js" defer></script>'
+PWA_HEADERS = ('/sw.js\n'
+               '  Cache-Control: no-cache\n'
+               '  Service-Worker-Allowed: /\n'
+               '/manifest.webmanifest\n'
+               '  Content-Type: application/manifest+json; charset=utf-8\n')
+
+
+def pwa_sw(precache, version_seed):
+    """sw.js を生成する。バージョンは骨組み資産の内容ハッシュなので、
+    資産が変われば自動でキャッシュが切り替わり、古いキャッシュは削除される。"""
+    tmpl = open(os.path.join(BASE, 'common', 'sw.template.js'), encoding='utf-8').read()
+    digest = hashlib.sha256()
+    digest.update(tmpl.encode('utf-8'))
+    for chunk in version_seed:
+        digest.update(chunk if isinstance(chunk, bytes) else chunk.encode('utf-8'))
+    return fill(tmpl, {'pwaVersion': digest.hexdigest()[:16],
+                       'precacheJson': json.dumps(precache, ensure_ascii=False)})
+
+
+def pwa_root_files(unified):
+    """ルートに置くPWA一式 {ファイル名: bytes}。unified=Trueは統合版
+    （/assets/ 集約あり）、Falseはhub単体版。"""
+    pwa_js = open(os.path.join(BASE, 'common', 'pwa.js'), 'rb').read()
+    precache = ['/', '/index.html', '/about.html', '/api.html', '/offline.html',
+                '/manifest.webmanifest', '/icon-192.png', '/icon-512.png',
+                '/app.js', '/style.css', '/pwa.js']
+    seed = [pwa_js]
+    for rel in ['site-hub/app.js', 'site-hub/style.css', 'site-hub/index.html',
+                'site-hub/about.html', 'site-hub/api.html', 'site-hub/offline.html']:
+        seed.append(open(os.path.join(BASE, rel), 'rb').read())
+    if unified:
+        precache += ['/assets/app.js', '/assets/catalog.js', '/assets/preview.js',
+                     '/assets/style.css', '/assets/catalog.css', '/assets/pwa.js',
+                     '/assets/icon-192.png', '/assets/icon-512.png']
+        for name in ['app.js', 'catalog.js', 'preview.js', 'style.css', 'catalog.css']:
+            seed.append(open(os.path.join(BASE, 'common', name), 'rb').read())
+    return {
+        'pwa.js': pwa_js,
+        'sw.js': pwa_sw(precache, seed).encode('utf-8'),
+        'offline.html': open(os.path.join(BASE, 'site-hub', 'offline.html'), 'rb').read(),
+        '_headers': PWA_HEADERS.encode('utf-8'),
+    }
 
 
 # --- SEO（タイトル・説明文・OGP・canonical・構造化データ・sitemap） ---------
@@ -323,7 +387,7 @@ def hub_seo_values(entries):
     ld = {'@context': 'https://schema.org', '@type': 'WebSite',
           'name': 'まちジオポータル', 'url': SITE_ORIGIN + '/',
           'description': desc, 'inLanguage': 'ja'}
-    return {'hubTitle': HUB_TITLE,
+    return {'hubTitle': HUB_TITLE, 'pwaScript': PWA_SCRIPT_TAG,
             'seoHeadHub': _seo_head(HUB_TITLE, desc, SITE_ORIGIN + '/', ld)}
 
 
@@ -345,6 +409,7 @@ def hub_page_values(entries):
                           'url': SITE_ORIGIN + '/'}},
             _breadcrumb(None, title.split('｜')[0], url)]}
     return {'municipalityCount': f'{n:,}', 'datasetCount': f'{total:,}',
+            'pwaScript': PWA_SCRIPT_TAG,
             'aboutTitle': about_title, 'apiTitle': api_title,
             'seoHeadAbout': _seo_head(about_title, about_desc,
                                       SITE_ORIGIN + '/about.html',
@@ -396,6 +461,12 @@ def render_files(key, unified=False, hub_entry=None):
     # /<key>/ 配下なので ../assets/）、個別版は従来どおり同フォルダ。
     # 自治体追加バッチで旧構成（自治体フォルダへ複製）に戻さないこと
     values['assetBase'] = '../assets/' if unified else ''
+    # PWA: 統合版の自治体ページはルートのmanifest（scope=/）を参照し、
+    # どこからインストールしてもポータル全体のアプリにする。SW登録は
+    # /assets/pwa.js 経由。個別版は従来どおり自前manifest・SWなし。
+    values['manifestHref'] = '../manifest.webmanifest' if unified else 'manifest.webmanifest'
+    values['pwaScript'] = ('<script src="../assets/pwa.js" defer></script>'
+                           if unified else '')
     # カタログページの「ポータルに戻る」導線（hub掲載サイトのみ。姫路は非表示）
     portal_href = '../' if unified else cfg.get('portalUrl')
     values['portalLink'] = (f'<a id="portalLink" href="{portal_href}">ポータルに戻る</a>'
@@ -514,6 +585,7 @@ def build_hub():
     files['sitemap.xml'] = sitemap.encode('utf-8')
     files['robots.txt'] = robots.encode('utf-8')
     files.update(hub_pwa_files())
+    files.update(pwa_root_files(unified=False))
     zip_path = os.path.join(BASE, 'open-data-map-hub.zip')
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
         for name in sorted(files):
@@ -560,10 +632,13 @@ def build_unified():
     put('LICENSE', open(os.path.join(BASE, 'common', 'LICENSE'), 'rb').read())
     for name, content in hub_pwa_files().items():
         put(name, content)
+    for name, content in pwa_root_files(unified=True).items():
+        put(name, content)
 
     # 共通アセット（全自治体ページが ../assets/ で参照する。1部だけ置く）
     for name in ['app.js', 'catalog.js', 'preview.js', 'style.css', 'catalog.css', 'LICENSE']:
         put(f'assets/{name}', open(os.path.join(BASE, 'common', name), 'rb').read())
+    put('assets/pwa.js', open(os.path.join(BASE, 'common', 'pwa.js'), 'rb').read())
     put('assets/icon-192.png', _icon_png(192))
     put('assets/icon-512.png', _icon_png(512))
 

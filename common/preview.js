@@ -246,12 +246,14 @@ async function fetchDatasetMeta() {
       ds.metadata_modified = ds.updated || '';
       meta.officialUrl = safeUrl(ds.url) || meta.officialUrl;
       const licNames = [...new Set((ds.resources || [])
-        .map((r) => r.license && r.license.name).filter(Boolean))];
+        .map((r) => (r.license && r.license.name) || (r.license_id === 1 ? '表示（CC BY）' : '')).filter(Boolean))];
       if (licNames.length) ds.license_title = licNames.join(' / ');
       for (const r of ds.resources || []) {
         r.last_modified = r.updated || r.last_modified || '';
         if (!r.description && r.text) r.description = r.text;
         if (r.download_url) r.url = r.download_url;
+      /* harp（北海道）の一部リソースはdownload_urlが無くoriginai_urlのみ */
+      if (!r.url && r.originai_url) r.url = r.originai_url;
       }
     }
     meta.dataset = ds.title || meta.dataset;

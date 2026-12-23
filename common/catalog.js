@@ -1290,10 +1290,12 @@ function normalizeDataset(ds) {
       r.last_modified = r.updated || r.last_modified || '';
       if (!r.description && r.text) r.description = r.text;
       if (r.download_url) r.url = r.download_url;
+      /* harp（北海道）の一部リソースはdownload_urlが無くoriginai_urlのみ */
+      if (!r.url && r.originai_url) r.url = r.originai_url;
       if (r.license && r.license.uid) r.resource_license_id = r.license.uid;
     }
     const licNames = [...new Set((ds.resources || [])
-      .map((r) => r.license && r.license.name).filter(Boolean))];
+      .map((r) => (r.license && r.license.name) || (r.license_id === 1 ? '表示（CC BY）' : '')).filter(Boolean))];
     if (licNames.length) ds.license_title = licNames.join(' / ');
   }
   /* DCATカタログ（東三河オープンデータ data.json）互換:
