@@ -1,9 +1,9 @@
 {
- "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。北海道が公開しているオープンデータを北海道オープンデータプラットフォームからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
+ "aboutLead": "このサイトは、公開型GIS（地図でデータを見る機能）とカタログサイト（データの一覧・詳細・ダウンロードの機能）を合わせたサイトです。北海道が公開しているオープンデータを北海道オープンデータポータルサイトからリアルタイムで参照しているので、常に最新の内容が表示され、地図で見て気になったデータをその場でダウンロードできます。",
  "app": {
   "apiBase": "/proxy/api/",
-  "apiPageSize": 500,
-  "catalogDatasetUrl": "https://ckan.hoda.jp/dataset/",
+  "apiPageSize": 100,
+  "catalogDatasetUrl": "",
   "center": [
    43.0621,
    141.3544
@@ -21,33 +21,50 @@
   ],
   "keepConfigSize": true,
   "orgId": [
-   "hokkaido"
+   "北海道オープンデータポータルサイト/北海道",
+   "北海道オープンデータポータルサイト/北海道/その他",
+   "北海道オープンデータポータルサイト/北海道/人事委員会事務局",
+   "北海道オープンデータポータルサイト/北海道/企業局",
+   "北海道オープンデータポータルサイト/北海道/保健福祉部",
+   "北海道オープンデータポータルサイト/北海道/出納局",
+   "北海道オープンデータポータルサイト/北海道/労働委員会事務局",
+   "北海道オープンデータポータルサイト/北海道/北海道警察",
+   "北海道オープンデータポータルサイト/北海道/建設部",
+   "北海道オープンデータポータルサイト/北海道/教育庁",
+   "北海道オープンデータポータルサイト/北海道/水産林務部",
+   "北海道オープンデータポータルサイト/北海道/環境生活部",
+   "北海道オープンデータポータルサイト/北海道/経済部",
+   "北海道オープンデータポータルサイト/北海道/総務部",
+   "北海道オープンデータポータルサイト/北海道/総合政策部",
+   "北海道オープンデータポータルサイト/北海道/農政部",
+   "北海道オープンデータポータルサイト/北海道/道立病院局",
+   "北海道オープンデータポータルサイト/北海道/選挙管理委員会"
   ],
   "orgName": "北海道",
   "useProxy": true,
   "zoom": 6
  },
- "catalogName": "北海道オープンデータプラットフォーム",
- "catalogUrl": "https://pf.hoda.jp/",
- "dataSourceNote": "データは<a href=\"https://pf.hoda.jp/\" target=\"_blank\" rel=\"noopener\">北海道オープンデータプラットフォーム</a>で公開されている北海道のデータセットを、リアルタイムで参照して表示しています。",
+ "catalogName": "北海道オープンデータポータルサイト",
+ "catalogUrl": "https://www.harp.lg.jp/opendata/",
+ "dataSourceNote": "データは<a href=\"https://www.harp.lg.jp/opendata/\" target=\"_blank\" rel=\"noopener\">北海道オープンデータポータルサイト</a>で公開されている北海道のデータセットを、リアルタイムで参照して表示しています。",
  "ga": "G-EGFEFVFK9Y",
  "headerLinks": "",
  "orgName": "北海道",
  "osmExtra": "",
  "portalUrl": "https://open-data-map-hub.pages.dev",
- "readmeData": "北海道オープンデータプラットフォーム（ckan.hoda.jp、全461件）で北海道組織の23件。地図登録は山地災害危険地区GeoJSON3リソースと地域メッシュ2次GeoJSON1件（緯度経度実測）。北海道の地図FGBはWebメルカトル、道路中心線FGBと3次/4次メッシュGeoJSONは大容量のため地図登録見送り。ライセンスはCC BY中心（一部CC0等、各データセットの表示に従う）。",
- "readmeIntro": "北海道オープンデータプラットフォームで公開されている北海道のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
- "readmeProxy": "北海道オープンデータプラットフォームはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
+ "readmeData": "北海道オープンデータポータルサイト（シラサギ系カタログ、全1040件）で北海道＋部局グループの832件。地図登録は緯度経度実測済みのGeoJSON 6データセット27リソース（食中毒警報・山地災害危険地区・アライグマ捕獲等情報・盛土規制区域・指定緊急避難場所・2次メッシュ）。都市計画基礎調査27件のGeoJSONは平面直角座標のため地図登録見送り。ライセンスはリソース単位で表示（CC BY）中心（一部CC0・CC BY-NC-ND等、各データセットの表示に従う）。",
+ "readmeIntro": "北海道オープンデータポータルサイトで公開されている北海道のデータを、地図で見てその場でダウンロードできる\n「公開型GIS＋カタログ一体型」サイト。まちジオポータルの1サイト。",
+ "readmeProxy": "北海道オープンデータポータルサイトはCORSが開いていないため、カタログAPIとデータファイルは\n同梱の `_worker.js`（Cloudflare Pages Functions / Advanced Mode）が\n同一オリジンで中継する。許可ホストは site.json の worker.dataHosts。",
  "searchExamples": "避難、施設",
  "sizeNote": "",
  "title": "北海道オープンデータマップ",
  "unofficialLi": "このサイトは個人が作成・運営する非公式サイトで、北海道とは関係がありません。",
  "unofficialNote": "北海道および関係機関の公式サイトではありません",
  "worker": {
-  "apiHost": "ckan.hoda.jp",
-  "dataHost": "ckan.hoda.jp",
+  "apiHost": "www.harp.lg.jp/opendata",
+  "apiPath": "api",
+  "dataHost": "www.harp.lg.jp",
   "dataHosts": [
-   "ckan.hoda.jp",
    "www.harp.lg.jp"
   ],
   "userAgent": "hokkaido-open-data-map"

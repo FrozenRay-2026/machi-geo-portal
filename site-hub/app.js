@@ -8975,11 +8975,11 @@ const SITES = [
     code: '010006',
     pref: '北海道',
     url: 'https://hokkaido-open-data-map.pages.dev',
-    datasets: 2,
-    catalogTotal: 23,
+    datasets: 6,
+    catalogTotal: 832,
     summary: 'GeoJSONの地図データ',
-    catalog: '北海道オープンデータプラットフォーム',
-    catalogUrl: 'https://pf.hoda.jp/'
+    catalog: '北海道オープンデータポータルサイト',
+    catalogUrl: 'https://www.harp.lg.jp/opendata/'
   },
   {
     name: '旭川市',
@@ -8988,10 +8988,10 @@ const SITES = [
     pref: '北海道',
     url: 'https://asahikawa-open-data-map.pages.dev',
     datasets: 0,
-    catalogTotal: 1,
+    catalogTotal: 3,
     summary: '地図データなし（カタログのみ）',
-    catalog: '北海道オープンデータプラットフォーム',
-    catalogUrl: 'https://pf.hoda.jp/'
+    catalog: '北海道オープンデータポータルサイト',
+    catalogUrl: 'https://www.harp.lg.jp/opendata/'
   },
   {
     name: '室蘭市',
